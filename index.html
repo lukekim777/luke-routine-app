@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="하루+">
-<title>하루+ · 루틴과 기대수명</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>하루+ · 루틴과 기대수명</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B2A23'/%3E%3Cpath d='M32 44s-13-8.2-13-17a7.6 7.6 0 0 1 13-5.3A7.6 7.6 0 0 1 45 27c0 8.8-13 17-13 17z' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 /* ============ tokens ============ */
@@ -31,7 +31,7 @@
   --violet-soft:#EFEAFF;
   --amber:#C97C00;
   --amber-soft:#FFF1D6;
-  --rose:#C94B4B;
+  --rose:#C94B4B; --rose-soft:#FCEDED;
   --sky:#2E7DD1; --sky-soft:#E4F0FC;
   --hero-a:#0B2A23;
   --hero-b:#17453A;
@@ -49,7 +49,7 @@
   --mint:#34D399; --mint-deep:#6EE7B7; --mint-soft:rgba(52,211,153,.13);
   --violet:#A48BFF; --violet-soft:rgba(124,92,252,.17);
   --amber:#F0B44C; --amber-soft:rgba(240,180,76,.13);
-  --rose:#E27070;
+  --rose:#E27070; --rose-soft:rgba(226,112,112,.14);
   --sky:#79B8FF; --sky-soft:rgba(121,184,255,.14);
   --hero-a:#08211C; --hero-b:#123C31;
   --done-bg:linear-gradient(180deg,#121A17,#10241D);
@@ -65,7 +65,7 @@
     --mint:#34D399; --mint-deep:#6EE7B7; --mint-soft:rgba(52,211,153,.13);
     --violet:#A48BFF; --violet-soft:rgba(124,92,252,.17);
     --amber:#F0B44C; --amber-soft:rgba(240,180,76,.13);
-    --rose:#E27070;
+    --rose:#E27070; --rose-soft:rgba(226,112,112,.14);
     --sky:#79B8FF; --sky-soft:rgba(121,184,255,.14);
     --hero-a:#08211C; --hero-b:#123C31;
     --done-bg:linear-gradient(180deg,#121A17,#10241D);
@@ -398,9 +398,11 @@ input,select{font:inherit}
 .mission.done{border-color:rgba(14,159,110,.42);background:linear-gradient(135deg,var(--mint-soft),var(--card) 72%)}
 .ms-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ms-chip{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--amber);background:rgba(255,255,255,.62);
-  border:1px solid rgba(201,124,0,.24);padding:3px 8px;border-radius:999px;white-space:nowrap}
+  border:1px solid rgba(201,124,0,.24);padding:3px 8px;border-radius:999px;white-space:nowrap;
+  min-width:0;overflow:hidden;text-overflow:ellipsis}
 :root[data-theme="dark"] .ms-chip{background:rgba(0,0,0,.22)}
 .mission.done .ms-chip{color:var(--mint-deep);border-color:rgba(14,159,110,.3)}
+.mission.rest:not(.done) .ms-chip{color:var(--rose);border-color:rgba(201,75,75,.24)}
 .ms-reroll{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--ink-2);
   background:var(--card);border:1px solid var(--line-2);padding:4px 9px;border-radius:999px;
   transition:transform .16s,color .18s,border-color .18s;white-space:nowrap;flex:0 0 auto}
@@ -708,9 +710,28 @@ input,select{font:inherit}
 .cond-chips{display:flex;gap:6px;flex:1;min-width:0}
 .cond-chip{flex:1 1 0;min-width:0;padding:6px 6px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font-size:11.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
 .cond-chip.on{background:var(--mint-soft);border-color:rgba(14,159,110,.5);color:var(--mint-deep)}
+.cond-chip[data-cond="sick"].on{background:var(--rose-soft);border-color:rgba(201,75,75,.42);color:var(--rose)}
 .cond-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-2);background:var(--card-soft);color:var(--ink-2);font-size:11.5px;font-weight:800;max-width:100%;white-space:nowrap}
 .cond-pill i{font-style:normal;font-size:9px;color:var(--ink-3)}
 .cond-chips[hidden],.cond-pill[hidden],.cond-q[hidden]{display:none}
+.cond.is-sick .cond-pill{border-color:rgba(201,75,75,.42);background:var(--rose-soft);color:var(--rose)}
+/* 좁은 화면에서는 물음표를 윗줄로 올려 네 칩이 한 줄에 넓게 들어가게 합니다 */
+@media (max-width:429px){
+  .cond{flex-wrap:wrap;row-gap:6px;margin-bottom:10px}
+  .cond-q{flex:1 0 100%}
+  .cond-chips{flex:1 0 100%;gap:5px}
+}
+@media (max-width:359px){
+  .cond-chip{font-size:11px;padding:6px 4px}
+}
+/* ===== 회복 모드 ===== */
+.rest-bar{display:flex;align-items:center;gap:9px;margin:0 0 11px;padding:9px 12px;border-radius:var(--r-sm);background:var(--rose-soft);border:1px solid rgba(201,75,75,.16)}
+.rest-bar[hidden]{display:none}
+.rest-bar .rb-ico{font-size:16px;line-height:1;flex:0 0 auto}
+.rest-bar .rb-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rest-bar .rb-txt b{font-size:12px;font-weight:800;color:var(--rose);letter-spacing:-.01em;line-height:1.3}
+.rest-bar .rb-sub{font-size:10.5px;font-weight:700;color:var(--ink-3);line-height:1.4;word-break:keep-all}
+.streak.protect{color:var(--rose);background:var(--rose-soft);border-color:rgba(201,75,75,.22)}
 .ms-why{display:block;font-size:10.5px;font-weight:750;color:var(--mint-deep);margin-top:6px;line-height:1.45}
 .coach-card .say{display:block;font-size:10px;line-height:1.4;color:var(--ink-3);font-weight:650;margin-top:4px}
 </style>
@@ -736,8 +757,13 @@ input,select{font:inherit}
           <button type="button" class="cond-chip" data-cond="great">⚡ 개운</button>
           <button type="button" class="cond-chip" data-cond="ok">🙂 보통</button>
           <button type="button" class="cond-chip" data-cond="tired">😴 지침</button>
+          <button type="button" class="cond-chip" data-cond="sick">🤒 아픔</button>
         </div>
         <button type="button" class="cond-pill" id="condPill" hidden aria-label="오늘 컨디션 바꾸기"><span id="condPillText"></span><i>▾</i></button>
+      </div>
+      <div class="rest-bar" id="restBar" hidden>
+        <span class="rb-ico" aria-hidden="true">🤒</span>
+        <span class="rb-txt"><b id="restBarTitle"></b><span class="rb-sub" id="restBarSub"></span></span>
       </div>
       <section class="hero" aria-label="오늘의 기대수명 변화">
         <div class="hero-top">
@@ -791,7 +817,7 @@ input,select{font:inherit}
       </div>
       <div class="mission" id="missionCard">
         <div class="ms-top">
-          <span class="ms-chip">🎲 오늘의 뜻밖의 랜덤 미션</span>
+          <span class="ms-chip" id="msChip">🎲 오늘의 뜻밖의 랜덤 미션</span>
           <button type="button" class="ms-reroll" id="btnReroll" aria-label="다른 랜덤 미션 보기">↻ 다른 미션</button>
         </div>
         <button type="button" class="ms-main" data-mission="1" aria-pressed="false" aria-describedby="msTitle">
@@ -1342,8 +1368,19 @@ window.HARU_I18N = {
       altKing: 'King of light, knight companion',
       altCute: 'Little knight companion',
       condQ: 'Today’s condition',
-      condGreat: 'Fresh', condOk: 'Okay', condTired: 'Tired',
+      condGreat: 'Fresh', condOk: 'Okay', condTired: 'Tired', condSick: 'Unwell',
       condPillAria: 'Change today’s condition',
+      streakRest: '🛡️ Rest · {n}d protected',
+      streakRestZero: '🛡️ Rest day — protected',
+      restBarTitle: 'Rest mode today',
+      restBarSub: 'Resting is routine too · your streak is protected',
+      msChipRest: '🤒 Recovery mission',
+      msWhyCondSick: '🤒 Recovery first — resting is today’s mission',
+      coachRestHealth: 'Recovery comes first today. Take your medicine, keep sipping warm water and sleep well.',
+      coachRestMind: 'You don’t have to do anything on a sick day. Today’s only goal is to rest well.',
+      coachRestMusic: 'Let your body rest instead of the instrument today. Your hands will remember tomorrow.',
+      coachRestLife: 'Set the plan down for a while. Recovery is part of the routine too.',
+      knightSick: 'Knight, resting the sword is part of the battle. Heal first today.',
       msWhyCondTired: '😴 A tired day, so a gentle one-minute mission',
       msWhyCondGreat: '⚡ Good energy, so a moving mission today',
       msWhyLagMusic: '🎵 {task} has been empty lately, so a music mission',
@@ -1422,6 +1459,13 @@ window.HARU_I18N = {
         { t: 'Say one thing you did well', d: 'Out loud, to yourself', tip: 'Praise spoken aloud becomes confidence.' },
         { t: '15 heel raises', d: 'Standing or sitting, a calf pump', tip: 'Heel raises push blood back to the heart.' },
         { t: 'Four breaths, hand on heart', d: 'In and out, four times', tip: 'Warmth and slow breath calm the mind.' }
+      ],
+      restMissions: [
+        { t: 'Sip a warm drink and rest properly', d: 'Finish one cup slowly, then back under the blanket', tip: 'Warm fluids are the easiest help for recovery.' },
+        { t: 'Take your medicine and lie down early', d: 'If the time has passed, take it now and turn in early', tip: 'Medicine works best at the time it was set for.' },
+        { t: 'Eyes closed under the blanket for 15 minutes', d: 'Set an alarm and do nothing else', tip: 'A short nap speeds recovery without spoiling the night.' },
+        { t: 'Wash with lukewarm water and keep warm', d: 'A short shower, dry your hair well', tip: 'Keeping warm lets your immune system work.' },
+        { t: 'A bowl of warm porridge, slowly', d: 'One spoonful is fine to start', tip: 'Easy-to-digest food is the best nutrition when unwell.' }
       ],
       challenges: [
         { title: 'Drink 1.5 L of water', desc: 'Slowly through the day', tip: 'Too little water makes you feel more tired. Start with a bottle on your desk.' },
@@ -1503,7 +1547,17 @@ window.HARU_I18N = {
           life: ['{name}, pick just one thing today. Small lasts longer.',
                  'Routines come from order, not time. Start with the easiest.',
                  'You are at {done}/{total} today. Pick one more to close the day.',
-                 'One reminder today makes tomorrow’s you much freer.']
+                 'One reminder today makes tomorrow’s you much freer.'],
+          rest: {
+            health: ['Recovery comes first today. Take your medicine, sip warm water and sleep well.',
+                     'On a sick day, resting is the workout. Under the blanket is today’s training ground.'],
+            mind: ['It is all right to do nothing today. This is time to listen to your body.',
+                   'Resting well is practice too. That one thing is enough today.'],
+            music: ['Let your body rest instead of the instrument today. Your hands will remember tomorrow.',
+                    'Even while resting, your ears learn music. Just listen quietly to a song you love.'],
+            life: ['Put the plan aside for now. Recovery is part of the routine too.',
+                   'Today’s list has one thing — rest. Leave the rest to tomorrow.']
+          }
         },
         streak: ['{n} days in a row! At this point it is habit, not willpower.',
                  '{n} days straight — impressive. Not breaking the chain is the key.',
@@ -1816,8 +1870,19 @@ window.HARU_I18N = {
       altKing: 'Roi de lumière, compagnon chevalier',
       altCute: 'Petit chevalier compagnon',
       condQ: 'Forme du jour',
-      condGreat: 'En forme', condOk: 'Moyen', condTired: 'Fatigué',
+      condGreat: 'En forme', condOk: 'Moyen', condTired: 'Fatigué', condSick: 'Malade',
       condPillAria: 'Changer la forme du jour',
+      streakRest: '🛡️ Repos · {n} j protégés',
+      streakRestZero: '🛡️ Jour de repos — protégé',
+      restBarTitle: 'Mode repos aujourd’hui',
+      restBarSub: 'Se reposer fait partie de la routine · votre série est protégée',
+      msChipRest: '🤒 Mission récupération',
+      msWhyCondSick: '🤒 La guérison d’abord — se reposer est la mission du jour',
+      coachRestHealth: 'Aujourd’hui, la guérison passe avant tout. Prenez vos médicaments, buvez chaud et dormez bien.',
+      coachRestMind: 'Un jour de maladie, on n’a rien à faire. Le seul objectif du jour, c’est de bien se reposer.',
+      coachRestMusic: 'Aujourd’hui, reposez le corps plutôt que l’instrument. Vos mains s’en souviendront demain.',
+      coachRestLife: 'Posez le plan un moment. La guérison fait partie de la routine, elle aussi.',
+      knightSick: 'Chevalier, poser l’épée fait aussi partie du combat. Reposez-vous.',
       msWhyCondTired: '😴 Jour de fatigue : une mission douce d’une minute',
       msWhyCondGreat: '⚡ Belle énergie : une mission qui bouge aujourd’hui',
       msWhyLagMusic: '🎵 {task} est vide ces temps-ci : une mission musique',
@@ -1896,6 +1961,13 @@ window.HARU_I18N = {
         { t: 'Dire une chose bien faite', d: 'À voix haute, pour vous', tip: 'Un compliment dit à voix haute devient confiance.' },
         { t: '15 élévations de talons', d: 'Debout ou assis, une pompe à mollets', tip: 'Les talons renvoient le sang vers le cœur.' },
         { t: 'Quatre respirations, main sur le cœur', d: 'Inspirer, expirer, quatre fois', tip: 'La chaleur et le souffle lent apaisent.' }
+      ],
+      restMissions: [
+        { t: 'Boire une boisson chaude et se reposer', d: 'Finir la tasse lentement, puis retour sous la couverture', tip: 'Les boissons chaudes sont l’aide la plus simple à la guérison.' },
+        { t: 'Prendre ses médicaments et se coucher tôt', d: 'Si l’heure est passée, prendre maintenant et dormir tôt', tip: 'Les médicaments agissent mieux à l’heure prévue.' },
+        { t: 'Yeux fermés sous la couverture, 15 minutes', d: 'Mettre un réveil et ne rien faire d’autre', tip: 'Une courte sieste accélère la guérison sans gâcher la nuit.' },
+        { t: 'Se laver à l’eau tiède et rester au chaud', d: 'Douche courte, bien sécher les cheveux', tip: 'Rester au chaud aide les défenses du corps.' },
+        { t: 'Un bol de bouillie tiède, sans se presser', d: 'Une cuillère suffit pour commencer', tip: 'Une nourriture facile à digérer, c’est le meilleur apport quand on est malade.' }
       ],
       challenges: [
         { title: 'Boire 1,5 L d’eau', desc: 'Doucement toute la journée', tip: 'Manquer d’eau fatigue davantage. Commencez par une bouteille sur le bureau.' },
@@ -1977,7 +2049,17 @@ window.HARU_I18N = {
           life: ['{name}, choisissez une seule chose aujourd’hui. Petit dure plus longtemps.',
                  'La routine vient de l’ordre, pas du temps. Commencez par le plus simple.',
                  'Vous êtes à {done}/{total}. Choisissez-en une pour finir la journée.',
-                 'Un seul rappel aujourd’hui libère le vous de demain.']
+                 'Un seul rappel aujourd’hui libère le vous de demain.'],
+          rest: {
+            health: ['Aujourd’hui, la guérison passe avant tout. Prenez vos médicaments, buvez chaud et dormez bien.',
+                     'Un jour de maladie, se reposer est l’entraînement. Sous la couverture, c’est le terrain du jour.'],
+            mind: ['Ne rien faire aujourd’hui, c’est très bien. C’est le moment d’écouter votre corps.',
+                   'Bien se reposer, ça s’apprend. Une seule chose suffit aujourd’hui.'],
+            music: ['Laissez le corps au repos plutôt que l’instrument. Vos mains s’en souviendront demain.',
+                    'Même au repos, l’oreille apprend la musique. Écoutez doucement une chanson aimée.'],
+            life: ['Mettez le plan de côté un moment. La guérison fait partie de la routine, elle aussi.',
+                   'La liste du jour n’a qu’une chose — se reposer. Le reste attendra demain.']
+          }
         },
         streak: ['{n} jours d’affilée ! À ce stade, c’est l’habitude, pas la volonté.',
                  '{n} jours de suite — impressionnant. Ne pas casser la chaîne est la clé.',
@@ -2888,7 +2970,26 @@ window.HARU_I18N = {
         '루틴은 시간이 아니라 순서에서 나와요. 가장 쉬운 것부터 채워볼까요?',
         '오늘 {done}/{total}칸이에요. 남은 칸 하나만 골라 마무리해봐요.',
         '리마인더를 하나만 걸어두면 내일의 내가 훨씬 편해져요.'
-      ]
+      ],
+      /* 회복 모드(🤒 아픔)의 응원 — 오늘은 쉬는 쪽으로만 말합니다 */
+      rest:{
+        health:[
+          '오늘은 회복이 먼저예요. 약 챙겨 드시고 따뜻한 물 자주 마시고 푹 주무세요.',
+          '몸이 아픈 날의 운동은 쉬는 거예요. 이불 속이 오늘의 훈련장이에요.'
+        ],
+        mind:[
+          '아픈 날엔 아무것도 안 해도 괜찮아요. 지금은 몸의 말을 듣는 시간이에요.',
+          '잘 쉬는 것도 연습이에요. 오늘은 그것 하나만 해내면 충분해요.'
+        ],
+        music:[
+          '오늘은 악기 대신 몸을 쉬게 해요. 손은 내일도 그 소리를 기억해요.',
+          '쉬는 동안에도 귀는 음악을 배워요. 좋아하는 곡만 조용히 들어봐요.'
+        ],
+        life:[
+          '계획은 잠시 접어두세요. 회복도 루틴의 한 부분이에요.',
+          '오늘의 할 일은 하나예요 — 푹 쉬기. 나머지는 내일의 나에게 맡겨요.'
+        ]
+      }
     },
     streak:[
       '{n}일 연속 달성! 이쯤 되면 의지가 아니라 습관이에요.',
@@ -2943,6 +3044,15 @@ window.HARU_I18N = {
     { t:'심장에 손 얹고 네 번 숨쉬기', d:'들이쉬고 내쉬며 네 번', icon:'🫀', tip:'손의 온기와 느린 숨이 마음을 가라앉혀요.' }
   ];
 
+  /* ===== 아픈 날(회복 모드)의 미션: 랜덤 미션 대신 몸을 쉬게 하는 일만 담았습니다 ===== */
+  var REST_MISSIONS = [
+    { t:'따뜻한 물·차 한 잔 마시고 푹 쉬기', d:'한 잔을 천천히 비우고 이불 속으로', icon:'🍵', tip:'따뜻한 수분은 몸이 회복하는 데 가장 쉬운 도움입니다.' },
+    { t:'처방약·비타민 챙겨 먹고 일찍 눕기', d:'먹을 시간이 지났다면 지금이라도, 불은 일찍', icon:'💊', tip:'약은 정해진 시간에 먹는 것이 가장 중요해요.' },
+    { t:'이불 덮고 눈 감고 15분 쉬기', d:'알람만 맞추고 아무것도 하지 않기', icon:'🛌', tip:'짧은 낮잠은 회복을 앞당기고 밤잠을 방해하지 않아요.' },
+    { t:'미지근한 물로 손발 씻고 몸 데우기', d:'샤워는 짧게, 머리는 잘 말리기', icon:'🛁', tip:'몸을 따뜻하게 하면 면역이 일하기 좋아져요.' },
+    { t:'죽·미음 한 그릇 천천히 먹기', d:'먹기 힘들면 한 숟갈부터', icon:'🥣', tip:'아플 때는 소화가 쉬운 것이 가장 좋은 영양이에요.' }
+  ];
+
   /* ===== 기사 여왕의 대사 ===== */
   var RPG_LINES = {
     start:[
@@ -2984,7 +3094,7 @@ window.HARU_I18N = {
   var LANG_LABEL = { ko:'한국어', en:'English', fr:'Français' };
   var BASE = {
     coaches: COACHES, categories: CATEGORIES, presets: TASK_PRESETS,
-    missions: MISSIONS, challenges: CHALLENGES, ranks: RANKS,
+    missions: MISSIONS, restMissions: REST_MISSIONS, challenges: CHALLENGES, ranks: RANKS,
     strength: STRENGTH_DAYS, msg: MSG, rpg: RPG_LINES, weekdays: WEEKDAYS
   };
   var staticNodes = null;
@@ -3064,6 +3174,10 @@ window.HARU_I18N = {
     });
     MISSIONS = BASE.missions.map(function(m, i){
       var tr = d && d.missions && d.missions[i];
+      return tr ? Object.assign({}, m, { t:tr.t || m.t, d:tr.d || m.d, tip:tr.tip || m.tip }) : m;
+    });
+    REST_MISSIONS = (BASE.restMissions || []).map(function(m, i){
+      var tr = d && d.restMissions && d.restMissions[i];
       return tr ? Object.assign({}, m, { t:tr.t || m.t, d:tr.d || m.d, tip:tr.tip || m.tip }) : m;
     });
     CHALLENGES = BASE.challenges.map(function(c, i){
@@ -3552,8 +3666,10 @@ window.HARU_I18N = {
     if(!isSuccess(keyOf(d))) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
     var guard = 0;
     while(guard++ < 800){
-      if(!isSuccess(keyOf(d))) break;
-      n++;
+      var k = keyOf(d);
+      if(isSuccess(k)) n++;
+      /* 아픈 날은 '휴식 보호' — 아무것도 못 채웠어도 연속을 끊지 않고 건너뜁니다 */
+      else if(!isRestDay(k)) break;
       d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
     }
     return n;
@@ -3642,15 +3758,29 @@ window.HARU_I18N = {
   }
   function missionIndex(key){
     var d = state.days[key];
-    if(d && d.mission && typeof d.mission.i === 'number' && MISSIONS[d.mission.i]) return d.mission.i;
+    if(d && d.mission && d.mission.pool !== 'rest' && typeof d.mission.i === 'number' && MISSIONS[d.mission.i]) return d.mission.i;
     return defaultMissionIndex(key);
+  }
+  /* 회복 모드의 미션은 따로 고릅니다. 아픔을 풀면 아침에 보던 원래 미션으로 돌아갑니다 */
+  function restMissionIndex(key){
+    var d = state.days[key];
+    if(d && d.mission && d.mission.pool === 'rest' && typeof d.mission.i === 'number' && REST_MISSIONS[d.mission.i]) return d.mission.i;
+    var len = REST_MISSIONS.length || 1;
+    return (((dayNumber(key) + 1) % len) + len) % len;
+  }
+  function mainMissionIndex(key){
+    var d = state.days[key];
+    if(d && d.mission && d.mission.pool === 'rest' && typeof d.mission.main === 'number' && MISSIONS[d.mission.main]) return d.mission.main;
+    return missionIndex(key);
   }
 
   /* =================오늘 컨디션 · 습관 패턴================= */
   /* ① 한 번 누르는 컨디션. 아무것도 누르지 않아도 앱은 그대로 돌아갑니다. */
   var COND_META = { great:{ icon:'⚡', key:'condGreat', ko:'개운' },
                     ok:{ icon:'🙂', key:'condOk', ko:'보통' },
-                    tired:{ icon:'😴', key:'condTired', ko:'지침' } };
+                    tired:{ icon:'😴', key:'condTired', ko:'지침' },
+                    sick:{ icon:'🤒', key:'condSick', ko:'아픔' } };
+  var COND_ORDER = ['great', 'ok', 'tired', 'sick'];
   var condOpen = false;
   function todayCondition(){
     var d = state.days[todayKey()];
@@ -3665,6 +3795,12 @@ window.HARU_I18N = {
     condOpen = false;
     save();
     renderCondition(); renderMission(); renderRpg(); renderCoachCards(); renderStrip();
+    renderHero(); renderHistory();
+  }
+  /* 아픈 날(회복 모드) — 기록을 끊지 않고 미션·코치 대사가 쉬는 쪽으로 바뀝니다 */
+  function isRestDay(key){
+    var d = state.days[key];
+    return !!(d && d.condition === 'sick');
   }
   function renderCondition(){
     var bar = $('#condBar');
@@ -3672,7 +3808,7 @@ window.HARU_I18N = {
     var cur = todayCondition();
     var chips = $('#condChips'), pill = $('#condPill'), q = $('#condQ');
     q.textContent = T('condQ', '오늘 컨디션');
-    chips.innerHTML = ['great', 'ok', 'tired'].map(function(v){
+    chips.innerHTML = COND_ORDER.map(function(v){
       var on = cur === v;
       return '<button type="button" class="cond-chip' + (on ? ' on' : '') + '" data-cond="' + v
         + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(condLabel(v)) + '</button>';
@@ -3684,6 +3820,18 @@ window.HARU_I18N = {
     if(cur) $('#condPillText').textContent = condLabel(cur);
     pill.setAttribute('aria-label', T('condPillAria', '오늘 컨디션 바꾸기') + ' · ' + condLabel(cur));
     bar.setAttribute('data-mode', showChips ? 'chips' : 'pill');
+    bar.classList.toggle('is-sick', cur === 'sick');
+    renderRestBar();
+  }
+  /* 오늘 회복 모드면 조용한 안내 한 줄만 띄웁니다 (루틴 카드는 그대로 둡니다) */
+  function renderRestBar(){
+    var bar = $('#restBar');
+    if(!bar) return;
+    var sick = todayCondition() === 'sick';
+    bar.hidden = !sick;
+    if(!sick) return;
+    $('#restBarTitle').textContent = T('restBarTitle', '오늘은 회복 모드예요');
+    $('#restBarSub').textContent = T('restBarSub', '쉬는 것도 루틴입니다 · 연속 기록은 보호돼요');
   }
 
   /* ② 기록만으로 읽는 패턴. 최근 14일 중 기록이 있는 3일부터 조용히 시작합니다. */
@@ -3743,6 +3891,7 @@ window.HARU_I18N = {
   /* 오늘 컨디션 + 최근 패턴 → 어떤 결의 미션이 어울리는지 */
   function missionPref(){
     var cond = todayCondition(), ins = patternInsights();
+    if(cond === 'sick') return null;
     if(cond === 'tired') return { feel:'calm', why:'condTired' };
     if(cond === 'great') return { feel:'move', why:'condGreat' };
     if(ins && ins.lag && ins.lag.rate <= 0.45){
@@ -3754,9 +3903,11 @@ window.HARU_I18N = {
     return null;
   }
   function missionWhy(key){
+    var k = key || todayKey();
+    if(isRestDay(k)) return T('msWhyCondSick', '🤒 회복 우선 — 오늘은 쉬는 게 미션이에요');
     var pref = missionPref();
     if(!pref) return '';
-    var m = missionFor(key || todayKey());
+    var m = missionFor(k);
     if(!m || missionFeel(m) !== pref.feel) return '';
     var v = { task:pref.task || '' };
     if(pref.why === 'condTired') return T('msWhyCondTired', '😴 지친 날이라 1분이면 되는 가벼운 미션으로 골랐어요', v);
@@ -3770,6 +3921,13 @@ window.HARU_I18N = {
   /* 코치·기사가 실제 기록을 읽고 하는 한 줄 */
   function patternLineFor(c){
     var ins = patternInsights(), cond = todayCondition();
+    /* 아픈 날엔 모든 코치가 ‘회복 먼저’ 한 마디만 합니다 */
+    if(cond === 'sick'){
+      if(c === 'health') return T('coachRestHealth', '오늘은 회복이 먼저예요. 약 챙겨 드시고 따뜻한 물 자주, 푹 주무세요.');
+      if(c === 'mind') return T('coachRestMind', '아픈 날엔 아무것도 안 해도 괜찮아요. 오늘의 목표는 하나, 푹 쉬는 것뿐이에요.');
+      if(c === 'music') return T('coachRestMusic', '오늘은 악기 대신 몸을 쉬게 해요. 손은 내일도 그 소리를 기억해요.');
+      if(c === 'life') return T('coachRestLife', '계획은 잠시 내려두세요. 회복도 루틴의 한 부분이에요.');
+    }
     if(ins && ins.lag && ins.lag.coach === c && ins.lag.rate <= 0.6)
       return T('coachLag', '요즘 {task} 채운 날이 {rate}%뿐이에요. 오늘 한 번이면 흐름이 돌아와요.',
         { task:ins.lag.title, rate:pct(ins.lag.rate) });
@@ -3790,6 +3948,8 @@ window.HARU_I18N = {
   function knightPatternLine(key){
     var ins = patternInsights(), cond = todayCondition();
     /* 오늘 컨디션을 먼저 읽고, 없으면 최근 기록을 읽습니다 */
+    if(cond === 'sick')
+      return T('knightSick', '기사여, 검을 놓고 쉬는 날도 전장의 일부다. 오늘은 회복에 집중하라.');
     if(cond === 'tired')
       return T('knightTired', '기사여, 지친 날의 검은 짧아도 된다. 1분이면 충분하다.');
     if(cond === 'great')
@@ -3802,7 +3962,10 @@ window.HARU_I18N = {
         { task:ins.best.title, rate:pct(ins.best.rate) });
     return '';
   }
-  function missionFor(key){ return MISSIONS[missionIndex(key)]; }
+  function missionFor(key){
+    if(isRestDay(key) && REST_MISSIONS.length) return REST_MISSIONS[restMissionIndex(key)];
+    return MISSIONS[missionIndex(key)];
+  }
   function missionDone(key){
     var d = state.days[key];
     return !!(d && d.mission && d.mission.done);
@@ -4059,8 +4222,13 @@ window.HARU_I18N = {
     $('#lifeFill').style.width = pct.toFixed(1) + '%';
     var streakNow = currentStreak();
     var chip = $('#streakChip');
-    if(chip) chip.textContent = streakNow > 0 ? T('streakChip', '🔥 {n}일 연속', { n:streakNow })
-      : T('streakStart', '🌱 시작');
+    var onRest = todayCondition() === 'sick';
+    if(chip){
+      chip.classList.toggle('protect', onRest);
+      chip.textContent = onRest
+        ? (streakNow > 0 ? T('streakRest', '🛡️ 휴식 보호 · {n}일', { n:streakNow }) : T('streakRestZero', '🛡️ 휴식 보호 중'))
+        : (streakNow > 0 ? T('streakChip', '🔥 {n}일 연속', { n:streakNow }) : T('streakStart', '🌱 시작'));
+    }
     $('#lifeNote').textContent = T('lifeNote', '기준 {base}세 → 지금 {proj}세 · 예상 수명의 {pct}%',
       { base:Number(state.settings.baseline).toFixed(1), proj:fmtYears(proj), pct:Math.round(pct) });
 
@@ -4184,7 +4352,12 @@ window.HARU_I18N = {
     if(!card) return;
     var m = missionFor(key);
     var done = missionDone(key);
+    var rest = isRestDay(key);
     card.classList.toggle('done', done);
+    card.classList.toggle('rest', rest);
+    var msChip = $('#msChip');
+    if(msChip) msChip.textContent = rest ? T('msChipRest', '🤒 오늘의 회복 미션')
+      : T('missionChip', '🎲 오늘의 뜻밖의 랜덤 미션');
     $('#msIco').textContent = m.icon;
     $('#msTitle').textContent = m.t;
     $('#msDesc').textContent = m.d;
@@ -4526,10 +4699,12 @@ window.HARU_I18N = {
   function renderStrip(){
     var last = state.feed.length ? state.feed[state.feed.length - 1] : null;
     var host = $('#coachStrip');
-    if(!last){
+    /* 회복 모드에서는 지난 말 대신 코치가 ‘쉬라’는 한 마디를 합니다 */
+    var sickLine = todayCondition() === 'sick' ? patternLineFor(activeCoaches()[0]) : '';
+    if(!last || sickLine){
       var c0 = activeCoaches()[0], co0 = COACHES[c0];
       var nm0 = userName();
-      var hello = patternLineFor(c0) || T('stripHello', '{name}님, 오늘도 천천히 하나씩 채워봐요.', { name:nm0 || T('memberWord', '회원') });
+      var hello = sickLine || patternLineFor(c0) || T('stripHello', '{name}님, 오늘도 천천히 하나씩 채워봐요.', { name:nm0 || T('memberWord', '회원') });
       host.innerHTML = '<span class="avatar ' + co0.tone + '">' + co0.emoji + '</span>'
         + '<div class="strip-body"><div class="strip-head"><b>' + esc(co0.name) + '</b> ' + esc(co0.role) + '</div>'
         + '<p>' + esc(hello) + '</p></div>'
@@ -4658,7 +4833,8 @@ window.HARU_I18N = {
   function cheer(){
     var active = activeCoaches();
     var c = active[Math.floor(Math.random() * active.length)];
-    var text = fill(pick(MSG.cheer[c] || MSG.cheer.mind, 'cheer-' + c));
+    var restBank = (todayCondition() === 'sick' && MSG.cheer && MSG.cheer.rest && MSG.cheer.rest[c]) ? MSG.cheer.rest[c] : null;
+    var text = fill(pick(restBank || MSG.cheer[c] || MSG.cheer.mind, 'cheer-' + c));
     speak(c, text);
     if(activeView === 'coaches'){
       var feed = $('#feed');
@@ -4707,7 +4883,11 @@ window.HARU_I18N = {
     var key = todayKey();
     var day = getDay(key, true);
     var now = !(day.mission && day.mission.done);
-    day.mission = { i: missionIndex(key), done: now };
+    if(isRestDay(key)){
+      day.mission = { i: restMissionIndex(key), pool: 'rest', main: mainMissionIndex(key), done: now };
+    }else{
+      day.mission = { i: missionIndex(key), pool: 'main', done: now };
+    }
     save();
     renderMission();
     renderRpg();
@@ -4729,10 +4909,14 @@ window.HARU_I18N = {
   function rerollMission(){
     var key = todayKey();
     var day = getDay(key, true);
-    var cur = missionIndex(key);
+    var rest = isRestDay(key);
+    var pool = rest ? REST_MISSIONS : MISSIONS;
+    var cur = rest ? restMissionIndex(key) : missionIndex(key);
+    var keepMain = mainMissionIndex(key);
     var next = cur, guard = 0;
-    while(next === cur && guard++ < 80) next = Math.floor(Math.random() * MISSIONS.length);
-    day.mission = { i: next, done: !!(day.mission && day.mission.done) };
+    while(next === cur && guard++ < 80) next = Math.floor(Math.random() * pool.length);
+    if(rest) day.mission = { i: next, pool: 'rest', main: keepMain, done: !!(day.mission && day.mission.done) };
+    else day.mission = { i: next, pool: 'main', done: !!(day.mission && day.mission.done) };
     state.rpg.rerolls = (state.rpg.rerolls || 0) + 1;
     save();
     renderMission();
