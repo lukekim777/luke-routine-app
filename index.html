@@ -190,6 +190,30 @@ input,select{font:inherit}
 .chip.on{background:var(--mint);border-color:transparent;color:#fff;box-shadow:0 6px 12px -8px rgba(14,159,110,.9)}
 :root[data-theme="dark"] .habit.weekend{border-color:rgba(240,180,76,.36);box-shadow:0 0 0 3px rgba(240,180,76,.08),var(--shadow-soft)}
 .badge-week{font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--amber);background:var(--amber-soft);padding:2px 6px;border-radius:6px;border:1px solid rgba(201,124,0,.2);flex:0 0 auto}
+.habit .t{flex-wrap:wrap;row-gap:4px}
+/* 코칭 룰 배지 — 오늘 카드가 어떤 원칙으로 바뀌었는지 한눈에 */
+.badge-mode{font-size:9.5px;font-weight:800;letter-spacing:.01em;padding:2px 6px;border-radius:6px;border:1px solid transparent;flex:0 0 auto;white-space:nowrap}
+.badge-mode.b-recovery{color:var(--rose);background:var(--rose-soft);border-color:rgba(201,75,75,.24)}
+.badge-mode.b-tiny{color:var(--sky);background:var(--sky-soft);border-color:rgba(46,125,209,.24)}
+.badge-mode.b-restart{color:var(--amber);background:var(--amber-soft);border-color:rgba(201,124,0,.24)}
+.badge-mode.b-push{color:var(--mint-deep);background:var(--mint-soft);border-color:rgba(14,159,110,.26)}
+/* 🔬 오늘의 코칭 룰 — 접히는 한 줄, 펼치면 근거와 이유 */
+.coach-why{margin:2px 0 12px;border:1px solid var(--line);background:var(--card);border-radius:16px;box-shadow:var(--shadow-soft);overflow:hidden}
+.coach-why summary{display:flex;align-items:center;gap:7px;padding:9px 12px;cursor:pointer;list-style:none;font-size:12px;font-weight:750;color:var(--ink-2);min-height:38px}
+.coach-why summary::-webkit-details-marker{display:none}
+.coach-why summary .cw-ico{font-size:13px;flex:0 0 auto}
+.coach-why summary .cw-t{color:var(--ink);flex:0 0 auto}
+.coach-why summary .cw-tag{margin-left:auto;min-width:0;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--card-soft);border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coach-why[data-mode="recovery"] summary .cw-tag{color:var(--rose);background:var(--rose-soft);border-color:rgba(201,75,75,.26)}
+.coach-why[data-mode="tiny"] summary .cw-tag{color:var(--sky);background:var(--sky-soft);border-color:rgba(46,125,209,.26)}
+.coach-why[data-mode="restart"] summary .cw-tag{color:var(--amber);background:var(--amber-soft);border-color:rgba(201,124,0,.26)}
+.coach-why[data-mode="push"] summary .cw-tag{color:var(--mint-deep);background:var(--mint-soft);border-color:rgba(14,159,110,.28)}
+.coach-why .cw-body{padding:9px 12px 11px;border-top:1px solid var(--line)}
+.cw-line{font-size:12px;line-height:1.5;color:var(--ink-2);margin:0 0 5px}
+.cw-line.cw-rule{font-weight:800;color:var(--ink)}
+.cw-list{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 7px}
+.cw-list span{font-size:10.5px;font-weight:750;color:var(--ink-2);background:var(--card-soft);border:1px solid var(--line);border-radius:8px;padding:3px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-src{font-size:10px;line-height:1.45;color:var(--ink-3);margin:0}
 .t-amber{--tint:var(--amber-soft)}
 .t-violet{--tint:var(--violet-soft)}
 .t-mint{--tint:var(--mint-soft)}
@@ -765,6 +789,19 @@ input,select{font:inherit}
         <span class="rb-ico" aria-hidden="true">🤒</span>
         <span class="rb-txt"><b id="restBarTitle"></b><span class="rb-sub" id="restBarSub"></span></span>
       </div>
+      <details class="coach-why" id="coachWhy" data-mode="standard">
+        <summary aria-label="오늘의 코칭 룰과 근거 펼치기">
+          <span class="cw-ico" aria-hidden="true">🔬</span>
+          <span class="cw-t" id="cwTitle">오늘의 코칭 룰</span>
+          <span class="cw-tag" id="cwTag"></span>
+        </summary>
+        <div class="cw-body">
+          <p class="cw-line cw-rule" id="cwRule"></p>
+          <p class="cw-line" id="cwWhyText"></p>
+          <div class="cw-list" id="cwList"></div>
+          <p class="cw-src" id="cwCite"></p>
+        </div>
+      </details>
       <section class="hero" aria-label="오늘의 기대수명 변화">
         <div class="hero-top">
           <span class="eyebrow" id="heroEyebrow">오늘 더해진 기대수명</span>
@@ -1397,6 +1434,65 @@ window.HARU_I18N = {
       knightTired: 'Knight, on a tired day a short blade still cuts. One minute is enough.',
       knightGreat: 'Knight, today’s engine is warm. Draw the first sword early.',
       knightBest: 'Knight, {task} holds at {rate}%. That steadiness is your armour.',
+      cwTitle: "Today's coaching rule",
+      cwAria: 'Open today’s coaching rule and its evidence',
+      cwPrinciple: 'Principle {n}',
+      badgeRecovery: '🛋️ Recovery mode',
+      badgeTiny: '🪶 2-min version',
+      badgeRestart: '🔁 2-min restart',
+      badgePush: '⚡ Focus boost',
+      ruleRecoveryName: 'Recovery-first autoregulation',
+      ruleTinyName: 'Tiny habit (2-minute rule)',
+      ruleRestartName: 'Never miss twice',
+      rulePushName: 'Progressive challenge',
+      ruleStandardName: 'Standard target',
+      ruleRecoveryCite: 'Source · Selye, The Physiology of Stress (1950); Plews et al., Sports Medicine (2014) on autoregulation',
+      ruleTinyCite: 'Source · B.J. Fogg, Tiny Habits (2019) — B=MAP: lower the ability threshold and the behaviour follows',
+      ruleRestartCite: 'Source · James Clear, Atomic Habits (2018) — the never-miss-twice rule',
+      rulePushCite: 'Source · ACSM Position Stand, Progression Models in Resistance Training (2009); Csikszentmihalyi, Flow (1990)',
+      ruleStandardCite: 'Source · standard target — no behavioural rule applied today',
+      ruleRecoveryWhy: 'On a sick day recovery comes before willpower. Turning today’s targets into rest prevents burnout and all-or-nothing drop-off, and your streak stays protected even with zero checks.',
+      ruleTinyWhy: 'When energy is low, shrink the habit below two minutes so it never breaks. A small success keeps the identity alive — lower the ability and the behaviour happens (B=MAP).',
+      ruleRestartWhy: '{task} was missed {n} days in a row. By the never-miss-twice rule, just this routine is cut to a 2-minute restart version today.',
+      ruleRestartWhyRate: '{task} was filled on only {p}% of the last 7 days. By the never-miss-twice rule, just this routine is cut to a 2-minute restart version today.',
+      ruleRestartWhyMany: '{n} routines have been slipping lately. By the never-miss-twice rule, only the weak ones are cut to a 2-minute restart version today.',
+      ruleTinyAlso: 'The other routines stay on the 2-minute version.',
+      rulePushWhy: 'You are on a {n}-day streak. At this rhythm one small extra on top of the standard target is a healthy stretch — never a requirement.',
+      ruleGreatNoStreakWhy: 'You feel fresh today. Once your streak passes 3 days, a focus boost is added on top of the standard target.',
+      ruleStandardWhy: 'Your condition is okay, so today keeps the standard targets. Nothing has slipped much over the last 7 days.',
+      ruleNoCondWhy: 'Pick today’s condition and the rule adjusts itself. For now the standard targets stay.',
+      lagRun: '{n} days missed in a row',
+      lagRate: '{p}% in the last 7 days',
+      sickWakeTitle: 'A morning to rest',
+      sickSleepTitle: 'A night to rest',
+      sickMoveTitle: 'Recovery breathing',
+      sickStudyTitle: 'English on pause',
+      sickMusicTitle: 'Just listening',
+      sickDayDesc: 'Sleep and water first (rest without alarm pressure)',
+      sickMoveDesc: 'Skip the workout: 3 deep breaths · a glass of warm water',
+      sickStudyDesc: 'Study off (if you want, just 1 min of English audio or video)',
+      sickMusicDesc: 'Instrument rests — just one favourite song',
+      sickCustomDesc: 'It is fine to rest today · 1 minute of thought, or pass',
+      tiredWakeTitle: 'Sleep first',
+      tiredSleepTitle: 'Lie down 15 min earlier',
+      tiredMoveTitle: 'Tiny strength, 2 min',
+      tiredStudyTitle: 'Tiny English',
+      tiredMusicTitle: 'Tiny instrument',
+      tiredDayDesc: 'Getting to bed 15 minutes earlier comes first',
+      tiredMoveDesc: 'Tiny 2 min: 5 squats or a neck-and-shoulder stretch',
+      tiredStudyDesc: 'Tiny: one Duolingo lesson or just 3 words',
+      tiredMusicDesc: 'Tiny: take the instrument out for 3 minutes of chords',
+      tiredCustomDesc: 'Just the 2-minute minimum, gently',
+      restartWakeDesc: 'Restart 2 min: set the alarm and drink a glass of water',
+      restartSleepDesc: 'Restart 2 min: lie down and put the phone away',
+      restartMoveDesc: 'Restart 2 min: 5 squats, that is all',
+      restartStudyDesc: 'Restart 2 min: 3 words only',
+      restartMusicDesc: 'Restart 2 min: take the instrument out for one chord',
+      restartCustomDesc: 'Restart 2 min: begin with just one minute',
+      pushMoveBonus: 'one more set if you have room',
+      pushStudyBonus: 'one more expression',
+      pushMusicBonus: 'one more bar',
+      pushCustomBonus: 'one more minute',
       closed: 'Close'
     },
     data: {
@@ -1899,6 +1995,65 @@ window.HARU_I18N = {
       knightTired: 'Chevalier, un jour fatigué, une lame courte suffit. Une minute.',
       knightGreat: 'Chevalier, le moteur est chaud aujourd’hui. Tirez la première épée tôt.',
       knightBest: 'Chevalier, {task} tient à {rate}%. Cette constance est votre armure.',
+      cwTitle: 'Règle de coaching du jour',
+      cwAria: 'Ouvrir la règle de coaching du jour et ses sources',
+      cwPrinciple: 'Principe {n}',
+      badgeRecovery: '🛋️ Mode récupération',
+      badgeTiny: '🪶 Version 2 min',
+      badgeRestart: '🔁 Redémarrage 2 min',
+      badgePush: '⚡ Élan du jour',
+      ruleRecoveryName: 'Autorégulation : récupération d’abord',
+      ruleTinyName: 'Micro-habitude (règle des 2 minutes)',
+      ruleRestartName: 'Ne jamais manquer deux fois',
+      rulePushName: 'Défi progressif',
+      ruleStandardName: 'Objectif standard',
+      ruleRecoveryCite: 'Source · Selye, The Physiology of Stress (1950) ; Plews et al., Sports Medicine (2014), autorégulation',
+      ruleTinyCite: 'Source · B.J. Fogg, Tiny Habits (2019) — B=MAP : baissez la difficulté, le comportement suit',
+      ruleRestartCite: 'Source · James Clear, Atomic Habits (2018) — ne jamais manquer deux fois',
+      rulePushCite: 'Source · ACSM Position Stand, Progression Models in Resistance Training (2009) ; Csikszentmihalyi, Flow (1990)',
+      ruleStandardCite: 'Source · objectif standard — aucune règle comportementale appliquée aujourd’hui',
+      ruleRecoveryWhy: 'Un jour de maladie, la récupération passe avant la volonté. Transformer les objectifs du jour en repos évite l’épuisement et l’abandon tout-ou-rien, et votre série reste protégée même sans aucune coche.',
+      ruleTinyWhy: 'Quand l’énergie est basse, réduisez l’habitude sous deux minutes pour qu’elle ne casse pas. Un petit succès entretient l’identité — baissez la difficulté et le comportement suit (B=MAP).',
+      ruleRestartWhy: '{task} a été manqué {n} jours de suite. Selon la règle « ne jamais manquer deux fois », seule cette routine passe aujourd’hui en version redémarrage de 2 minutes.',
+      ruleRestartWhyRate: '{task} n’a été rempli que {p} % des 7 derniers jours. Selon la règle « ne jamais manquer deux fois », seule cette routine passe aujourd’hui en version redémarrage de 2 minutes.',
+      ruleRestartWhyMany: '{n} routines décrochent ces temps-ci. Selon la règle « ne jamais manquer deux fois », seules les plus faibles passent aujourd’hui en version redémarrage de 2 minutes.',
+      ruleTinyAlso: 'Les autres routines restent en version 2 minutes.',
+      rulePushWhy: 'Vous tenez une série de {n} jours. À ce rythme, un petit supplément au-dessus de l’objectif standard est un étirement sain — jamais une obligation.',
+      ruleGreatNoStreakWhy: 'Vous êtes en forme aujourd’hui. Dès que votre série dépasse 3 jours, un élan du jour s’ajoute à l’objectif standard.',
+      ruleStandardWhy: 'Votre forme est moyenne : les objectifs standard restent. Rien ne décroche vraiment sur les 7 derniers jours.',
+      ruleNoCondWhy: 'Choisissez la forme du jour et la règle s’ajuste toute seule. Pour l’instant, les objectifs standard restent.',
+      lagRun: '{n} jours manqués de suite',
+      lagRate: '{p} % sur les 7 derniers jours',
+      sickWakeTitle: 'Un matin de repos',
+      sickSleepTitle: 'Une nuit de repos',
+      sickMoveTitle: 'Respiration récupération',
+      sickStudyTitle: 'Anglais en pause',
+      sickMusicTitle: 'Juste écouter',
+      sickDayDesc: 'Sommeil et eau d’abord (repos sans pression du réveil)',
+      sickMoveDesc: 'Pas de sport : 3 grandes respirations · un verre d’eau chaude',
+      sickStudyDesc: 'Étude en pause (si vous voulez, juste 1 min d’anglais en audio ou vidéo)',
+      sickMusicDesc: 'L’instrument se repose — une seule chanson préférée',
+      sickCustomDesc: 'Se reposer est permis aujourd’hui · 1 minute de réflexion, ou passez',
+      tiredWakeTitle: 'Le sommeil d’abord',
+      tiredSleepTitle: 'Se coucher 15 min plus tôt',
+      tiredMoveTitle: 'Mini force, 2 min',
+      tiredStudyTitle: 'Mini anglais',
+      tiredMusicTitle: 'Mini instrument',
+      tiredDayDesc: 'Se coucher 15 minutes plus tôt passe d’abord',
+      tiredMoveDesc: 'Mini 2 min : 5 squats ou un étirement cou-épaules',
+      tiredStudyDesc: 'Mini : une leçon Duolingo ou juste 3 mots',
+      tiredMusicDesc: 'Mini : sortir l’instrument, 3 minutes d’accords',
+      tiredCustomDesc: 'Juste la version minimum de 2 minutes, en douceur',
+      restartWakeDesc: 'Redémarrage 2 min : régler le réveil et boire un verre d’eau',
+      restartSleepDesc: 'Redémarrage 2 min : se coucher et poser le téléphone',
+      restartMoveDesc: 'Redémarrage 2 min : 5 squats, c’est tout',
+      restartStudyDesc: 'Redémarrage 2 min : 3 mots seulement',
+      restartMusicDesc: 'Redémarrage 2 min : sortir l’instrument pour un accord',
+      restartCustomDesc: 'Redémarrage 2 min : commencer par une minute',
+      pushMoveBonus: 'une série de plus si vous avez de la marge',
+      pushStudyBonus: 'une expression de plus',
+      pushMusicBonus: 'une mesure de plus',
+      pushCustomBonus: 'une minute de plus',
       closed: 'Fermer'
     },
     data: {
@@ -3795,7 +3950,7 @@ window.HARU_I18N = {
     condOpen = false;
     save();
     renderCondition(); renderMission(); renderRpg(); renderCoachCards(); renderStrip();
-    renderHero(); renderHistory();
+    renderHero(); renderHistory(); renderHabits();
   }
   /* 아픈 날(회복 모드) — 기록을 끊지 않고 미션·코치 대사가 쉬는 쪽으로 바뀝니다 */
   function isRestDay(key){
@@ -3832,6 +3987,204 @@ window.HARU_I18N = {
     if(!sick) return;
     $('#restBarTitle').textContent = T('restBarTitle', '오늘은 회복 모드예요');
     $('#restBarSub').textContent = T('restBarSub', '쉬는 것도 루틴입니다 · 연속 기록은 보호돼요');
+  }
+
+  /* =================행동과학 코칭 룰북================= */
+  /* 근거 있는 네 원칙으로 '오늘의 루틴 목표 자체'를 바꿉니다.
+     ① 회복 우선 자동조절 ② BJ Fogg 초소형 습관 ③ 두 번 연속 놓치지 않기 ④ 점진적 도전 */
+  var RULES = {
+    recovery: { no:1, nameKey:'ruleRecoveryName', ko:'회복 우선 자동조절', citeKey:'ruleRecoveryCite',
+                cite:'근거 · Selye, The Physiology of Stress (1950) · Plews et al., Sports Medicine (2014) 자동조절 연구' },
+    tiny:     { no:2, nameKey:'ruleTinyName', ko:'초소형 습관 (2분 규칙)', citeKey:'ruleTinyCite',
+                cite:'근거 · B.J. Fogg, Tiny Habits (2019) — B=MAP: 능력의 문턱을 낮추면 행동이 따라와요' },
+    restart:  { no:3, nameKey:'ruleRestartName', ko:'두 번 연속 놓치지 않기', citeKey:'ruleRestartCite',
+                cite:'근거 · James Clear, Atomic Habits (2018) — 두 번 연속 놓치지 않기' },
+    push:     { no:4, nameKey:'rulePushName', ko:'점진적 도전', citeKey:'rulePushCite',
+                cite:'근거 · ACSM Position Stand, Progression Models in Resistance Training (2009) · Csikszentmihalyi, Flow (1990)' },
+    standard: { no:0, nameKey:'ruleStandardName', ko:'기본 목표', citeKey:'ruleStandardCite',
+                cite:'근거 · 오늘은 표준 목표 — 적용된 행동과학 룰 없음' }
+  };
+  function ruleName(id){ var r = RULES[id] || RULES.standard; return T(r.nameKey, r.ko); }
+  function ruleCite(id){ var r = RULES[id] || RULES.standard; return T(r.citeKey, r.cite); }
+
+  /* 루틴을 네 갈래로만 나눕니다 — 잠, 움직임, 공부, 음악, 그 밖(직접 넣은 루틴) */
+  function habitKind(h){
+    if(!h) return 'custom';
+    if(h.id === 'wake' || h.id === 'sleep') return 'day';
+    var cat = (h.task && h.task.category) || '';
+    if(h.id === 'strength' || cat === 'health') return 'move';
+    if(h.id === 'english' || cat === 'study') return 'study';
+    if(h.id === 'music' || cat === 'music' || cat === 'hobby') return 'music';
+    return 'custom';
+  }
+
+  /* 최근 7일 중 '기록이 있는 날'만으로 채운 비율 — 기록이 없으면 null(조용히) */
+  function habitRate(id, n){
+    var h = habitMeta(id), keys = lastNDays(n || 7), seen = 0, done = 0;
+    keys.forEach(function(k){
+      var d = state.days[k];
+      if(!d || !d.habits) return;
+      if(h && h.weekend && !isWeekendKey(k)) return;
+      if(isRestDay(k)) return;
+      seen++;
+      if(d.habits[id]) done++;
+    });
+    return seen ? { seen:seen, done:done, rate:done / seen } : null;
+  }
+  /* 어제부터 거꾸로, 이 루틴을 놓친 날이 며칠 연속인지 (주말 전용·휴식일은 건너뜀) */
+  function habitMissRun(id){
+    var h = habitMeta(id), n = 0, now = new Date();
+    for(var i = 1; i <= 14; i++){
+      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      var k = keyOf(day), rec = state.days[k];
+      if(!rec || !rec.habits) break;
+      if(h && h.weekend && !isWeekendKey(k)) continue;
+      if(isRestDay(k)) continue;
+      if(rec.habits[id]) break;
+      n++;
+    }
+    return n;
+  }
+
+  var CP = null;
+  function resetCoachPlan(){ CP = null; }
+  function coachPlan(){
+    if(CP) return CP;
+    var cond = todayCondition() || '';
+    var streak = currentStreak();
+    var mode = 'standard';
+    if(cond === 'sick') mode = 'recovery';
+    else if(cond === 'tired') mode = 'tiny';
+    else if(cond === 'great' && streak >= 3) mode = 'push';
+    var lags = [], lagged = {};
+    /* 2일 연속 빠짐 또는 7일 완수율 35% 미만 — 기분이 보통·지침일 때만, 그 루틴만 */
+    if(cond === 'ok' || cond === 'tired'){
+      patternHabits().forEach(function(h){
+        if(isChecked(todayKey(), h.id)) return;
+        var r = habitRate(h.id, 7), run = habitMissRun(h.id);
+        if(run >= 2 || (r && r.seen >= 3 && r.rate < 0.35)){
+          lags.push({ id:h.id, run:run, rate:r });
+          lagged[h.id] = 1;
+        }
+      });
+    }
+    var primary = mode;
+    if((mode === 'tiny' || mode === 'standard') && lags.length) primary = 'restart';
+    CP = { cond:cond, mode:mode, primary:primary, streak:streak, lags:lags, lagged:lagged };
+    return CP;
+  }
+
+  var MODE_BADGE = { recovery:['b-recovery', 'badgeRecovery', '🛋️ 회복 전환'],
+                     tiny:['b-tiny', 'badgeTiny', '🪶 2분 축소'],
+                     restart:['b-restart', 'badgeRestart', '🔁 재시동 2분'],
+                     push:['b-push', 'badgePush', '⚡ 집중 추천'] };
+  function modeBadgeHtml(mode){
+    var m = MODE_BADGE[mode];
+    if(!m) return '';
+    return '<span class="badge-mode ' + m[0] + '">' + esc(T(m[1], m[2])) + '</span>';
+  }
+
+  /* 오늘 이 루틴 카드가 보여줄 제목·부제·보너스. null이면 표준 그대로. */
+  function adaptFor(h){
+    if(!h || h.id === 'challenge') return null;
+    var plan = coachPlan(), kind = habitKind(h), isWake = h.id === 'wake';
+    var base = h.title;
+    /* 이름을 직접 적은 루틴은 제목을 바꾸지 않고 목표만 줄입니다 */
+    var builtin = (h.id === 'wake' || h.id === 'sleep' || h.id === 'strength'
+                   || h.id === 'english' || h.id === 'music');
+    if(plan.mode === 'recovery'){
+      var st = !builtin ? base
+        : kind === 'day' ? (isWake ? T('sickWakeTitle', '푹 쉬는 아침') : T('sickSleepTitle', '푹 쉬는 밤'))
+        : kind === 'move' ? T('sickMoveTitle', '회복 호흡')
+        : kind === 'study' ? T('sickStudyTitle', '영어는 잠깐 쉼')
+        : kind === 'music' ? T('sickMusicTitle', '음악 감상') : base;
+      var sd = kind === 'day' ? T('sickDayDesc', '충분한 수면·수분 보충 (알람 부담 없이 휴식)')
+        : kind === 'move' ? T('sickMoveDesc', '오늘은 운동 쉬고 심호흡 3회 · 따뜻한 물 한 잔')
+        : kind === 'study' ? T('sickStudyDesc', '공부 쉬기 (원하면 영어 영상/오디오 1분 듣기만)')
+        : kind === 'music' ? T('sickMusicDesc', '악기 쉬고 좋아하는 곡 1곡 감상만')
+        : T('sickCustomDesc', '오늘은 쉬어도 괜찮아요 · 1분 생각만 또는 패스');
+      return { mode:'recovery', title:st, desc:sd, bonus:'' };
+    }
+    if(plan.lagged[h.id]){
+      var rd = kind === 'day' ? (isWake ? T('restartWakeDesc', '재시동 2분: 알람 맞추고 물 한 잔')
+                                          : T('restartSleepDesc', '재시동 2분: 눕고 휴대폰 내려놓기'))
+        : kind === 'move' ? T('restartMoveDesc', '재시동 2분: 스쿼트 5개만')
+        : kind === 'study' ? T('restartStudyDesc', '재시동 2분: 단어 3개만')
+        : kind === 'music' ? T('restartMusicDesc', '재시동 2분: 악기 꺼내 코드 한 번')
+        : T('restartCustomDesc', '재시동 2분: 1분만 시작해 보기');
+      return { mode:'restart', title:base, desc:rd, bonus:'' };
+    }
+    if(plan.mode === 'tiny'){
+      var tt = !builtin ? base
+        : kind === 'day' ? (isWake ? T('tiredWakeTitle', '잠을 먼저') : T('tiredSleepTitle', '15분 일찍 눕기'))
+        : kind === 'move' ? T('tiredMoveTitle', '초미니 근력 2분')
+        : kind === 'study' ? T('tiredStudyTitle', '초미니 영어')
+        : kind === 'music' ? T('tiredMusicTitle', '초미니 악기') : base;
+      var td = kind === 'day' ? T('tiredDayDesc', '오늘은 15분 일찍 눕기 우선')
+        : kind === 'move' ? T('tiredMoveDesc', '초미니 2분: 스쿼트 5개 or 목·어깨 스트레칭')
+        : kind === 'study' ? T('tiredStudyDesc', '초미니: 듀오링고 1레슨 or 단어 3개만')
+        : kind === 'music' ? T('tiredMusicDesc', '초미니: 악기 꺼내서 코드 3분만 잡기')
+        : T('tiredCustomDesc', '2분 최소 버전만 가볍게');
+      return { mode:'tiny', title:tt, desc:td, bonus:'' };
+    }
+    if(plan.mode === 'push'){
+      /* 기상·취침 카드는 표준 그대로 (배지도 붙이지 않음) */
+      if(kind === 'day') return null;
+      var bonus = kind === 'move' ? T('pushMoveBonus', '여유 있으면 한 세트 더')
+        : kind === 'study' ? T('pushStudyBonus', '새 표현 하나 더')
+        : kind === 'music' ? T('pushMusicBonus', '한 소절 더')
+        : kind === 'custom' ? T('pushCustomBonus', '1분만 더') : '';
+      return { mode:'push', title:base, desc:'', bonus:bonus };
+    }
+    return null;
+  }
+
+  /* 🔬 오늘의 코칭 룰 — 어떤 원칙이 왜 적용됐는지 그대로 보여 줍니다 */
+  function renderCoachWhy(){
+    var host = $('#coachWhy');
+    if(!host) return;
+    var plan = coachPlan(), p = plan.primary, r = RULES[p] || RULES.standard;
+    host.setAttribute('data-mode', p);
+    var sm = host.querySelector('summary');
+    if(sm) sm.setAttribute('aria-label', T('cwAria', '오늘의 코칭 룰과 근거 펼치기'));
+    $('#cwTitle').textContent = T('cwTitle', '오늘의 코칭 룰');
+    $('#cwTag').textContent = ruleName(p);
+    $('#cwRule').textContent = (r.no ? T('cwPrinciple', '원칙 {n}', { n:r.no }) + ' · ' : '') + ruleName(p);
+    var why = '';
+    if(p === 'recovery') why = T('ruleRecoveryWhy', '몸이 아픈 날은 의지가 아니라 회복이 먼저예요. 오늘의 목표를 쉬기로 바꾸면 번아웃과 몰아서-끊기는 패턴을 막고, 체크가 없어도 연속 기록은 지켜져요.');
+    else if(p === 'tiny') why = T('ruleTinyWhy', '에너지가 낮은 날엔 2분 이하로 줄여야 습관이 끊기지 않아요. 작은 성공이 정체성을 지켜 줍니다 — 능력을 낮추면 행동은 일어나요(B=MAP).');
+    else if(p === 'restart'){
+      if(plan.lags.length === 1){
+        var l = plan.lags[0];
+        if(l.run >= 2){
+          why = T('ruleRestartWhy', '{task} — {n}일 연속 놓쳤어요. 두 번 연속은 끊지 않는다는 원칙으로, 오늘만 이 루틴을 2분 재시동 버전으로 줄였어요.',
+            { task:habitTitle(l.id), n:l.run });
+        }else{
+          why = T('ruleRestartWhyRate', '{task} — 최근 7일 중 채운 날이 {p}%뿐이에요. 두 번 연속은 끊지 않는다는 원칙으로, 오늘만 2분 재시동 버전으로 줄였어요.',
+            { task:habitTitle(l.id), p:pct(l.rate && l.rate.rate) });
+        }
+      }else{
+        why = T('ruleRestartWhyMany', '요즘 {n}개 루틴이 자주 비었어요. 두 번 연속은 끊지 않는다는 원칙으로, 약한 루틴만 2분 재시동 버전으로 줄였어요.',
+          { n:plan.lags.length });
+      }
+      if(plan.mode === 'tiny') why += ' ' + T('ruleTinyAlso', '나머지 루틴은 2분 축소 버전으로 두었어요.');
+    }
+    else if(p === 'push') why = T('rulePushWhy', '{n}일 연속 달성 중이에요. 지금 리듬이면 표준 목표에 작은 보너스 하나를 얹어도 좋아요 — 꼭 해야 하는 건 아니에요.', { n:plan.streak });
+    else if(plan.cond === 'great') why = T('ruleGreatNoStreakWhy', '컨디션이 좋은 날이에요. 연속 달성이 3일을 넘으면 표준 목표 위에 집중 추천이 함께 붙어요.');
+    else if(plan.cond === 'ok') why = T('ruleStandardWhy', '몸 상태가 보통이라 오늘은 표준 목표를 그대로 유지해요. 최근 7일 동안 크게 흔들린 루틴이 없어요.');
+    else why = T('ruleNoCondWhy', '오늘 컨디션을 고르면 그날에 맞는 룰이 자동으로 정해져요. 지금은 표준 목표로 갑니다.');
+    $('#cwWhyText').textContent = why;
+    var list = $('#cwList'), html = '';
+    if(p === 'restart'){
+      plan.lags.forEach(function(l){
+        var reason = l.run >= 2 ? T('lagRun', '{n}일 연속 놓침', { n:l.run })
+                                : T('lagRate', '최근 7일 {p}%', { p:pct(l.rate && l.rate.rate) });
+        html += '<span>' + esc('🔁 ' + habitTitle(l.id) + ' · ' + reason) + '</span>';
+      });
+    }
+    list.innerHTML = html;
+    list.hidden = !html;
+    $('#cwCite').textContent = ruleCite(p);
   }
 
   /* ② 기록만으로 읽는 패턴. 최근 14일 중 기록이 있는 3일부터 조용히 시작합니다. */
@@ -4419,11 +4772,15 @@ window.HARU_I18N = {
     var key = todayKey();
     var done = isChecked(key, h.id);
     var weekend = h.weekend && isWeekendKey(key);
+    var ad = adaptFor(h);
+    var title = ad && ad.title ? ad.title : h.title;
+    var desc = ad && ad.desc ? ad.desc : taskDesc(h);
+    if(ad && ad.bonus) desc += ' · ' + ad.bonus;
     return '<div class="habit habit-task ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-task="' + esc(h.id) + '">'
       + '<button type="button" class="m-top" data-habit="' + esc(h.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">' + esc(h.icon) + '</span>'
-      + '<span class="txt"><span class="t">' + esc(h.title) + habitBadge(h, weekend) + '</span>'
-      + '<span class="d">' + esc(taskDesc(h)) + '</span></span>'
+      + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + habitBadge(h, weekend) + '</span>'
+      + '<span class="d">' + esc(desc) + '</span></span>'
       + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
       + checkSvg()
       + '</button>'
@@ -4432,6 +4789,7 @@ window.HARU_I18N = {
   }
 
   function renderHabits(){
+    resetCoachPlan();
     var key = todayKey();
     var host = $('#habits');
     var html = '';
@@ -4446,9 +4804,13 @@ window.HARU_I18N = {
       }
       var done = isChecked(key, h.id);
       var weekend = h.weekend && isWeekendKey(key);
+      var ad = adaptFor(h);
+      var title = ad && ad.title ? ad.title : habitTitle(h.id);
+      var desc = ad && ad.desc ? ad.desc : habitDesc(h.id);
+      if(ad && ad.bonus) desc += ' · ' + ad.bonus;
       html += '<button class="habit ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-habit="' + h.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
         + '<span class="ico" aria-hidden="true">' + h.icon + '</span>'
-        + '<span class="txt"><span class="t">' + esc(habitTitle(h.id)) + habitBadge(h, weekend) + '</span><span class="d">' + esc(habitDesc(h.id)) + '</span></span>'
+        + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + habitBadge(h, weekend) + '</span><span class="d">' + esc(desc) + '</span></span>'
         + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
         + checkSvg()
         + '</button>';
@@ -4477,6 +4839,7 @@ window.HARU_I18N = {
     }
     bindYtLinks();
     bindAppLinks();
+    renderCoachWhy();
   }
 
   function englishCardHtml(){
@@ -4485,11 +4848,15 @@ window.HARU_I18N = {
     var h = habitMeta('english');
     var ep = presetById('english');
     var t = (h && h.task) || { title:(ep ? ep.title : T('presets', '영어 공부')), minutes:10, icon:'🦉' };
+    var ad = adaptFor(h);
+    var title = ad && ad.title ? ad.title : t.title;
+    var desc = ad && ad.desc ? ad.desc : habitDesc('english');
+    if(ad && ad.bonus) desc += ' · ' + ad.bonus;
     return '<div class="habit habit-english t-violet' + (done ? ' done' : '') + '">'
       + '<button type="button" class="m-top" data-habit="english" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">' + esc(t.icon) + '</span>'
-      + '<span class="txt"><span class="t">' + esc(t.title) + '</span>'
-      + '<span class="d">' + esc(habitDesc('english')) + '</span></span>'
+      + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + '</span>'
+      + '<span class="d">' + esc(desc) + '</span></span>'
       + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
       + checkSvg()
       + '</button>'
@@ -4514,11 +4881,15 @@ window.HARU_I18N = {
     var h = habitMeta('strength');
     var done = isChecked(key, 'strength');
     var f = strengthFocus(key);
+    var ad = adaptFor(h);
+    var title = ad && ad.title ? ad.title : h.title;
+    var desc = ad && ad.desc ? ad.desc : T('strengthDesc', '오늘은 {focus} · {desc}', { focus:f.focus, desc:f.desc });
+    if(ad && ad.bonus) desc += ' · ' + ad.bonus;
     return '<div class="habit habit-strength t-mint' + (done ? ' done' : '') + '">'
       + '<button type="button" class="m-top" data-habit="strength" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">💪</span>'
-      + '<span class="txt"><span class="t">' + esc(h.title) + '</span>'
-      + '<span class="d">' + esc(T('strengthDesc', '오늘은 {focus} · {desc}', { focus:f.focus, desc:f.desc })) + '</span></span>'
+      + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + '</span>'
+      + '<span class="d">' + esc(desc) + '</span></span>'
       + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
       + checkSvg()
       + '</button>'
@@ -4538,6 +4909,10 @@ window.HARU_I18N = {
       return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-inst="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">🎸 ' + esc(name) + '</button>';
     }).join('');
     var badge = habitBadge({ weekend:true }, weekend);
+    var ad = adaptFor(hm);
+    var mTitle = ad && ad.title ? ad.title : T('musicTitle', '악기 연습');
+    var mDesc = ad && ad.desc ? ad.desc : (weekend ? T('musicDescWeekend', '주말이니 조금 더 길게') : T('musicDescWeekday', '평일 10분도 좋아요'));
+    if(ad && ad.bonus) mDesc += ' · ' + ad.bonus;
     var ytRows = names.map(function(name, i){
       var plan = musicPlan(name);
       if(plan.pool) return ytRow(plan.pool, plan.pool === 'bass' ? T('bassBtn', plan.btn) : T('guitarBtn', plan.btn));
@@ -4548,8 +4923,8 @@ window.HARU_I18N = {
     return '<div class="habit habit-music t-amber' + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '">'
       + '<button type="button" class="m-top" data-habit="music" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">🎵</span>'
-      + '<span class="txt"><span class="t">' + esc(T('musicTitle', '악기 연습')) + badge + '</span>'
-      + '<span class="d">' + esc(weekend ? T('musicDescWeekend', '주말이니 조금 더 길게') : T('musicDescWeekday', '평일 10분도 좋아요')) + '</span></span>'
+      + '<span class="txt"><span class="t">' + esc(mTitle) + (ad ? modeBadgeHtml(ad.mode) : '') + badge + '</span>'
+      + '<span class="d">' + esc(mDesc) + '</span></span>'
       + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:hm.minutes })) + '</span>'
       + checkSvg()
       + '</button>'
