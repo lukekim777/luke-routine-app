@@ -174,6 +174,29 @@ input,select{font:inherit}
 .habit .t{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:750;letter-spacing:-.015em;line-height:1.35}
 .habit .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12px;color:var(--ink-2);font-weight:550;margin-top:2px;line-height:1.42;overflow:hidden}
 .habit .plus{font-size:11px;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);padding:3px 7px;border-radius:8px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+/* ⏰ 루틴 시간 알약 — 누르면 카드 안에서 바로 시간을 바꾸고 목록이 시간순으로 다시 정렬됩니다 */
+.habit-time-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 1px 55px;min-width:0}
+.habit-time{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--card-soft);color:var(--ink-2);font-size:11.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.3;transition:background .18s,border-color .18s,color .18s,transform .16s}
+.habit-time:active{transform:scale(.96)}
+.habit-time .tt-ico{font-size:11px;line-height:1}
+.habit.done .habit-time{border-color:rgba(14,159,110,.34);color:var(--mint-deep);background:var(--mint-soft)}
+:root[data-theme="dark"] .habit.done .habit-time{border-color:rgba(52,211,153,.36)}
+.habit-time-input{width:106px;max-width:100%;padding:4px 9px;border-radius:10px;border:1.5px solid var(--mint);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.habit-time-note{font-size:10.5px;font-weight:650;color:var(--ink-3)}
+.swipe-row.time-moved>.habit{border-color:rgba(14,159,110,.45);box-shadow:0 0 0 2px rgba(14,159,110,.28),var(--shadow-soft)}
+/* 설정의 루틴 시간 목록 */
+.time-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.time-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card-soft)}
+.time-row .tr-ico{width:28px;height:28px;display:grid;place-items:center;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;flex:0 0 auto}
+.time-row .tr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.time-row .tr-t b{font-size:13px;font-weight:750;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time-row .tr-t small{font-size:10.5px;color:var(--ink-3);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time-row input[type="time"]{flex:0 0 auto;width:104px;max-width:42%;padding:6px 8px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:750;font-variant-numeric:tabular-nums}
+.time-row input[type="time"]:focus{outline:2px solid var(--mint);outline-offset:1px}
+.ob-prev .tchip,.pick .ptime{font-size:10.5px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ob-sel input[type="time"]{flex:0 0 auto;width:88px;margin-left:auto;padding:4px 6px;border-radius:9px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums}
+.ob-sel .row>span:nth-child(2){min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.ob-sel .row input[type="time"]+.rm{margin-left:0}
 .check{width:29px;height:29px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;flex:0 0 auto;transition:background .22s,border-color .22s,box-shadow .22s,transform .18s;background:transparent}
 .check svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:opacity .2s,transform .24s cubic-bezier(.2,1.5,.4,1)}
 .habit.done{background:var(--done-bg);border-color:rgba(14,159,110,.32)}
@@ -1095,6 +1118,12 @@ input,select{font:inherit}
     </div>
 
     <div class="set-sec">
+      <h3>루틴 시간 <em id="setTimeCount"></em></h3>
+      <div class="time-list" id="setTimes"></div>
+      <p class="field-note">시간을 바꾸면 오늘 목록이 시간순으로 바로 다시 정렬돼요. 카드의 ⏰ 알약을 눌러도 바꿀 수 있어요.</p>
+    </div>
+
+    <div class="set-sec">
       <h3>내 태스크 <em id="setTaskCount"></em></h3>
       <div class="task-list" id="setTasks"></div>
       <button class="btn-soft" id="btnAddTask" type="button">+ 태스크 추가 (프리셋 · 직접 입력)</button>
@@ -1104,7 +1133,10 @@ input,select{font:inherit}
           <label class="field"><span>분류</span><select id="tfCat"></select></label>
           <label class="field"><span>일정</span><select id="tfSched"><option value="daily">매일</option><option value="weekend">주말</option></select></label>
         </div>
-        <label class="field"><span>분량 (분)</span><input type="number" id="tfMinutes" min="1" max="180" step="1" placeholder="15"></label>
+        <div class="tf-grid">
+          <label class="field"><span>분량 (분)</span><input type="number" id="tfMinutes" min="1" max="180" step="1" placeholder="15"></label>
+          <label class="field"><span>하는 시간</span><input type="time" id="tfTime" step="300"></label>
+        </div>
         <label class="field"><span>콘텐츠 검색어 (선택)</span><input type="text" id="tfQuery" maxlength="80" placeholder="예: 요가 스트레칭 루틴"></label>
         <label class="field"><span>콘텐츠 주소 (선택)</span><input type="url" id="tfUrl" maxlength="500" placeholder="https://..."></label>
         <div class="tf-grid">
@@ -1196,6 +1228,7 @@ input,select{font:inherit}
             <label class="field"><span>분류</span><select id="obCustomCat"></select></label>
             <label class="field"><span>일정</span><select id="obCustomSched"><option value="daily">매일</option><option value="weekend">주말</option></select></label>
           </div>
+          <label class="field"><span>하는 시간</span><input type="time" id="obCustomTime" step="300" value="18:00"></label>
           <label class="field"><span>콘텐츠 검색어 · 주소 (선택)</span><input type="text" id="obCustomQ" maxlength="300" placeholder="예: 일본어 단어 암기법 / https://..."></label>
           <div class="tf-grid">
             <button class="btn-soft" id="obCustomCancel" type="button" style="margin-top:10px">취소</button>
@@ -1255,6 +1288,17 @@ window.HARU_I18N = {
       heroDone: 'All routines done! {min} added to your life',
       heroRemain: '{n} routines left · up to +{m} min more',
       swipeHint: '👉 Swipe a card sideways to set it aside just for today · no penalty',
+      timeAria: 'Change the time for {task}',
+      timeChanged: '{task} set to {t}',
+      timePickHint: 'Pick a time and it saves right away',
+      setTimes: 'Routine times',
+      setTimesHint: 'Changing a time saves it and re-sorts today’s list in chronological order right away. You can also tap the ⏰ pill on a card.',
+      timesCount: '{n}',
+      timesEmpty: 'No routines in use yet.',
+      timeNoteWake: 'Wake time for today ({d}) — also updates the wake field above',
+      timeNoteSleep: 'Bedtime — also updates the sleep field above',
+      timeNoteTask: '{n} min · {when}',
+      taskTime: 'Time of day',
       skipToday: 'Set aside today',
       skipToast: 'It’s okay — you can set this down for today.',
       skipToastDone: '{task} — you already did enough today.',
@@ -1960,6 +2004,17 @@ window.HARU_I18N = {
       heroDone: 'Tout est fait ! {min} ajoutées à votre vie',
       heroRemain: 'Encore {n} routines · jusqu’à +{m} min',
       swipeHint: '👉 Glissez une carte sur le côté pour la mettre de côté pour aujourd’hui · sans pénalité',
+      timeAria: 'Changer l’heure de {task}',
+      timeChanged: '{task} réglé sur {t}',
+      timePickHint: 'Choisissez une heure : c’est enregistré aussitôt',
+      setTimes: 'Heures des routines',
+      setTimesHint: 'Changer une heure l’enregistre et retrie la liste du jour par ordre chronologique. Vous pouvez aussi toucher la pastille ⏰ d’une carte.',
+      timesCount: '{n}',
+      timesEmpty: 'Aucune routine en cours pour l’instant.',
+      timeNoteWake: 'Heure de lever du jour ({d}) — modifie aussi le champ ci-dessus',
+      timeNoteSleep: 'Heure du coucher — modifie aussi le champ ci-dessus',
+      timeNoteTask: '{n} min · {when}',
+      taskTime: 'Heure de la journée',
       skipToday: 'Passer aujourd’hui',
       skipToast: 'C’est bon — vous pouvez poser ça pour aujourd’hui.',
       skipToastDone: '{task} — aujourd’hui, vous en avez déjà assez fait.',
@@ -3858,6 +3913,9 @@ window.HARU_I18N = {
     '누적 기대수명':'statTotal', '지금 기대수명':'statProj',
     '지금까지':'lifeNow', '예상':'lifeTarget',
     '오늘의 루틴':'secRoutines', '뜻밖의 랜덤 미션':'secMission', '오늘의 도전':'secChallenge',
+    '루틴 시간':'setTimes',
+    '시간을 바꾸면 오늘 목록이 시간순으로 바로 다시 정렬돼요. 카드의 ⏰ 알약을 눌러도 바꿀 수 있어요.':'setTimesHint',
+    '하는 시간':'taskTime',
     '메모 모아보기':'memoArchive', '하루 자세히':'dayDetailTitle',
     '분':'heroUnit', '+8분':'obPlus8', '+10분':'obPlus10', '+12분':'challengePlus',
     '🎲 오늘의 뜻밖의 랜덤 미션':'missionChip',
@@ -4087,15 +4145,36 @@ window.HARU_I18N = {
     wakeOn:true, sleepOn:true
   };
 
+  /* ===== 루틴 시간 (HH:MM) =====
+     루틴마다 '하루 중 언제 하는지'를 두고, 오늘 목록은 이 시간순으로 자동 정렬합니다.
+     기상·취침은 설정의 기상/취침 시간을 그대로 따라가고, 아래 표는 나머지 루틴의 기본값입니다. */
+  var DEFAULT_TASK_TIME = '18:00';
+  var DEFAULT_TIMES = {
+    strength:'13:00', running:'07:00', yoga:'22:00', walk:'20:00', water:'09:00',
+    english:'19:00', study:'20:00', reading:'22:30', meditation:'23:00', music:'14:00'
+  };
+  function normClock(t){
+    var s = String(t == null ? '' : t);
+    return /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(s) ? s : '';
+  }
+  /* 태스크에 저장된 시간 → 없으면 프리셋/아이디별 기본값 → 그래도 없으면 18:00 */
+  function defaultTimeFor(t){
+    if(!t) return DEFAULT_TASK_TIME;
+    var k = String(t.preset || t.id || '');
+    if(DEFAULT_TIMES[k]) return DEFAULT_TIMES[k];
+    if(DEFAULT_TIMES[String(t.id || '')]) return DEFAULT_TIMES[String(t.id)];
+    return DEFAULT_TASK_TIME;
+  }
+
   /* 루크김님이 처음 만들 때의 6개 루틴 — 예전 기록이 있는 분은 이 구성 그대로 이어서 씁니다 */
   function defaultTasks(){
     return [
       { id:'strength', title:'근력 운동', icon:'💪', category:'health', minutes:25, exp:25, tone:'t-mint',
-        schedule:'daily', enabled:true, preset:'strength', linkAuto:true, link:{ type:'strength' } },
+        schedule:'daily', enabled:true, preset:'strength', linkAuto:true, link:{ type:'strength' }, time:'13:00' },
       { id:'english', title:'영어 공부', icon:'🦉', category:'study', minutes:10, exp:20, tone:'t-violet',
-        schedule:'daily', enabled:true, preset:'english', linkAuto:true, link:{ type:'apps' } },
+        schedule:'daily', enabled:true, preset:'english', linkAuto:true, link:{ type:'apps' }, time:'19:00' },
       { id:'music', title:'악기 연습', icon:'🎵', category:'music', minutes:15, exp:25, tone:'t-amber',
-        schedule:'weekend', enabled:true, preset:'music', linkAuto:true, link:{ type:'music' } }
+        schedule:'weekend', enabled:true, preset:'music', linkAuto:true, link:{ type:'music' }, time:'14:00' }
     ];
   }
 
@@ -4147,6 +4226,8 @@ window.HARU_I18N = {
     else if(t.preset && /^[a-z]+$/.test(String(t.preset))) o.preset = String(t.preset);
     o.linkAuto = t.linkAuto === true;
     o.link = normLink(t.link, o);
+    /* 예전 기록에는 시간이 없습니다 — 기본값을 채워 넣되 다른 값은 건드리지 않습니다 */
+    o.time = normClock(t.time) || defaultTimeFor(o);
     return o;
   }
   function normTasks(list){
@@ -4259,7 +4340,7 @@ window.HARU_I18N = {
       out.push({
         id:t.id, title: task.title, icon:t.icon, minutes:t.minutes, exp:t.exp,
         coach: coachForCategory(t.category), tone:t.tone,
-        weekend: t.schedule === 'weekend', task: task
+        weekend: t.schedule === 'weekend', task: task, time: normClock(t.time) || defaultTimeFor(t)
       });
     });
     out.push({ id:'challenge', title:T('secChallenge', '오늘의 도전'), icon:'🎲', minutes:12, exp:20, coach:'mind', tone:'t-amber', fixed:true });
@@ -5070,6 +5151,149 @@ window.HARU_I18N = {
     return habitMeta(id).coach;
   }
 
+  /* =================루틴 시간================= */
+  /* 카드에 보이는 '그 루틴을 하는 시각' — 기상·취침은 설정값을 그대로 따라갑니다 */
+  function habitTimeOf(h){
+    if(!h) return DEFAULT_TASK_TIME;
+    if(h.id === 'wake') return wakeTarget(todayKey());
+    if(h.id === 'sleep') return fmtClock(state.settings.sleep);
+    if(h.time) return normClock(h.time) || DEFAULT_TASK_TIME;
+    if(h.task) return normClock(h.task.time) || defaultTimeFor(h.task);
+    return defaultTimeFor(h);
+  }
+  /* 같은 시각이면 기상이 먼저, 취침이 맨 뒤, 나머지는 원래 순서대로 (원래 위치가 tie-breaker) */
+  function habitTimeRank(h){
+    if(h && h.id === 'wake') return -1;
+    if(h && h.id === 'sleep') return 1;
+    return 0;
+  }
+  function sortedHabits(list){
+    var rows = (list || []).map(function(h, i){ return { h:h, t:habitTimeOf(h), r:habitTimeRank(h), i:i }; });
+    rows.sort(function(a, b){
+      if(a.t !== b.t) return a.t < b.t ? -1 : 1;
+      if(a.r !== b.r) return a.r - b.r;
+      return a.i - b.i;
+    });
+    return rows.map(function(row){ return row.h; });
+  }
+  /* 루틴 하나의 시간을 바꿉니다. 기상·취침은 오늘 요일에 맞는 설정값을 고칩니다. */
+  function setHabitTime(id, val){
+    val = normClock(val);
+    if(!id || !val) return false;
+    if(id === 'wake'){
+      var w = parseKey(todayKey()).getDay();
+      if(w === 0) state.settings.wakeSun = val;
+      else if(w === 6) state.settings.wakeSat = val;
+      else state.settings.wake = val;
+    }else if(id === 'sleep'){
+      state.settings.sleep = val;
+    }else if(id === 'challenge'){
+      return false;
+    }else{
+      var hit = null;
+      (state.tasks || []).forEach(function(t){ if(t.id === id) hit = t; });
+      if(!hit) return false;
+      hit.time = val;
+    }
+    rebuildHabits();
+    save();
+    syncTimeFields();
+    renderHabits();
+    renderSettingsTimes();
+    return true;
+  }
+  /* 설정·온보딩의 시간 칸을 현재 값에 맞춥니다 (카드에서 바꿔도 어긋나지 않게) */
+  function syncTimeFields(){
+    var s = state.settings;
+    [['#inpWake', fmtClock(s.wake)], ['#inpWakeSat', fmtClock(s.wakeSat || s.wake)],
+     ['#inpWakeSun', fmtClock(s.wakeSun)], ['#inpSleep', fmtClock(s.sleep)],
+     ['#obWake', fmtClock(s.wake)], ['#obWakeSat', fmtClock(s.wakeSat || s.wake)],
+     ['#obWakeSun', fmtClock(s.wakeSun)], ['#obSleep', fmtClock(s.sleep)]].forEach(function(pair){
+      var el = $(pair[0]);
+      if(el) el.value = pair[1];
+    });
+    $$('[data-time-set]').forEach(function(el){
+      var tid = el.getAttribute('data-time-set'), hv = null;
+      HABITS.forEach(function(h){ if(h.id === tid) hv = h; });
+      if(hv && document.activeElement !== el) el.value = habitTimeOf(hv);
+    });
+  }
+  /* 카드 아래 ⏰ 알약 한 줄 */
+  function habitTimeRow(h){
+    if(!h || !h.id) return '';
+    var tm = habitTimeOf(h);
+    var label = T('timeAria', '{task} 시간 바꾸기', { task:habitTitle(h.id) });
+    return '<div class="habit-time-row" data-time-row="' + esc(h.id) + '">'
+      + '<button type="button" class="habit-time" data-time-id="' + esc(h.id) + '"'
+      + ' title="' + esc(label) + '" aria-label="' + esc(label) + '">'
+      + '<span class="tt-ico" aria-hidden="true">⏰</span><span class="tt-val">' + esc(tm) + '</span></button>'
+      + '</div>';
+  }
+  function habitRowById(id){
+    var h = null;
+    HABITS.forEach(function(x){ if(x.id === id) h = x; });
+    return h;
+  }
+  /* 알약으로 돌려놓기 (편집 취소·같은 값) */
+  function refreshTimeRow(id){
+    var row = document.querySelector('[data-time-row="' + id + '"]');
+    var h = habitRowById(id);
+    if(!row || !h) return;
+    row.outerHTML = habitTimeRow(h);
+  }
+  /* 카드의 ⏰ 알약을 누르면 그 자리에서 시간 고르기가 열립니다 */
+  function openTimeEditor(id){
+    var h = habitRowById(id);
+    var row = document.querySelector('[data-time-row="' + id + '"]');
+    if(!h || !row || row.classList.contains('editing')) return;
+    var cur = habitTimeOf(h);
+    row.classList.add('editing');
+    row.innerHTML = '<input type="time" class="habit-time-input" data-time-input="' + esc(id) + '" step="300" value="'
+      + esc(cur) + '" aria-label="' + esc(T('timeAria', '{task} 시간 바꾸기', { task:habitTitle(id) })) + '">'
+      + '<span class="habit-time-note">' + esc(T('timePickHint', '고르면 바로 저장돼요')) + '</span>';
+    var inp = row.querySelector('input');
+    if(!inp) return;
+    try{ inp.focus({ preventScroll:true }); }catch(e){ try{ inp.focus(); }catch(e2){} }
+    try{ if(inp.showPicker) inp.showPicker(); }catch(e){}
+    var done = false;
+    function commit(){
+      if(done) return;
+      done = true;
+      var v = normClock(inp.value);
+      if(!v || v === cur){ refreshTimeRow(id); return; }
+      applyHabitTime(id, v);
+    }
+    inp.addEventListener('change', commit);
+    inp.addEventListener('blur', function(){ if(!done){ done = true; refreshTimeRow(id); } });
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); commit(); }
+      else if(e.key === 'Escape'){ e.preventDefault(); done = true; refreshTimeRow(id); }
+    });
+  }
+  function applyHabitTime(id, val){
+    if(!setHabitTime(id, val)) return;
+    var rowEl = document.querySelector('.swipe-row[data-swipe="' + id + '"]');
+    if(rowEl){
+      rowEl.classList.add('time-moved');
+      setTimeout(function(){ if(rowEl.isConnected) rowEl.classList.remove('time-moved'); }, 1100);
+    }
+    notice(T('timeChanged', '{task} 시간을 {t}에 맞췄어요', { task:habitTitle(id), t:val }));
+  }
+  /* 설정의 '루틴 시간' 칸 — 바꾸면 바로 저장하고 오늘 목록을 다시 정렬합니다 */
+  function applySettingTime(id, val){
+    var v = normClock(val);
+    if(!v){ syncTimeFields(); return; }
+    var label = habitTitle(id);
+    if(!setHabitTime(id, v)) return;
+    notice(T('timeChanged', '{task} 시간을 {t}에 맞췄어요', { task:label, t:v }));
+  }
+  /* 온보딩에서 고른 주제의 시간을 조정합니다 */
+  function setObTime(id, val){
+    var v = normClock(val);
+    if(!v) return;
+    ob.tasks.forEach(function(t){ if(t.id === id) t.time = v; });
+  }
+
   /* =================theme================= */
   function prefersDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function applyTheme(){
@@ -5728,6 +5952,7 @@ window.HARU_I18N = {
       + '<span class="plus">' + esc(plusChip(h)) + '</span>'
       + checkSvg()
       + '</button>'
+      + habitTimeRow(h)
       + taskLinkHtml(h)
       + memoCardHtml(h.id, { note: memoInvite(title + ' ' + desc) })
       + '</div>';
@@ -5744,7 +5969,8 @@ window.HARU_I18N = {
     var key = todayKey();
     var host = $('#habits');
     var html = '';
-    HABITS.forEach(function(h){
+    /* 오늘 목록은 시간순 — 기상이 먼저 오고 취침이 맨 뒤에 옵니다 */
+    sortedHabits(HABITS).forEach(function(h){
       if(h.id === 'challenge') return;
       /* 오늘 숨긴 루틴은 목록에서 조용히 빠집니다 (아래 '다시 보기'로 언제든 복구) */
       if(isSkipped(key, h.id)) return;
@@ -5768,6 +5994,7 @@ window.HARU_I18N = {
         + '<span class="plus">' + esc(plusChip(h)) + '</span>'
         + checkSvg()
         + '</button>'
+        + habitTimeRow(h)
         + memoCardHtml(h.id, { note: memoInvite(title + ' ' + desc) })
         + '</div>');
     });
@@ -5830,6 +6057,7 @@ window.HARU_I18N = {
       + '<span class="plus">' + esc(plusChip(h)) + '</span>'
       + checkSvg()
       + '</button>'
+      + habitTimeRow(h)
       + (todayCondition() === 'sick' ? '' : '<div class="app-row" role="group" aria-label="' + esc(T('appsAria', '영어 공부 앱 열기')) + '">'
       + appLink('duo', DUOLINGO_URL, T('duolingo', '듀오링고'), T('duoTip', '듀오링고 열기 (duolingo.com)'))
       /* 말해보카는 한국어로 영어를 배우는 앱이라 한국어 화면에서만 함께 보여 줍니다 */
@@ -5864,6 +6092,7 @@ window.HARU_I18N = {
       + '<span class="plus">' + esc(plusChip(h)) + '</span>'
       + checkSvg()
       + '</button>'
+      + habitTimeRow(h)
       /* 아픈 날은 '회복 호흡' — 운동 영상 링크는 숨깁니다 */
       + (todayCondition() === 'sick' ? '' : ytRow('strength:' + parseKey(key).getDay(), T('ytStrength', '유튜브로 따라하기')))
       + memoCardHtml('strength', { note:false })
@@ -5901,6 +6130,7 @@ window.HARU_I18N = {
       + '<span class="plus">' + esc(plusChip(hm)) + '</span>'
       + checkSvg()
       + '</button>'
+      + habitTimeRow(hm)
       + (todayCondition() === 'sick' ? '' : '<div class="chips" role="group" aria-label="' + esc(T('chipsAria', '오늘 연주한 악기')) + '">' + chips + '</div>')
       /* 아픈 날은 '음악 감상' — 기타·베이스 연습 영상 링크는 숨깁니다 */
       + (ytRows && todayCondition() !== 'sick' ? '<div class="yt-rows" role="group" aria-label="' + esc(T('instrRowAria', '악기 연습 영상')) + '">' + ytRows + '</div>' : '')
@@ -6332,6 +6562,8 @@ window.HARU_I18N = {
       if(g || Date.now() < swipeBlockUntil) return;
       /* 메모 글상자·버튼 위에서 시작한 제스처는 스와이프로 보지 않습니다 (글쓰기 방해 금지) */
       if(target && target.closest && target.closest('.memo-wrap, .memo-item, .memo-input')) return;
+      /* 시간 알약·시간 입력 위에서 시작한 제스처도 스와이프로 보지 않습니다 (시간 고치기 방해 금지) */
+      if(target && target.closest && target.closest('.habit-time, .habit-time-input')) return;
       var card = cardOf(target), row = card ? (card.closest ? card.closest('.swipe-row') : null) : null;
       if(!card || !row) return;
       var id = row.getAttribute('data-swipe');
@@ -6711,6 +6943,7 @@ window.HARU_I18N = {
     });
     renderCompanion();
     renderSettingsTasks();
+    renderSettingsTimes();
     renderSettingsCoaches();
     syncInstrumentField();
     closeTaskForm();
@@ -6760,6 +6993,30 @@ window.HARU_I18N = {
     syncInstrumentField();
   }
 
+  /* 설정: 루틴 시간 — 기상·취침 + 사용 중인 태스크를 시간순으로 */
+  function renderSettingsTimes(){
+    var host = $('#setTimes');
+    if(!host) return;
+    var list = sortedHabits(HABITS.filter(function(h){ return h.id !== 'challenge'; }));
+    var cnt = $('#setTimeCount');
+    if(cnt) cnt.textContent = T('timesCount', '{n}개', { n:list.length });
+    var todayWd = WEEKDAYS[parseKey(todayKey()).getDay()];
+    var html = '';
+    list.forEach(function(h){
+      var id = h.id, tm = habitTimeOf(h), note;
+      if(id === 'wake') note = T('timeNoteWake', '오늘({d}) 기상 시간 · 위의 기상 칸과 함께 바뀌어요', { d:todayWd });
+      else if(id === 'sleep') note = T('timeNoteSleep', '취침 시간 · 위의 취침 칸과 함께 바뀌어요');
+      else note = T('timeNoteTask', '{n}분 · {when}', { n:h.minutes, when:(h.weekend ? T('weekend', '주말') : T('daily', '매일')) });
+      html += '<label class="time-row" data-time-set-row="' + esc(id) + '">'
+        + '<span class="tr-ico" aria-hidden="true">' + esc(h.icon || '⏰') + '</span>'
+        + '<span class="tr-t"><b>' + esc(habitTitle(id)) + '</b><small>' + esc(note) + '</small></span>'
+        + '<input type="time" data-time-set="' + esc(id) + '" step="300" value="' + esc(tm)
+        + '" aria-label="' + esc(T('timeAria', '{task} 시간 바꾸기', { task:habitTitle(id) })) + '">'
+        + '</label>';
+    });
+    host.innerHTML = html || '<p class="field-note">' + esc(T('timesEmpty', '아직 사용 중인 루틴이 없어요.')) + '</p>';
+  }
+
   function renderPresetPicks(){
     var host = $('#tfPresets');
     if(!host) return;
@@ -6784,6 +7041,8 @@ window.HARU_I18N = {
     $('#tfTitle').value = t ? t.title : '';
     $('#tfSched').value = t ? t.schedule : 'daily';
     $('#tfMinutes').value = t ? t.minutes : 15;
+    var tfT = $('#tfTime');
+    if(tfT) tfT.value = t ? (normClock(t.time) || defaultTimeFor(t)) : DEFAULT_TASK_TIME;
     $('#tfQuery').value = (t && t.link && t.link.type === 'search') ? t.link.q : '';
     $('#tfUrl').value = (t && t.link && t.link.type === 'url') ? t.link.url : '';
     renderPresetPicks();
@@ -6817,6 +7076,7 @@ window.HARU_I18N = {
     var presetObj = presetKey ? presetById(presetKey) : null;
     if(presetObj && title !== presetObj.title) presetKey = null;
     var taken = (state.tasks || []).some(function(t){ return t.id === (seed ? seed.id : ''); });
+    var tfTimeEl = $('#tfTime');
     var t = normTask({
       id: existing ? existing.id : (seed && !taken ? seed.id : ('task' + Date.now().toString(36))),
       title: title,
@@ -6827,7 +7087,8 @@ window.HARU_I18N = {
       schedule: sched,
       enabled: true,
       preset: presetKey,
-      link: link
+      link: link,
+      time: normClock(tfTimeEl && tfTimeEl.value) || (existing ? existing.time : defaultTimeFor({ id:(seed ? seed.id : ''), preset:presetKey }))
     });
     if(existing){
       for(var i = 0; i < state.tasks.length; i++) if(state.tasks[i].id === t.id) state.tasks[i] = t;
@@ -6931,9 +7192,11 @@ window.HARU_I18N = {
     $('#obCustom').hidden = true;
     $('#obCustomTitle').value = '';
     $('#obCustomQ').value = '';
+    var obct = $('#obCustomTime');
+    if(obct) obct.value = DEFAULT_TASK_TIME;
     if(prefill && state.tasks && state.tasks.length){
       ob.tasks = state.tasks.filter(function(t){ return t.enabled !== false; }).map(function(t){
-        return { id:t.id, title:t.title, icon:t.icon, category:t.category, minutes:t.minutes, exp:t.exp, tone:t.tone, schedule:t.schedule, link:Object.assign({}, t.link) };
+        return { id:t.id, title:t.title, icon:t.icon, category:t.category, minutes:t.minutes, exp:t.exp, tone:t.tone, schedule:t.schedule, link:Object.assign({}, t.link), time:normClock(t.time) || defaultTimeFor(t) };
       });
     }
     renderCompanion();
@@ -7000,15 +7263,18 @@ window.HARU_I18N = {
       html += '<button type="button" class="pick' + (on ? ' on' : '') + '" data-ob-preset="' + p.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
         + '<span class="pi" aria-hidden="true">' + p.icon + '</span>'
         + '<span><span class="pt">' + esc(p.title) + '</span><span class="pc">' + esc((CATEGORIES[p.category] || CATEGORIES.life).label)
-        + ' · ' + esc(T('fmtMin', '{n}분', { n:p.minutes })) + '</span></span>'
+        + ' · ' + esc(T('fmtMin', '{n}분', { n:p.minutes })) + '</span><span class="ptime">⏰ ' + esc(defaultTimeFor({ id:p.id, preset:p.id })) + '</span></span>'
         + '<span class="pk" aria-hidden="true">✓</span></button>';
     });
     $('#obPresets').innerHTML = html;
     var sel = '';
     ob.tasks.forEach(function(t){
+      var tm = normClock(t.time) || defaultTimeFor(t);
       sel += '<div class="row" data-ob-row="' + esc(t.id) + '"><span aria-hidden="true">' + esc(t.icon) + '</span>'
         + '<span>' + esc(t.title) + ' <small>' + esc((CATEGORIES[t.category] || CATEGORIES.life).label + ' · '
-        + (t.schedule === 'weekend' ? T('weekend', '주말') : T('daily', '매일'))) + '</small></span>'
+        + (t.schedule === 'weekend' ? T('weekend', '주말') : T('daily', '매일')) + ' · ' + tm) + '</small></span>'
+        + '<input type="time" data-ob-time="' + esc(t.id) + '" step="300" value="' + esc(tm)
+        + '" aria-label="' + esc(T('timeAria', '{task} 시간 바꾸기', { task:t.title })) + '">'
         + '<button type="button" class="rm" data-ob-remove="' + esc(t.id) + '" aria-label="'
         + esc(T('removeAria', '{name} 빼기', { name:t.title })) + '">✕</button></div>';
     });
@@ -7022,7 +7288,7 @@ window.HARU_I18N = {
     var at = -1;
     ob.tasks.forEach(function(t, i){ if(t.id === id) at = i; });
     if(at === -1){
-      ob.tasks.push({ id:p.id, title:p.title, icon:p.icon, category:p.category, minutes:p.minutes, exp:p.exp, tone:toneForCategory(p.category), schedule:p.schedule, link:Object.assign({}, p.link) });
+      ob.tasks.push({ id:p.id, title:p.title, icon:p.icon, category:p.category, minutes:p.minutes, exp:p.exp, tone:toneForCategory(p.category), schedule:p.schedule, link:Object.assign({}, p.link), time:defaultTimeFor({ id:p.id, preset:p.id }) });
     }else{
       ob.tasks.splice(at, 1);
     }
@@ -7049,11 +7315,14 @@ window.HARU_I18N = {
     var raw = String($('#obCustomQ').value || '').trim();
     var link = /^https?:\/\//i.test(raw) ? { type:'url', url:raw.slice(0, 500) }
       : { type:'search', q:(raw || T('defaultQuery', '{title} 루틴', { title:title })).slice(0, 80) };
+    var obTimeEl = $('#obCustomTime');
     ob.tasks.push({
       id: 'my' + Date.now().toString(36),
       title: title, icon: iconForCategory(cat), category: cat, minutes: 15, exp: 20,
-      tone: toneForCategory(cat), schedule: sched, link: link
+      tone: toneForCategory(cat), schedule: sched, link: link,
+      time: normClock(obTimeEl && obTimeEl.value) || DEFAULT_TASK_TIME
     });
+    if(obTimeEl) obTimeEl.value = DEFAULT_TASK_TIME;
     $('#obCustomTitle').value = '';
     $('#obCustomQ').value = '';
     $('#obCustom').hidden = true;
@@ -7088,13 +7357,16 @@ window.HARU_I18N = {
   function obRenderPreview(){
     var html = '';
     var wakeMin = 8, sleepMin = 10;
-    if(ob.fixed.wake) html += '<li><span aria-hidden="true">☀️</span><span>' + esc(T('wakeTitle', '기상 시간 지키기')) + '</span>'
+    if(ob.fixed.wake) html += '<li><span aria-hidden="true">☀️</span><span>' + esc(T('wakeTitle', '기상 시간 지키기'))
+      + ' <span class="tchip">⏰ ' + esc(wakeTarget(todayKey())) + '</span></span>'
       + '<span class="lk">' + esc(COACHES.health.name + ' · ' + T('obPreviewBasic', '기본 루틴') + ' ' + T('plusMin', '+{n}분', { n:wakeMin })) + '</span></li>';
-    if(ob.fixed.sleep) html += '<li><span aria-hidden="true">🌙</span><span>' + esc(T('sleepTitle', '취침 시간 지키기')) + '</span>'
+    if(ob.fixed.sleep) html += '<li><span aria-hidden="true">🌙</span><span>' + esc(T('sleepTitle', '취침 시간 지키기'))
+      + ' <span class="tchip">⏰ ' + esc(fmtClock(state.settings.sleep)) + '</span></span>'
       + '<span class="lk">' + esc(COACHES.health.name + ' · ' + T('obPreviewBasic', '기본 루틴') + ' ' + T('plusMin', '+{n}분', { n:sleepMin })) + '</span></li>';
     ob.tasks.forEach(function(t){
       var co = COACHES[coachForCategory(t.category)] || COACHES.life;
-      html += '<li><span aria-hidden="true">' + esc(t.icon) + '</span><span>' + esc(t.title) + '</span>'
+      html += '<li><span aria-hidden="true">' + esc(t.icon) + '</span><span>' + esc(t.title)
+        + ' <span class="tchip">⏰ ' + esc(normClock(t.time) || defaultTimeFor(t)) + '</span></span>'
         + '<span class="lk">' + esc(co.name) + ' · ' + esc(linkLabel(t.link)) + '</span></li>';
     });
     html += '<li><span aria-hidden="true">🎲</span><span>' + esc(T('obPreviewChallenge', '오늘의 도전 · 뜻밖의 랜덤 미션'))
@@ -7383,6 +7655,8 @@ window.HARU_I18N = {
         fillCategorySelect($('#tfCat'), pp.category);
         $('#tfSched').value = pp.schedule;
         $('#tfMinutes').value = pp.minutes;
+        var tfTimePick = $('#tfTime');
+        if(tfTimePick) tfTimePick.value = defaultTimeFor({ id:pp.id, preset:pp.id });
         $('#tfQuery').value = (pp.link && pp.link.type === 'search') ? pp.link.q : '';
         $('#tfUrl').value = (pp.link && pp.link.type === 'url') ? pp.link.url : '';
       }
@@ -7452,6 +7726,10 @@ window.HARU_I18N = {
     var dayCell = t.closest('[data-day]');
     if(dayCell){ openDayDetail(dayCell.getAttribute('data-day')); return; }
 
+    /* ---- 루틴 시간: 카드의 ⏰ 알약 → 그 자리에서 시간 고르기 ---- */
+    var timeBtn = t.closest('[data-time-id]');
+    if(timeBtn){ openTimeEditor(timeBtn.getAttribute('data-time-id')); return; }
+
     var habitEl = t.closest('[data-habit]');
     if(habitEl && !t.closest('[data-close]')){
       toggleHabit(habitEl.getAttribute('data-habit'));
@@ -7512,7 +7790,12 @@ window.HARU_I18N = {
 
   document.addEventListener('change', function(e){
     var t = e.target;
-    if(!t || !t.id) return;
+    if(!t || !t.closest) return;
+    var setInp = t.closest('[data-time-set]');
+    if(setInp){ applySettingTime(setInp.getAttribute('data-time-set'), setInp.value); return; }
+    var obTimeInp = t.closest('[data-ob-time]');
+    if(obTimeInp){ setObTime(obTimeInp.getAttribute('data-ob-time'), obTimeInp.value); return; }
+    if(!t.id) return;
     if(t.id === 'obLang' || t.id === 'inpLang'){
       if(lang() !== t.value) setLang(t.value);
       return;
