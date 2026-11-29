@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="하루+">
+<title>하루+ · 루틴과 기대수명</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>하루+ · 루틴과 기대수명</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B2A23'/%3E%3Cpath d='M32 44s-13-8.2-13-17a7.6 7.6 0 0 1 13-5.3A7.6 7.6 0 0 1 45 27c0 8.8-13 17-13 17z' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 /* ============ tokens ============ */
@@ -238,6 +238,56 @@ input,select{font:inherit}
 .toast-undo{margin-left:auto;flex:0 0 auto;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:inherit;font:inherit;font-size:11.5px;font-weight:800;pointer-events:auto}
 .toast-undo:active{transform:scale(.96)}
 
+/* ============ 📝 카드 메모 ============ */
+/* 카드 아래 한 줄짜리 '📝 메모' — 누르면 그 자리에서 펼쳐지는 작은 글상자. 없으면 접힌 채 조용히 있습니다. */
+.habit.memoable{display:block}
+.habit.memoable>.m-top{width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.memo-wrap{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+.memo-wrap.has-note{border-top-style:solid;border-top-color:rgba(201,124,0,.28)}
+.memo-btn{display:flex;align-items:center;gap:5px;width:100%;min-height:26px;padding:2px 0;background:none;border:0;color:var(--ink-3);font:inherit;font-size:11.5px;font-weight:750;letter-spacing:-.01em;line-height:1.3;text-align:left;cursor:pointer}
+.memo-btn .memo-ico{flex:0 0 auto;font-size:12px;line-height:1}
+.memo-btn .memo-lb{flex:0 0 auto}
+.memo-btn .memo-prev{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-weight:650}
+.memo-wrap.has-note .memo-btn{color:var(--amber)}
+.memo-wrap.invites .memo-btn{color:var(--mint-deep)}
+.memo-panel{margin-top:6px}
+.memo-panel[hidden]{display:none}
+.memo-input{display:block;width:100%;box-sizing:border-box;min-height:58px;max-height:220px;padding:9px 11px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;line-height:1.5;resize:vertical;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+.memo-input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+.memo-acts{display:flex;align-items:center;gap:6px;margin-top:6px}
+.memo-count{margin-right:auto;min-width:0;font-size:10.5px;font-weight:650;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.memo-save,.memo-del{flex:0 0 auto;padding:6px 12px;border-radius:9px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.memo-save{background:var(--mint);border-color:transparent;color:#fff}
+.memo-save:active,.memo-del:active{transform:scale(.97)}
+#chMemo{margin-top:11px}
+#chMemo .memo-btn,#chMemo .memo-acts{padding-right:38px}
+#msMemo{margin-top:9px}
+/* ============ 📝 메모 모아보기 ============ */
+.memo-archive-btn{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:12px 14px;border-radius:15px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-soft);color:var(--ink);font:inherit;font-size:13px;font-weight:800;letter-spacing:-.015em;text-align:left;cursor:pointer}
+.memo-archive-btn .ma-ico{flex:0 0 auto;font-size:15px;line-height:1}
+.memo-archive-btn .ma-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.memo-archive-btn b{flex:0 0 auto;margin-left:auto;font-size:11px;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);padding:3px 8px;border-radius:99px;font-variant-numeric:tabular-nums}
+.memo-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+.memo-filter{padding:6px 11px;border-radius:99px;border:1px solid var(--line-2);background:var(--card-soft);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:750;cursor:pointer}
+.memo-filter.on{background:var(--ink);border-color:transparent;color:var(--card)}
+.memo-filter b{font-weight:800;opacity:.62;font-variant-numeric:tabular-nums}
+.memo-filter.on b{opacity:.85}
+.memo-empty{padding:22px 4px;text-align:center;font-size:12px;font-weight:650;color:var(--ink-3);line-height:1.6;word-break:keep-all}
+.memo-list{display:flex;flex-direction:column;gap:8px}
+.memo-item{border:1px solid var(--line);border-radius:14px;background:var(--card-soft);padding:10px 12px}
+.memo-item-top{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:750;color:var(--ink-3)}
+.memo-item-top .mi-date{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.memo-item-t{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink);margin:4px 0 3px;letter-spacing:-.01em}
+.memo-item-body{font-size:12.5px;line-height:1.55;color:var(--ink-2);font-weight:550;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.memo-item-acts{display:flex;gap:6px;margin-top:7px}
+.memo-item-acts button{padding:5px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.memo-item-acts button[data-armed="1"]{background:var(--rose-soft);border-color:rgba(201,75,75,.28);color:var(--rose)}
+.day-stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.day-stat{padding:5px 9px;border-radius:99px;background:var(--card-soft);border:1px solid var(--line);font-size:11px;font-weight:750;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.heat .cell{touch-action:manipulation;padding:0;font:inherit}
+.heat .cell.has-memo{position:relative}
+.heat .cell.has-memo::after{content:'';position:absolute;right:2px;top:2px;width:4px;height:4px;border-radius:50%;background:var(--amber)}
+
 /* ============ challenge ============ */
 .challenge{
   display:block;width:100%;text-align:left;position:relative;overflow:hidden;
@@ -249,6 +299,8 @@ input,select{font:inherit}
 .challenge:active{transform:scale(.988)}
 .challenge.done{border-style:solid;border-color:rgba(14,159,110,.4);background:linear-gradient(135deg,var(--mint-soft),var(--card) 78%)}
 .ch-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ch-top .badge-mode{margin-right:auto;margin-left:2px}
+.ch-top .ch-plus{margin-left:auto}
 .ch-chip{font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--amber);background:rgba(255,255,255,.55);border:1px solid rgba(201,124,0,.24);padding:3px 8px;border-radius:999px}
 :root[data-theme="dark"] .ch-chip{background:rgba(0,0,0,.2)}
 .challenge.done .ch-chip{color:var(--mint-deep);border-color:rgba(14,159,110,.3)}
@@ -884,6 +936,7 @@ input,select{font:inherit}
         </button>
         <p class="ms-tip" id="msTip"></p>
         <span class="ms-why" id="msWhy" hidden></span>
+        <div id="msMemo"></div>
       </div>
 
       <div class="sec-head">
@@ -894,6 +947,7 @@ input,select{font:inherit}
         <button type="button" class="ch-main" data-habit="challenge" aria-pressed="false">
           <div class="ch-top">
             <span class="ch-chip">🎲 오늘만의 미션</span>
+            <span class="ch-badge" id="chBadge" hidden></span>
             <span class="ch-plus">+12분</span>
           </div>
           <div class="ch-title" id="chTitle">오늘의 도전</div>
@@ -904,6 +958,7 @@ input,select{font:inherit}
           <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 10 18l9.5-11"/></svg></span>
         </button>
         <div id="chVideoRow" hidden></div>
+        <div id="chMemo"></div>
       </div>
 
       <div class="sec-head">
@@ -924,6 +979,9 @@ input,select{font:inherit}
         <h1>기록</h1>
         <p>쌓인 시간은 사라지지 않아요</p>
       </div>
+      <button type="button" class="memo-archive-btn" id="btnMemoArchiveTop" data-memo-archive aria-label="메모 모아보기">
+        <span class="ma-ico" aria-hidden="true">📝</span><span class="ma-t">메모 모아보기</span><b id="memoArchiveCountTop">0</b>
+      </button>
       <div class="stat-grid">
         <div class="stat"><span>연속 달성</span><strong id="hStreak" class="num">0일</strong></div>
         <div class="stat"><span>최근 7일 달성일</span><strong id="hDays" class="num">0일</strong></div>
@@ -945,6 +1003,9 @@ input,select{font:inherit}
           <span>많음</span>
         </div>
       </div>
+      <button type="button" class="memo-archive-btn" id="btnMemoArchive" data-memo-archive aria-label="메모 모아보기">
+        <span class="ma-ico" aria-hidden="true">📝</span><span class="ma-t">메모 모아보기</span><b id="memoArchiveCount">0</b>
+      </button>
       <div class="card note-card" id="noteCard">하루 루틴 중 3분의 2 이상을 채우면 '달성'으로 기록돼요. 모든 기록은 이 기기(브라우저)에만 저장되고 서버로 보내지 않아요.</div>
     </section>
 
@@ -1067,6 +1128,24 @@ input,select{font:inherit}
       <button class="btn-danger" id="btnReset">모든 기록 초기화</button>
     </div>
   </div>
+</section>
+
+<section class="sheet" id="sheetMemo" role="dialog" aria-modal="true" aria-labelledby="memoTitle" aria-hidden="true">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <h2 id="memoTitle">메모 모아보기</h2>
+    <button class="sheet-close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="memoArchiveBody"></div>
+</section>
+
+<section class="sheet" id="sheetDay" role="dialog" aria-modal="true" aria-labelledby="dayTitle" aria-hidden="true">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <h2 id="dayTitle">하루 자세히</h2>
+    <button class="sheet-close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="dayBody"></div>
 </section>
 
 <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
@@ -1534,6 +1613,46 @@ window.HARU_I18N = {
       pushStudyBonus: 'one more expression',
       pushMusicBonus: 'one more bar',
       pushCustomBonus: 'one more minute',
+      memoAdd: 'Note',
+      memoEdit: 'Edit',
+      memoEditItem: 'Edit',
+      memoSave: 'Save',
+      memoClear: 'Clear',
+      memoDelete: 'Delete',
+      memoDeleteArmed: 'Tap again',
+      memoDeleted: 'Note deleted',
+      memoRemoved: 'Note cleared',
+      memoSaved: '📝 Note saved',
+      memoPh: 'One line for this card (saved on this device only)',
+      memoPhInvite: 'Write the one thing that came up today',
+      memoPhShort: 'Leave a line',
+      memoInputAria: 'Note text',
+      memoAria: 'Write a note on {task}',
+      memoLen: '{n}/{max}',
+      memoHas: 'has a note',
+      memoToday: 'today',
+      memoCount: '{n}',
+      memoKindChallenge: 'Challenge',
+      memoKindMission: 'Mission',
+      memoKindRoutine: 'Routine',
+      memoArchive: 'Memo archive',
+      memoFilterAll: 'All',
+      memoFilterChallenge: 'Challenges',
+      memoFilterMission: 'Missions',
+      memoFilterRoutine: 'Routines',
+      memoFilterAria: 'Choose the kind of memo',
+      memoNone: 'No notes yet. Tap 📝 on a challenge, mission or routine card to leave a line.',
+      memoNoneFilter: 'No notes of this kind yet.',
+      memoDayNone: 'No notes on this day.',
+      dayDetailTitle: 'Day detail',
+      dayDoneStat: '{d}/{t} done',
+      dayMemoTitle: 'Notes on this day',
+      chPlusRest: '+0 min / 🛡️ recovery',
+      chPlusTiny: '~2 min',
+      chTinyTitle: '{title} · just 2 min',
+      chTinyDesc: 'Only the lightest part for 2 minutes — as much as your body wants',
+      chRestDay: 'Recovery mode · nothing strenuous',
+      chTinyDay: 'Tired day · 2-minute version',
       closed: 'Close'
     },
     data: {
@@ -1624,6 +1743,16 @@ window.HARU_I18N = {
         { title: '15-minute walk at sunset', desc: 'Find some daylight if you can', tip: 'An evening walk brings bedtime forward.' },
         { title: 'Skip sweet drinks once today', desc: 'Just once', tip: 'Liquid sugar hides hunger from you.' }
       ],
+      restChallenges: [
+        { title: 'Sip a warm cup of tea', desc: 'Slowly, one sip at a time', tip: 'Warm water warms the body and settles the mind.' },
+        { title: 'Write one line about how your body feels', desc: 'Where it hurts, briefly', tip: 'Writing it down saves tomorrow-you some guessing.' },
+        { title: 'Close your eyes and rest for a minute', desc: 'Dim the lights, just count your breath', tip: 'A minute of doing nothing is recovery.' },
+        { title: 'Bring one small thing you are grateful for to mind', desc: 'Just one that comes up', tip: 'Even on a sick day there is one. Finding it starts recovery.' },
+        { title: 'Open a window and take three deep breaths', desc: 'Outside air and daylight, briefly', tip: 'Fresh air clears the head.' },
+        { title: 'Warm your hands and feet with lukewarm water', desc: 'A little warmth is enough', tip: 'Warm hands and feet settle the whole body.' },
+        { title: 'Listen to one quiet song you love', desc: 'Low volume, eyes closed', tip: 'Quiet music eases anxiety and pain.' },
+        { title: 'Do nothing at all today', desc: 'Resting is today’s mission', tip: 'Rest is part of the routine. A rest day is medicine.' }
+      ],
       msg: {
         check: {
           wake: ['{wake} done! Protecting the morning changes the whole day, a little at a time.',
@@ -1681,7 +1810,7 @@ window.HARU_I18N = {
                 'Three minutes on {inst} — one low line is enough.']
           },
           challenge: ['A two-minute version of today’s challenge still counts as done.',
-                      'Pick the lightest part of the challenge; that is enough on a tired day.'],
+                      'Pick the lightest part of the challenge — two minutes is enough on a tired day.'],
           _default: ['{task} in its two-minute minimum — that alone kept today going.',
                      '{task} in two minutes is enough. Small wins keep the flow.']
         },
@@ -1749,7 +1878,7 @@ window.HARU_I18N = {
             health: ['Recovery comes first today. Take your medicine, sip warm water and sleep well.',
                      'On a sick day, resting is the workout. Under the blanket is today’s training ground.'],
             mind: ['It is all right to do nothing today. This is time to listen to your body.',
-                   'Resting well is practice too. That one thing is enough today.'],
+                   'Resting well is today’s routine too. That one thing is enough.'],
             music: ['Let your body rest instead of the instrument today. Your hands will remember tomorrow.',
                     'Even while resting, your ears learn music. Just listen quietly to a song you love.'],
             life: ['Put the plan aside for now. Recovery is part of the routine too.',
@@ -2189,6 +2318,46 @@ window.HARU_I18N = {
       pushStudyBonus: 'une expression de plus',
       pushMusicBonus: 'une mesure de plus',
       pushCustomBonus: 'une minute de plus',
+      memoAdd: 'Note',
+      memoEdit: 'Modifier',
+      memoEditItem: 'Modifier',
+      memoSave: 'Enregistrer',
+      memoClear: 'Effacer',
+      memoDelete: 'Supprimer',
+      memoDeleteArmed: 'Encore une fois',
+      memoDeleted: 'Note supprimée',
+      memoRemoved: 'Note effacée',
+      memoSaved: '📝 Note enregistrée',
+      memoPh: 'Une ligne pour cette carte (enregistrée sur cet appareil seulement)',
+      memoPhInvite: 'Écrivez la chose qui vous est venue aujourd’hui',
+      memoPhShort: 'Laisser une ligne',
+      memoInputAria: 'Texte de la note',
+      memoAria: 'Écrire une note sur {task}',
+      memoLen: '{n}/{max}',
+      memoHas: 'note présente',
+      memoToday: 'aujourd’hui',
+      memoCount: '{n}',
+      memoKindChallenge: 'Défi',
+      memoKindMission: 'Mission',
+      memoKindRoutine: 'Routine',
+      memoArchive: 'Mes notes',
+      memoFilterAll: 'Tout',
+      memoFilterChallenge: 'Défis',
+      memoFilterMission: 'Missions',
+      memoFilterRoutine: 'Routines',
+      memoFilterAria: 'Choisir le type de note',
+      memoNone: 'Pas encore de note. Touchez 📝 sur une carte de défi, de mission ou de routine pour laisser une ligne.',
+      memoNoneFilter: 'Aucune note de ce type pour le moment.',
+      memoDayNone: 'Aucune note ce jour-là.',
+      dayDetailTitle: 'Détail du jour',
+      dayDoneStat: '{d}/{t} faits',
+      dayMemoTitle: 'Notes de ce jour',
+      chPlusRest: '+0 min / 🛡️ récupération',
+      chPlusTiny: '~2 min',
+      chTinyTitle: '{title} · juste 2 min',
+      chTinyDesc: 'Seulement la partie la plus légère, 2 minutes — autant que votre corps veut',
+      chRestDay: 'Mode récupération · rien d’intense',
+      chTinyDay: 'Jour fatigué · version 2 minutes',
       closed: 'Fermer'
     },
     data: {
@@ -2279,6 +2448,16 @@ window.HARU_I18N = {
         { title: '15 minutes de marche au coucher du soleil', desc: 'Cherchez la lumière si possible', tip: 'Marcher le soir avance l’heure du coucher.' },
         { title: 'Sauter les boissons sucrées une fois', desc: 'Une seule fois', tip: 'Le sucre liquide cache la faim.' }
       ],
+      restChallenges: [
+        { title: 'Siroter une tasse de thé tiède', desc: 'Doucement, gorgée par gorgée', tip: 'L’eau tiède réchauffe le corps et apaise l’esprit.' },
+        { title: 'Noter en une ligne l’état de votre corps', desc: 'Où ça fait mal, brièvement', tip: 'L’écrire épargne des devinettes au vous de demain.' },
+        { title: 'Fermer les yeux et se reposer une minute', desc: 'Baissez la lumière, comptez seulement le souffle', tip: 'Une minute à ne rien faire, c’est de la récupération.' },
+        { title: 'Penser à une petite chose pour laquelle vous êtes reconnaissant', desc: 'Juste une qui vient', tip: 'Même malade, il y en a une. La trouver commence la guérison.' },
+        { title: 'Ouvrir la fenêtre et respirer profondément trois fois', desc: 'Air extérieur et lumière, brièvement', tip: 'L’air frais éclaircit la tête.' },
+        { title: 'Réchauffer mains et pieds à l’eau tiède', desc: 'Un peu de chaleur suffit', tip: 'Des mains et des pieds chauds apaisent tout le corps.' },
+        { title: 'Écouter une chanson calme que vous aimez', desc: 'Volume bas, yeux fermés', tip: 'Une musique calme allège l’anxiété et la douleur.' },
+        { title: 'Ne rien faire du tout aujourd’hui', desc: 'Se reposer est la mission du jour', tip: 'Le repos fait partie de la routine. Un jour de repos, c’est un remède.' }
+      ],
       msg: {
         check: {
           wake: ['{wake} noté ! Protéger le matin change toute la journée, un peu à la fois.',
@@ -2336,7 +2515,7 @@ window.HARU_I18N = {
                 'Trois minutes sur {inst} — une seule ligne de grave suffit.']
           },
           challenge: ['Deux minutes du défi du jour comptent comme fait.',
-                      'Prenez la partie la plus légère du défi : cela suffit un jour fatigué.'],
+                      'Prenez la partie la plus légère du défi — deux minutes suffisent un jour fatigué.'],
           _default: ['{task} en version minimum de deux minutes — cela a suffi à tenir la journée.',
                      '{task} en deux minutes suffit. Les petites réussites gardent le fil.']
         },
@@ -3235,6 +3414,20 @@ window.HARU_I18N = {
     { title:'물 대신 단 음료 참기', desc:'오늘 한 번만', coach:'health', tip:'액상과당은 배고픔을 잘 못 느끼게 해요.' }
   ];
 
+  /* 🤒 아픈 날(회복 모드)의 오늘의 도전 — 몸을 쓰지 않는 조용한 회복만 모았습니다.
+     계단·스쿼트·빠른 걷기처럼 몸을 몰아붙이는 도전은 아픈 날 후보에 아예 들어가지 않습니다.
+     note:true 는 '한 줄 남기면 좋은' 도전이라 메모 입력을 살짝 권합니다. */
+  var REST_CHALLENGES = [
+    { title:'따뜻한 차 한 잔 마시기', desc:'천천히, 한 모금씩', coach:'health', tip:'따뜻한 물은 몸을 데우고 마음을 가라앉혀요.' },
+    { title:'오늘 몸 상태 한 줄 남기기', desc:'어디가 어떻게 불편한지 짧게', coach:'mind', note:true, tip:'적어 두면 내일의 내가 덜 헤매요.' },
+    { title:'눈 감고 1분 쉬기', desc:'불을 낮추고 숨만 세어 보기', coach:'mind', tip:'아무것도 하지 않는 1분이 회복이 돼요.' },
+    { title:'감사한 작은 일 1가지 떠올리기', desc:'떠오르는 것 하나만', coach:'mind', note:true, tip:'아픈 날에도 하나는 있어요. 그걸 찾는 게 회복의 시작이에요.' },
+    { title:'창문 열고 깊게 숨 쉬기 3번', desc:'바깥 공기와 밝은 빛만 잠깐', coach:'health', tip:'신선한 공기는 머리를 맑게 해요.' },
+    { title:'따뜻한 물로 손발 데우기', desc:'짧게라도 온기를', coach:'health', tip:'손발이 따뜻해지면 몸 전체가 편안해져요.' },
+    { title:'좋아하는 조용한 곡 1곡 듣기', desc:'볼륨은 낮게, 눈은 감고', coach:'music', tip:'조용한 음악은 불안과 통증을 가볍게 해요.' },
+    { title:'오늘은 아무것도 안 하기', desc:'쉬는 것도 오늘의 미션', coach:'mind', tip:'회복도 루틴이에요. 쉬는 날이 약이 돼요.' }
+  ];
+
   var MSG = {
     check:{
       wake:[
@@ -3309,7 +3502,7 @@ window.HARU_I18N = {
            '{inst} 꺼내서 3분 — 저음 한 줄이면 충분해요.']
       },
       challenge:['지친 날의 도전, 2분만 해도 해낸 거예요.',
-                 '오늘은 도전에서 가장 가벼운 부분만 골라도 충분해요.'],
+                 '오늘은 도전의 가장 가벼운 부분만 2분이면 충분해요.'],
       _default:['{task} 2분 최소 버전, 그것만으로 오늘은 이어졌어요.',
                 '{task} 2분이면 충분해요. 작은 성공이 흐름을 지켜요.']
     },
@@ -3407,7 +3600,7 @@ window.HARU_I18N = {
         ],
         mind:[
           '아픈 날엔 아무것도 안 해도 괜찮아요. 지금은 몸의 말을 듣는 시간이에요.',
-          '잘 쉬는 것도 연습이에요. 오늘은 그것 하나만 해내면 충분해요.'
+          '잘 쉬는 것도 오늘의 루틴이에요. 그것 하나만 해내면 충분해요.'
         ],
         music:[
           '오늘은 악기 대신 몸을 쉬게 해요. 손은 내일도 그 소리를 기억해요.',
@@ -3549,7 +3742,8 @@ window.HARU_I18N = {
   var LANG_LABEL = { ko:'한국어', en:'English', fr:'Français' };
   var BASE = {
     coaches: COACHES, categories: CATEGORIES, presets: TASK_PRESETS,
-    missions: MISSIONS, restMissions: REST_MISSIONS, challenges: CHALLENGES, ranks: RANKS,
+    missions: MISSIONS, restMissions: REST_MISSIONS, challenges: CHALLENGES,
+    restChallenges: REST_CHALLENGES, ranks: RANKS,
     strength: STRENGTH_DAYS, msg: MSG, rpg: RPG_LINES, weekdays: WEEKDAYS
   };
   var staticNodes = null;
@@ -3639,6 +3833,10 @@ window.HARU_I18N = {
       var tr = d && d.challenges && d.challenges[i];
       return tr ? Object.assign({}, c, { title:tr.title || c.title, desc:tr.desc || c.desc, tip:tr.tip || c.tip }) : c;
     });
+    REST_CHALLENGES = (BASE.restChallenges || []).map(function(c, i){
+      var tr = d && d.restChallenges && d.restChallenges[i];
+      return tr ? Object.assign({}, c, { title:tr.title || c.title, desc:tr.desc || c.desc, tip:tr.tip || c.tip }) : c;
+    });
     RANKS = BASE.ranks.map(function(r, i){
       var tr = d && d.ranks && d.ranks[i];
       return tr ? Object.assign({}, r, { name:tr }) : r;
@@ -3660,6 +3858,7 @@ window.HARU_I18N = {
     '누적 기대수명':'statTotal', '지금 기대수명':'statProj',
     '지금까지':'lifeNow', '예상':'lifeTarget',
     '오늘의 루틴':'secRoutines', '뜻밖의 랜덤 미션':'secMission', '오늘의 도전':'secChallenge',
+    '메모 모아보기':'memoArchive', '하루 자세히':'dayDetailTitle',
     '분':'heroUnit', '+8분':'obPlus8', '+10분':'obPlus10', '+12분':'challengePlus',
     '🎲 오늘의 뜻밖의 랜덤 미션':'missionChip',
     '고른 주제에 맞춰 코치를 자동으로 붙였어요. 응원받고 싶은 코치만 남겨도 돼요.':'obCoachTop',
@@ -3702,7 +3901,7 @@ window.HARU_I18N = {
   };
   var KO_ARIA = {
     '닫기':'closed', '설정 열기':'openSettings', '응원받기':'cheerAria',
-    '다른 영상 보기':'ytNext', '영어 공부 앱 열기':'appsAria'
+    '다른 영상 보기':'ytNext', '영어 공부 앱 열기':'appsAria', '메모 모아보기':'memoArchive'
   };
 
   function collectStatic(){
@@ -4182,10 +4381,41 @@ window.HARU_I18N = {
   function projectedYears(){
     return Number(state.settings.baseline) + totalMinutes() / (365.2425 * 1440);
   }
+  /* 오늘의 도전 — 그날의 컨디션을 먼저 봅니다.
+     🤒 아픈 날이면 계단·스쿼트 같은 정상 도전 대신 가만한 회복 도전만, 😴 지친 날이면 2분 버전으로 보여 줍니다. */
   function challengeFor(key){
-    var n = dayNumber(key);
+    var k = key || todayKey();
+    var n = dayNumber(k), d = state.days[k];
+    if(d && d.condition === 'sick' && REST_CHALLENGES.length){
+      var rl = REST_CHALLENGES.length;
+      return REST_CHALLENGES[((n % rl) + rl) % rl];
+    }
     var len = CHALLENGES.length;
     return CHALLENGES[((n % len) + len) % len];
+  }
+  /* 카드에 그릴 제목·부제·보상·배지 — 컨디션에 따라 실제로 바뀝니다 */
+  function challengeView(key){
+    var k = key || todayKey();
+    var ch = challengeFor(k);
+    var cond = (state.days[k] && state.days[k].condition) || '';
+    var v = { ch:ch, cond:cond, mode:'', title:ch.title, desc:ch.desc, tip:ch.tip, note:!!ch.note };
+    if(cond === 'sick'){
+      v.mode = 'recovery';
+      v.coin = T('chPlusRest', '+0분 / 🛡️ 회복');
+      v.day = T('chRestDay', '회복 모드 · 몸을 쓰지 않아요');
+      return v;
+    }
+    if(cond === 'tired'){
+      v.mode = 'tiny';
+      v.title = T('chTinyTitle', '{title} · 2분만', { title:ch.title });
+      v.desc = T('chTinyDesc', '가장 가벼운 부분만 2분 · 몸이 원하는 만큼만');
+      v.coin = T('chPlusTiny', '~2분');
+      v.day = T('chTinyDay', '지친 날 · 2분 버전');
+      return v;
+    }
+    v.coin = T('challengePlus', '+12분');
+    v.day = T('challengeDayFmt', '{w}요일의 미션', { w:WEEKDAYS[parseKey(k).getDay()] });
+    return v;
   }
 
   /* =================rpg / mission helpers================= */
@@ -5071,6 +5301,326 @@ window.HARU_I18N = {
     if(img.complete && img.naturalWidth === 0 && img.parentNode) img.parentNode.classList.add('no-img');
   }
 
+  /* =================📝 카드 메모================= */
+  /* 오늘 기록(days[날짜].notes[카드 id])에만 담습니다. 서버로 보내지 않고 그날의 그 카드에만 붙어요.
+     쓰기·되돌아보기 미션(감사 한 줄, 잘한 일 적기, 몸 상태 남기기)은 입력을 살짝 권합니다. */
+  var MEMO_MAX = 1000;
+  var MEMO_HINT = /적기|적어|떠올리기|남기기|남겨|메모|일기|쓰기|한 줄|기록|write|wrote|note|jot|journal|gratitude|reflect|écri|noter|une ligne/i;
+
+  function noteOf(key, id){
+    var d = state.days[key];
+    return (d && d.notes && typeof d.notes[id] === 'string') ? d.notes[id] : '';
+  }
+  function noteCount(){
+    var n = 0;
+    Object.keys(state.days || {}).forEach(function(k){
+      var notes = state.days[k] && state.days[k].notes;
+      if(!notes) return;
+      Object.keys(notes).forEach(function(id){ if(notes[id]) n++; });
+    });
+    return n;
+  }
+  function memoPreview(text){
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    return s.length > 42 ? s.slice(0, 42) + '…' : s;
+  }
+  function memoInvite(text){ return MEMO_HINT.test(String(text || '')); }
+  function memoKind(id){
+    if(id === 'challenge') return 'challenge';
+    if(id === 'mission') return 'mission';
+    return 'routine';
+  }
+  function habitTitleSafe(id){
+    if(id === 'music') return T('musicTitle', '악기 연습');
+    for(var i = 0; i < HABITS.length; i++) if(HABITS[i].id === id) return HABITS[i].title;
+    return id;
+  }
+  function habitIconSafe(id){
+    for(var i = 0; i < HABITS.length; i++) if(HABITS[i].id === id) return HABITS[i].icon || '📝';
+    return '📝';
+  }
+  function memoLabel(id){
+    if(id === 'challenge') return T('secChallenge', '오늘의 도전');
+    if(id === 'mission') return T('secMission', '뜻밖의 랜덤 미션');
+    return habitTitleSafe(id);
+  }
+  function memoTitleFor(key, id){
+    if(id === 'challenge') return challengeFor(key).title;
+    if(id === 'mission'){ var m = missionFor(key); return (m && m.t) || T('secMission', '뜻밖의 랜덤 미션'); }
+    return habitTitleSafe(id);
+  }
+  function memoIconFor(key, id){
+    if(id === 'challenge') return '🎲';
+    if(id === 'mission'){ var m = missionFor(key); return (m && m.icon) || '🎲'; }
+    return habitIconSafe(id);
+  }
+  /* 카드 안의 한 줄짜리 메모 토글 — 메모가 있으면 '수정'과 미리보기, 없으면 '메모'만 */
+  function memoCardHtml(id, opt){
+    opt = opt || {};
+    var key = opt.key || todayKey();
+    var text = noteOf(key, id);
+    var has = !!String(text).length;
+    var invite = opt.note === true;
+    var ph = invite ? T('memoPhInvite', '오늘 떠오른 한 가지를 이 자리에 적어 보세요')
+                    : T('memoPh', '이 카드에 남길 한 줄 (이 기기에만 저장돼요)');
+    var prev = has ? memoPreview(text) : (invite ? T('memoPhShort', '한 줄 남겨 보기') : '');
+    return '<div class="memo-wrap' + (has ? ' has-note' : '') + (invite ? ' invites' : '')
+      + '" data-memo="' + esc(id) + '" data-memo-day="' + esc(key) + '">'
+      + '<button type="button" class="memo-btn" data-memo-toggle aria-expanded="false" aria-label="'
+      + esc(T('memoAria', '{task} 메모 쓰기', { task:memoLabel(id) })) + '">'
+      + '<span class="memo-ico" aria-hidden="true">📝</span>'
+      + '<span class="memo-lb">' + esc(has ? T('memoEdit', '수정') : T('memoAdd', '메모')) + '</span>'
+      + '<span class="memo-prev">' + esc(prev) + '</span>'
+      + '</button>'
+      + '<div class="memo-panel" hidden>'
+      + '<textarea class="memo-input" rows="2" maxlength="' + MEMO_MAX + '" placeholder="' + esc(ph)
+      + '" aria-label="' + esc(T('memoInputAria', '메모 내용')) + '">' + esc(text) + '</textarea>'
+      + '<div class="memo-acts"><span class="memo-count"></span>'
+      + '<button type="button" class="memo-del" data-memo-clear>' + esc(T('memoClear', '지우기')) + '</button>'
+      + '<button type="button" class="memo-save" data-memo-save>' + esc(T('memoSave', '저장')) + '</button>'
+      + '</div></div></div>';
+  }
+  function setNote(key, id, text){
+    var t = String(text == null ? '' : text).replace(/^\s+|\s+$/g, '');
+    if(t.length > MEMO_MAX) t = t.slice(0, MEMO_MAX);
+    var d = getDay(key, true);
+    if(t){
+      if(!d.notes || typeof d.notes !== 'object') d.notes = {};
+      d.notes[id] = t;
+    }else if(d.notes){
+      delete d.notes[id];
+      if(!Object.keys(d.notes).length) delete d.notes;
+    }
+    save();
+    syncMemoCount();
+    if(openSheetId === 'sheetMemo') renderMemoArchive();
+    if(openSheetId === 'sheetDay') renderDayDetail();
+  }
+  function memoInfoOf(wrap){
+    return { key:(wrap && wrap.getAttribute('data-memo-day')) || todayKey(),
+             id:(wrap && wrap.getAttribute('data-memo')) || '' };
+  }
+  function syncMemoWrap(wrap){
+    if(!wrap) return;
+    var info = memoInfoOf(wrap), text = noteOf(info.key, info.id), has = !!text;
+    wrap.classList.toggle('has-note', has);
+    var btn = wrap.querySelector('[data-memo-toggle]');
+    if(!btn) return;
+    var lb = btn.querySelector('.memo-lb'), pv = btn.querySelector('.memo-prev');
+    if(lb) lb.textContent = has ? T('memoEdit', '수정') : T('memoAdd', '메모');
+    if(pv) pv.textContent = has ? memoPreview(text)
+      : (wrap.classList.contains('invites') ? T('memoPhShort', '한 줄 남겨 보기') : '');
+  }
+  function syncMemoCount(){
+    var n = noteCount(), txt = T('memoCount', '{n}개', { n:n });
+    ['#memoArchiveCount', '#memoArchiveCountTop'].forEach(function(sel){
+      var el = $(sel); if(el) el.textContent = txt;
+    });
+  }
+  function updateMemoCount(panel){
+    if(!panel) return;
+    var ta = panel.querySelector('textarea'), c = panel.querySelector('.memo-count');
+    if(c && ta) c.textContent = T('memoLen', '{n}/{max}', { n:ta.value.length, max:MEMO_MAX });
+  }
+  function openMemoPanel(wrap, focus){
+    if(!wrap) return;
+    var panel = wrap.querySelector('.memo-panel');
+    if(!panel) return;
+    panel.hidden = false;
+    var btn = wrap.querySelector('[data-memo-toggle]');
+    if(btn) btn.setAttribute('aria-expanded', 'true');
+    var ta = panel.querySelector('textarea');
+    if(ta){
+      updateMemoCount(panel);
+      if(focus !== false){ try{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){} }
+    }
+  }
+  function closeMemoPanel(wrap){
+    if(!wrap) return;
+    var panel = wrap.querySelector('.memo-panel');
+    if(!panel) return;
+    panel.hidden = true;
+    var btn = wrap.querySelector('[data-memo-toggle]');
+    if(btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  function toggleMemoPanel(btn){
+    var wrap = btn && btn.closest ? btn.closest('.memo-wrap') : null;
+    if(!wrap) return;
+    var panel = wrap.querySelector('.memo-panel');
+    if(panel && !panel.hidden) closeMemoPanel(wrap);
+    else openMemoPanel(wrap);
+  }
+  function saveMemoFrom(btn){
+    var wrap = btn && btn.closest ? btn.closest('.memo-wrap') : null;
+    if(!wrap) return;
+    var info = memoInfoOf(wrap), ta = wrap.querySelector('textarea');
+    var text = ta ? ta.value : '';
+    setNote(info.key, info.id, text);
+    closeMemoPanel(wrap);
+    syncMemoWrap(wrap);
+    notice(String(text).replace(/\s+/g, '') ? T('memoSaved', '📝 메모를 저장했어요')
+                                             : T('memoRemoved', '메모를 지웠어요'));
+  }
+  function clearMemoFrom(btn){
+    var wrap = btn && btn.closest ? btn.closest('.memo-wrap') : null;
+    if(!wrap) return;
+    var info = memoInfoOf(wrap);
+    setNote(info.key, info.id, '');
+    var ta = wrap.querySelector('textarea');
+    if(ta) ta.value = '';
+    closeMemoPanel(wrap);
+    syncMemoWrap(wrap);
+    notice(T('memoRemoved', '메모를 지웠어요'));
+  }
+  /* =================📝 메모 모아보기================= */
+  var memoFilter = 'all', dayDetailKey = null;
+  function memoOrder(id){
+    if(id === 'challenge') return 0;
+    if(id === 'mission') return 1;
+    for(var i = 0; i < HABITS.length; i++) if(HABITS[i].id === id) return 10 + i;
+    return 90;
+  }
+  function memoList(filter){
+    var out = [];
+    Object.keys(state.days || {}).forEach(function(k){
+      var notes = state.days[k] && state.days[k].notes;
+      if(!notes) return;
+      Object.keys(notes).forEach(function(id){
+        var text = String(notes[id] || '');
+        if(!text) return;
+        var kind = memoKind(id);
+        if(filter && filter !== 'all' && filter !== kind) return;
+        out.push({ key:k, id:id, text:text, kind:kind, order:memoOrder(id) });
+      });
+    });
+    out.sort(function(a, b){
+      if(a.key !== b.key) return a.key < b.key ? 1 : -1;      /* 최신 날짜가 위로 */
+      if(a.order !== b.order) return a.order - b.order;
+      return a.id < b.id ? -1 : 1;
+    });
+    return out;
+  }
+  function fmtMemoDate(key){
+    var d = parseKey(key);
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' (' + (WEEKDAYS[d.getDay()] || '') + ')';
+  }
+  function memoItemHtml(m){
+    var kind = m.kind === 'challenge' ? T('memoKindChallenge', '도전')
+      : m.kind === 'mission' ? T('memoKindMission', '미션') : T('memoKindRoutine', '루틴');
+    return '<div class="memo-item" data-memo-item data-memo="' + esc(m.id) + '" data-memo-day="' + esc(m.key) + '">'
+      + '<div class="memo-item-top"><span class="mi-date">' + esc(fmtMemoDate(m.key))
+      + (m.key === todayKey() ? ' · ' + esc(T('memoToday', '오늘')) : '') + '</span>'
+      + '<span>' + esc(kind) + '</span></div>'
+      + '<div class="memo-item-t"><span aria-hidden="true">' + esc(memoIconFor(m.key, m.id)) + '</span><span>'
+      + esc(memoTitleFor(m.key, m.id)) + '</span></div>'
+      + '<div class="memo-item-body">' + esc(m.text) + '</div>'
+      + '<div class="memo-item-acts">'
+      + '<button type="button" data-memo-edit>' + esc(T('memoEditItem', '고치기')) + '</button>'
+      + '<button type="button" data-memo-remove>' + esc(T('memoDelete', '지우기')) + '</button>'
+      + '</div></div>';
+  }
+  function renderMemoArchive(){
+    var host = $('#memoArchiveBody');
+    var all = memoList('all');
+    if(!host) return;
+    var counts = { all:all.length, challenge:0, mission:0, routine:0 };
+    all.forEach(function(m){ counts[m.kind]++; });
+    var filters = [['all', T('memoFilterAll', '전체')], ['challenge', T('memoFilterChallenge', '도전')],
+                   ['mission', T('memoFilterMission', '미션')], ['routine', T('memoFilterRoutine', '루틴')]];
+    var fh = '<div class="memo-filters" role="group" aria-label="' + esc(T('memoFilterAria', '메모 종류 고르기')) + '">';
+    filters.forEach(function(f){
+      var on = memoFilter === f[0];
+      fh += '<button type="button" class="memo-filter' + (on ? ' on' : '') + '" data-memo-filter="' + f[0]
+        + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(f[1]) + ' <b>' + counts[f[0]] + '</b></button>';
+    });
+    fh += '</div>';
+    var list = memoList(memoFilter), body;
+    if(!list.length){
+      body = '<p class="memo-empty">' + esc(all.length
+        ? T('memoNoneFilter', '이 종류로 남긴 메모는 아직 없어요.')
+        : T('memoNone', '아직 남긴 메모가 없어요. 오늘의 도전·미션·루틴 카드의 📝 메모를 눌러 한 줄 남겨 보세요.')) + '</p>';
+    }else{
+      body = '<div class="memo-list">' + list.map(memoItemHtml).join('') + '</div>';
+    }
+    host.innerHTML = fh + body;
+    syncMemoCount();
+  }
+  function openDayDetail(key){
+    if(!key) return;
+    dayDetailKey = key;
+    openSheet('sheetDay');
+  }
+  function renderDayDetail(){
+    var key = dayDetailKey || todayKey();
+    var title = $('#dayTitle');
+    if(title) title.textContent = fmtMemoDate(key) + ' · ' + T('dayDetailTitle', '하루 자세히');
+    var host = $('#dayBody');
+    if(!host) return;
+    var done = dayDone(key), act = activeCount(key) || 1;
+    var cond = (state.days[key] && state.days[key].condition) || '';
+    var memos = memoList('all').filter(function(m){ return m.key === key; });
+    var html = '<div class="day-stats">'
+      + '<span class="day-stat">' + esc(T('dayDoneStat', '{d}/{t} 완료', { d:done, t:act })) + '</span>'
+      + '<span class="day-stat">' + esc(isRestDay(key) ? T('plusRest', '🛡️ 회복') : T('plusMin', '+{n}분', { n:dayMinutes(key) })) + '</span>'
+      + (cond ? '<span class="day-stat">' + esc(condLabel(cond)) + '</span>' : '')
+      + (memos.length ? '<span class="day-stat">📝 ' + memos.length + '</span>' : '')
+      + '</div>';
+    html += memos.length ? '<div class="memo-list">' + memos.map(memoItemHtml).join('') + '</div>'
+      : '<p class="memo-empty">' + esc(T('memoDayNone', '이 날은 남긴 메모가 없어요.')) + '</p>';
+    html += '<button type="button" class="memo-archive-btn" data-memo-archive style="margin-top:14px">'
+      + '<span class="ma-ico" aria-hidden="true">📝</span><span class="ma-t">'
+      + esc(T('memoArchive', '메모 모아보기')) + '</span></button>';
+    host.innerHTML = html;
+  }
+  function startMemoEdit(btn){
+    var item = btn && btn.closest ? btn.closest('.memo-item') : null;
+    if(!item || item.querySelector('.memo-edit')) return;
+    var key = item.getAttribute('data-memo-day'), id = item.getAttribute('data-memo');
+    var text = noteOf(key, id);
+    var ed = document.createElement('div');
+    ed.className = 'memo-edit';
+    ed.innerHTML = '<div class="memo-panel" style="margin-top:6px"><textarea class="memo-input" rows="2" maxlength="'
+      + MEMO_MAX + '" aria-label="' + esc(T('memoInputAria', '메모 내용')) + '">' + esc(text) + '</textarea>'
+      + '<div class="memo-acts"><span class="memo-count">' + esc(T('memoLen', '{n}/{max}', { n:text.length, max:MEMO_MAX }))
+      + '</span><button type="button" class="memo-del" data-memo-edit-cancel>' + esc(T('cancel', '취소'))
+      + '</button><button type="button" class="memo-save" data-memo-edit-save>' + esc(T('save', '저장')) + '</button></div></div>';
+    item.appendChild(ed);
+    var body = item.querySelector('.memo-item-body'); if(body) body.hidden = true;
+    var acts = item.querySelector('.memo-item-acts'); if(acts) acts.hidden = true;
+    var ta = ed.querySelector('textarea');
+    if(ta){ try{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){} }
+  }
+  function saveMemoEdit(btn){
+    var item = btn && btn.closest ? btn.closest('.memo-item') : null;
+    if(!item) return;
+    var ed = item.querySelector('.memo-edit'), ta = ed ? ed.querySelector('textarea') : null;
+    setNote(item.getAttribute('data-memo-day'), item.getAttribute('data-memo'), ta ? ta.value : '');
+    notice(T('memoSaved', '📝 메모를 저장했어요'));
+  }
+  function cancelMemoEdit(btn){
+    var item = btn && btn.closest ? btn.closest('.memo-item') : null;
+    if(!item) return;
+    var ed = item.querySelector('.memo-edit'); if(ed && ed.parentNode) ed.parentNode.removeChild(ed);
+    var body = item.querySelector('.memo-item-body'); if(body) body.hidden = false;
+    var acts = item.querySelector('.memo-item-acts'); if(acts) acts.hidden = false;
+  }
+  function removeMemoTap(btn){
+    if(btn.getAttribute('data-armed') !== '1'){
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = T('memoDeleteArmed', '한 번 더');
+      setTimeout(function(){
+        if(!btn.isConnected || btn.getAttribute('data-armed') !== '1') return;
+        btn.setAttribute('data-armed', '0');
+        btn.textContent = T('memoDelete', '지우기');
+      }, 3200);
+      return;
+    }
+    var item = btn.closest('.memo-item');
+    if(!item) return;
+    setNote(item.getAttribute('data-memo-day'), item.getAttribute('data-memo'), '');
+    notice(T('memoRemoved', '메모를 지웠어요'));
+  }
+
   /* =================render: random mission================= */
   function renderMission(){
     var key = todayKey();
@@ -5097,6 +5647,14 @@ window.HARU_I18N = {
     $('#msDay').textContent = done ? T('missionDone', '오늘 완료') : T('missionNew', '매일 새로 하나');
     var whyEl = $('#msWhy'), why = missionWhy(key);
     if(whyEl){ whyEl.hidden = !why; whyEl.textContent = why; }
+    renderMissionMemo();
+  }
+  /* 뜻밖의 미션 카드의 📝 메모 — 쓰기·되돌아보기 미션이면 입력을 살짝 권합니다 */
+  function renderMissionMemo(){
+    var host = $('#msMemo');
+    if(!host) return;
+    var m = missionFor(todayKey());
+    host.innerHTML = memoCardHtml('mission', { note: memoInvite(((m && m.t) || '') + ' ' + ((m && m.d) || '')) });
   }
 
   /* =================render: habits================= */
@@ -5162,7 +5720,7 @@ window.HARU_I18N = {
     var title = ad && ad.title ? ad.title : h.title;
     var desc = ad && ad.desc ? ad.desc : taskDesc(h);
     if(ad && ad.bonus) desc += ' · ' + ad.bonus;
-    return '<div class="habit habit-task ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-task="' + esc(h.id) + '">'
+    return '<div class="habit habit-task memoable ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-task="' + esc(h.id) + '">'
       + '<button type="button" class="m-top" data-habit="' + esc(h.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">' + esc(h.icon) + '</span>'
       + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + habitBadge(h, weekend) + '</span>'
@@ -5171,6 +5729,7 @@ window.HARU_I18N = {
       + checkSvg()
       + '</button>'
       + taskLinkHtml(h)
+      + memoCardHtml(h.id, { note: memoInvite(title + ' ' + desc) })
       + '</div>';
   }
 
@@ -5202,34 +5761,43 @@ window.HARU_I18N = {
       var title = ad && ad.title ? ad.title : habitTitle(h.id);
       var desc = ad && ad.desc ? ad.desc : habitDesc(h.id);
       if(ad && ad.bonus) desc += ' · ' + ad.bonus;
-      html += swipeRowHtml(h.id, '<button class="habit ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-habit="' + h.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
+      html += swipeRowHtml(h.id, '<div class="habit memoable ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '">'
+        + '<button type="button" class="m-top" data-habit="' + h.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
         + '<span class="ico" aria-hidden="true">' + h.icon + '</span>'
         + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + habitBadge(h, weekend) + '</span><span class="d">' + esc(desc) + '</span></span>'
         + '<span class="plus">' + esc(plusChip(h)) + '</span>'
         + checkSvg()
-        + '</button>');
+        + '</button>'
+        + memoCardHtml(h.id, { note: memoInvite(title + ' ' + desc) })
+        + '</div>');
     });
     host.innerHTML = html;
     /* 카드 안의 링크를 마우스로 끌면 브라우저가 링크 끌기를 시작해 스와이프가 중간에 끊깁니다 */
     $$('a[href]', host).forEach(function(a){ a.setAttribute('draggable', 'false'); });
     renderSkipBar();
 
-    var ch = challengeFor(key);
-    $('#chTitle').textContent = ch.title;
-    $('#chDesc').textContent = ch.desc;
-    $('#chTip').textContent = ch.tip;
-    $('#challengeDay').textContent = T('challengeDayFmt', '{w}요일의 미션', { w:WEEKDAYS[parseKey(key).getDay()] });
+    var ch = challengeFor(key), cv = challengeView(key);
+    $('#chTitle').textContent = cv.title;
+    $('#chDesc').textContent = cv.desc;
+    $('#chTip').textContent = cv.tip;
+    $('#challengeDay').textContent = cv.day;
+    var chBadge = $('#chBadge');
+    if(chBadge){
+      var bHtml = cv.mode ? modeBadgeHtml(cv.mode) : '';
+      chBadge.innerHTML = bHtml;
+      chBadge.hidden = !bHtml;
+    }
     var card = $('#challengeCard');
     var cd = isChecked(key, 'challenge');
     card.classList.toggle('done', cd);
     var chPlus = $('.ch-plus', card);
-    if(chPlus) chPlus.textContent = todayCondition() === 'sick' ? T('plusRest', '🛡️ 회복') : T('challengePlus', '+12분');
+    if(chPlus) chPlus.textContent = cv.coin;
     var chBtn = $('[data-habit="challenge"]', card);
     if(chBtn) chBtn.setAttribute('aria-pressed', cd ? 'true' : 'false');
     var row = $('#chVideoRow');
     if(row){
-      /* 아픈 날은 회복 미션 — 도전 영상 링크는 숨깁니다 */
-      if(todayCondition() !== 'sick' && ch.pool != null && ch.pool !== undefined && ytPoolIds('challenge:' + ch.pool).length){
+      /* 아픈 날은 회복 도전 — 영상 링크는 숨김 (회복 도전에는 영상 풀도 없어요) */
+      if(!isRestDay(key) && ch.pool != null && ch.pool !== undefined && ytPoolIds('challenge:' + ch.pool).length){
         row.innerHTML = ytRow('challenge:' + ch.pool, T('ytRef', '참고 영상'));
         row.hidden = false;
       }else{
@@ -5237,6 +5805,8 @@ window.HARU_I18N = {
         row.hidden = true;
       }
     }
+    var chMemo = $('#chMemo');
+    if(chMemo) chMemo.innerHTML = memoCardHtml('challenge', { note: cv.note || memoInvite(cv.title + ' ' + cv.desc) });
     bindYtLinks();
     bindAppLinks();
     renderCoachWhy();
@@ -5252,7 +5822,7 @@ window.HARU_I18N = {
     var title = ad && ad.title ? ad.title : t.title;
     var desc = ad && ad.desc ? ad.desc : habitDesc('english');
     if(ad && ad.bonus) desc += ' · ' + ad.bonus;
-    return '<div class="habit habit-english t-violet' + (done ? ' done' : '') + '">'
+    return '<div class="habit habit-english memoable t-violet' + (done ? ' done' : '') + '">'
       + '<button type="button" class="m-top" data-habit="english" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">' + esc(t.icon) + '</span>'
       + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + '</span>'
@@ -5268,6 +5838,7 @@ window.HARU_I18N = {
             isAndroid() ? T('mhbTipPlay', '말해보카 앱 열기 (Google Play)') : T('mhbTip', '말해보카 공식 홈페이지 열기 (epop.ai)'))
         : '')
       + '</div>')
+      + memoCardHtml('english', { note:false })
       + '</div>';
   }
 
@@ -5285,7 +5856,7 @@ window.HARU_I18N = {
     var title = ad && ad.title ? ad.title : h.title;
     var desc = ad && ad.desc ? ad.desc : T('strengthDesc', '오늘은 {focus} · {desc}', { focus:f.focus, desc:f.desc });
     if(ad && ad.bonus) desc += ' · ' + ad.bonus;
-    return '<div class="habit habit-strength t-mint' + (done ? ' done' : '') + '">'
+    return '<div class="habit habit-strength memoable t-mint' + (done ? ' done' : '') + '">'
       + '<button type="button" class="m-top" data-habit="strength" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">💪</span>'
       + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + '</span>'
@@ -5295,6 +5866,7 @@ window.HARU_I18N = {
       + '</button>'
       /* 아픈 날은 '회복 호흡' — 운동 영상 링크는 숨깁니다 */
       + (todayCondition() === 'sick' ? '' : ytRow('strength:' + parseKey(key).getDay(), T('ytStrength', '유튜브로 따라하기')))
+      + memoCardHtml('strength', { note:false })
       + '</div>';
   }
 
@@ -5321,7 +5893,7 @@ window.HARU_I18N = {
       var q = rotatePick(plan.queries, key).replace(/\{name\}/g, name);
       return '<div class="yt-row">' + ytLink(ytUrl(q), T('instBtn', plan.btn), q) + '</div>';
     }).join('');
-    return '<div class="habit habit-music t-amber' + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '">'
+    return '<div class="habit habit-music memoable t-amber' + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '">'
       + '<button type="button" class="m-top" data-habit="music" aria-pressed="' + (done ? 'true' : 'false') + '">'
       + '<span class="ico" aria-hidden="true">🎵</span>'
       + '<span class="txt"><span class="t">' + esc(mTitle) + (ad ? modeBadgeHtml(ad.mode) : '') + badge + '</span>'
@@ -5332,6 +5904,7 @@ window.HARU_I18N = {
       + (todayCondition() === 'sick' ? '' : '<div class="chips" role="group" aria-label="' + esc(T('chipsAria', '오늘 연주한 악기')) + '">' + chips + '</div>')
       /* 아픈 날은 '음악 감상' — 기타·베이스 연습 영상 링크는 숨깁니다 */
       + (ytRows && todayCondition() !== 'sick' ? '<div class="yt-rows" role="group" aria-label="' + esc(T('instrRowAria', '악기 연습 영상')) + '">' + ytRows + '</div>' : '')
+      + memoCardHtml('music', { note:false })
       + '</div>';
   }
 
@@ -5421,15 +5994,20 @@ window.HARU_I18N = {
     });
     $('#weekHabits').innerHTML = wh;
 
-    var cells = '', heatDays = lastNDays(28);
+    var cells = '', heatDays = lastNDays(28), memoKeys = {};
+    memoList('all').forEach(function(m){ memoKeys[m.key] = 1; });
     heatDays.forEach(function(k){
       var done = dayDone(k), hTotal = activeCount(k) || 1, rate = done / hTotal, lvl = 0;
       if(rate >= 0.99) lvl = 4; else if(rate >= 0.8) lvl = 3; else if(rate >= 0.6) lvl = 2; else if(done >= 1) lvl = 1;
-      var d = parseKey(k);
-      cells += '<div class="cell' + (lvl ? ' l' + lvl : '') + (k === today ? ' today' : '') + '" title="'
-        + (d.getMonth()+1) + '/' + d.getDate() + ' · ' + done + '/' + hTotal + '"></div>';
+      var d = parseKey(k), hasMemo = !!memoKeys[k];
+      cells += '<button type="button" class="cell' + (lvl ? ' l' : '') + (lvl ? lvl : '') + (hasMemo ? ' has-memo' : '')
+        + (k === today ? ' today' : '') + '" data-day="' + esc(k) + '" title="'
+        + (d.getMonth()+1) + '/' + d.getDate() + ' · ' + done + '/' + hTotal + '" aria-label="'
+        + (d.getMonth()+1) + '/' + d.getDate() + ' · ' + done + '/' + hTotal
+        + (hasMemo ? ' · ' + esc(T('memoHas', '메모 있음')) : '') + '"></button>';
     });
     $('#heatmap').innerHTML = cells;
+    syncMemoCount();
     var note = $('#noteCard');
     if(note){
       note.textContent = T('noteCard',
@@ -5560,7 +6138,10 @@ window.HARU_I18N = {
   /* 오늘 이 루틴 카드가 어떤 버전으로 바뀌었는지 — 체크 팝업도 카드와 같은 모드를 따라갑니다.
      'ok/great' 카드는 표준 그대로라 빈 값('')을 돌려줍니다. */
   function checkModeFor(id){
-    if(id === 'challenge') return isRestDay(todayKey()) ? 'recovery' : '';
+    if(id === 'challenge'){
+      if(isRestDay(todayKey())) return 'recovery';
+      return coachPlan().mode === 'tiny' ? 'tiny' : '';
+    }
     var ad = adaptFor(habitMeta(id));
     var m = (ad && ad.mode) || '';
     return (m === 'recovery' || m === 'tiny' || m === 'restart') ? m : '';
@@ -5749,6 +6330,8 @@ window.HARU_I18N = {
     }
     function begin(x, y, target, src){
       if(g || Date.now() < swipeBlockUntil) return;
+      /* 메모 글상자·버튼 위에서 시작한 제스처는 스와이프로 보지 않습니다 (글쓰기 방해 금지) */
+      if(target && target.closest && target.closest('.memo-wrap, .memo-item, .memo-input')) return;
       var card = cardOf(target), row = card ? (card.closest ? card.closest('.swipe-row') : null) : null;
       if(!card || !row) return;
       var id = row.getAttribute('data-swipe');
@@ -6009,6 +6592,8 @@ window.HARU_I18N = {
     document.body.classList.add('locked');
     if(id === 'sheetFormula') renderFormula();
     if(id === 'sheetSettings') fillSettings();
+    if(id === 'sheetMemo') renderMemoArchive();
+    if(id === 'sheetDay') renderDayDetail();
     openSheetId = id;
     setTimeout(function(){
       var c = sheet.querySelector('.sheet-close');
@@ -6846,6 +7431,27 @@ window.HARU_I18N = {
     }
     if(t.closest('#skipRestoreAll')){ restoreAllSkipped(); return; }
 
+    /* ---- 📝 카드 메모 · 메모 모아보기 (루틴 체크·스와이프와 섞이지 않음) ---- */
+    var memoToggle = t.closest('[data-memo-toggle]');
+    if(memoToggle){ toggleMemoPanel(memoToggle); return; }
+    var memoSave = t.closest('[data-memo-save]');
+    if(memoSave){ saveMemoFrom(memoSave); return; }
+    var memoClear = t.closest('[data-memo-clear]');
+    if(memoClear){ clearMemoFrom(memoClear); return; }
+    if(t.closest('[data-memo-archive]')){ openSheet('sheetMemo'); return; }
+    var memoFilterBtn = t.closest('[data-memo-filter]');
+    if(memoFilterBtn){ memoFilter = memoFilterBtn.getAttribute('data-memo-filter') || 'all'; renderMemoArchive(); return; }
+    var memoEditBtn = t.closest('[data-memo-edit]');
+    if(memoEditBtn){ startMemoEdit(memoEditBtn); return; }
+    var memoEditSave = t.closest('[data-memo-edit-save]');
+    if(memoEditSave){ saveMemoEdit(memoEditSave); return; }
+    var memoEditCancel = t.closest('[data-memo-edit-cancel]');
+    if(memoEditCancel){ cancelMemoEdit(memoEditCancel); return; }
+    var memoRemove = t.closest('[data-memo-remove]');
+    if(memoRemove){ removeMemoTap(memoRemove); return; }
+    var dayCell = t.closest('[data-day]');
+    if(dayCell){ openDayDetail(dayCell.getAttribute('data-day')); return; }
+
     var habitEl = t.closest('[data-habit]');
     if(habitEl && !t.closest('[data-close]')){
       toggleHabit(habitEl.getAttribute('data-habit'));
@@ -6896,6 +7502,12 @@ window.HARU_I18N = {
       }
       return;
     }
+  });
+
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if(!t || !t.classList || !t.classList.contains('memo-input')) return;
+    updateMemoCount(t.closest ? t.closest('.memo-panel') : null);
   });
 
   document.addEventListener('change', function(e){
