@@ -3085,6 +3085,16 @@ window.HARU_I18N = {
         '{name}님, {task}까지 해냈어요. 남은 칸도 천천히 가요.'
       ]
     },
+    /* 아픈 날(회복 모드)의 체크 한마디 — 분·기대수명 대신 회복을 말합니다 */
+    checkRest:{
+      wake:['푹 쉬는 아침, 잘하고 있어요. 오늘은 일어나는 것만으로 충분해요.'],
+      sleep:['푹 쉬는 밤, 좋아요. 잠이 오늘의 가장 좋은 회복이에요.'],
+      strength:['회복 호흡 완료. 오늘은 운동 대신 숨을 골랐어요 — 기대수명은 그대로, 회복이 쌓여요.'],
+      english:['영어는 잠깐 쉬어요. 오늘은 몸의 말을 듣는 게 공부예요.'],
+      music:['좋아하는 곡 한 곡, 잘 들었어요. 오늘은 귀가 배우는 날이에요.'],
+      challenge:['회복 미션 완료. 오늘의 도전은 푹 쉬기였어요.'],
+      _default:['{task} 체크, 회복에 한 걸음 더 가까워졌어요. 기대수명은 그대로 두고 몸을 지켜요.']
+    },
     uncheck:{
       wake:'체크를 풀었어요. 내일 다시 {wake}에 맞춰봐요.',
       sleep:'괜찮아요. 오늘 밤은 조금 더 일찍 눕는 걸로 해봐요.',
@@ -5207,7 +5217,9 @@ window.HARU_I18N = {
   }
 
   function reactCheck(id){
-    var bank = MSG.check[id] || MSG.check._default;
+    /* 아픈 날에는 '오늘 25분이 쌓여요' 같은 분·기대수명 대사 대신 회복 대사 */
+    var rest = isRestDay(todayKey()) && MSG.checkRest;
+    var bank = (rest && (MSG.checkRest[id] || MSG.checkRest._default)) || MSG.check[id] || MSG.check._default;
     var text = fill(pick(bank, 'check-' + id), { task: habitTitle(id) });
     var co = coachOfHabit(id);
     /* 오늘 컨디션·최근 기록이 있으면 코치가 한 마디 더 붙여요 */
