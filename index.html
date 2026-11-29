@@ -5137,6 +5137,9 @@ window.HARU_I18N = {
   }
   /* 주제에 맞는 콘텐츠 링크 — 검증된 풀이 없는 주제는 유튜브 검색이나 직접 넣은 주소로 연결 */
   function taskLinkHtml(h){
+    /* 아픈 날은 회복이 목표 — 내가 만든 루틴(카테고리 무관)의 영상·검색·앱 링크도 숨깁니다.
+       보통/지침/개운으로 돌아오면 그대로 다시 보입니다. */
+    if(todayCondition() === 'sick') return '';
     var l = (h.task && h.task.link) || {};
     if(l.type === 'search' && l.q){
       return '<div class="yt-row"><div class="yt-line">'
