@@ -136,6 +136,7 @@ input,select{font:inherit}
 .ghost-btn:active{background:rgba(255,255,255,.14)}
 .hero-num{font-size:42px;font-weight:800;letter-spacing:-.035em;line-height:1.12;margin-top:9px;display:flex;align-items:baseline;gap:0}
 .hero-num .unit{font-size:19px;font-weight:700;letter-spacing:-.01em;opacity:.75;margin-left:5px}
+.hero.rest .hero-num{color:#FFC9C4}
 .hero-sub{font-size:12.5px;color:rgba(234,246,241,.66);margin-top:2px;font-weight:550}
 .hero-stats{display:flex;gap:10px;margin-top:15px}
 .hs{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:9px 11px}
@@ -1156,6 +1157,9 @@ window.HARU_I18N = {
       lifeTarget: 'expected',
       heroDone: 'All routines done! {min} added to your life',
       heroRemain: '{n} routines left · up to +{m} min more',
+      heroEyebrowSick: 'Health protected today',
+      heroSickSub: '🛡️ Recovery defense · life expectancy stays put — your streak and health assets are protected',
+      lifeNoteSick: 'On a sick day, protecting the health you already have and your streak matters more than pushing life expectancy up.',
       lifeNote: 'Baseline {base} → now {proj} · {pct}% of expected life',
       streakChip: '🔥 {n}-day streak',
       streakStart: '🌱 Starting',
@@ -1174,6 +1178,7 @@ window.HARU_I18N = {
       missionNew: 'New one every day',
       missionEvery: 'One per day',
       missionReward: '+50 EXP · life +10 min',
+      missionRewardRest: '🛡️ Recovery mission +{n} EXP · life stays put',
       chChip: '🎲 Only for today',
       challengePlus: '+12 min',
       challengeDayFmt: '{w} mission',
@@ -1236,6 +1241,10 @@ window.HARU_I18N = {
       mhbTipPlay: 'Open the Malhaeboca app (Google Play)',
       formulaTitle: 'How life expectancy is estimated',
       fIntro: 'Here is exactly how many minutes today’s checks added. Each routine’s weight is this app’s motivation-only model.',
+      fIntroRest: 'On a sick day the routines add no life minutes — they protect your streak and health assets. Recovery checks earn a small recovery EXP instead.',
+      fRestVal: '🛡️ Recovery',
+      fRestExp: 'Recovery +{n} EXP',
+      fTodayRest: '+0 min · 🛡️ Recovery defense',
       fToday: 'Today total',
       fTotal: 'All-time total',
       fBasis: 'Inputs',
@@ -1267,6 +1276,7 @@ window.HARU_I18N = {
       rpgCardAria: 'Knight companion · Lv. {n} {rank} · today +{x} EXP',
       linkWord: 'link',
       plusMin: '+{n} min',
+      plusRest: '🛡️ Recovery',
       weekOf: '{n}/7 days',
       stripHello: '{name}, one step at a time today.',
       fSubChallenge: 'New stimulus · changes daily',
@@ -1451,7 +1461,7 @@ window.HARU_I18N = {
       ruleRestartCite: 'Source · James Clear, Atomic Habits (2018) — the never-miss-twice rule',
       rulePushCite: 'Source · ACSM Position Stand, Progression Models in Resistance Training (2009); Csikszentmihalyi, Flow (1990)',
       ruleStandardCite: 'Source · standard target — no behavioural rule applied today',
-      ruleRecoveryWhy: 'On a sick day recovery comes before willpower. Turning today’s targets into rest prevents burnout and all-or-nothing drop-off, and your streak stays protected even with zero checks.',
+      ruleRecoveryWhy: 'On a sick day recovery comes before willpower. Turning today’s targets into rest prevents burnout and all-or-nothing drop-off, and your streak stays protected even with zero checks. Protecting what you already have matters more than adding minutes, so today’s life gain stays at 0 and recovery checks earn a small recovery EXP.',
       ruleTinyWhy: 'When energy is low, shrink the habit below two minutes so it never breaks. A small success keeps the identity alive — lower the ability and the behaviour happens (B=MAP).',
       ruleRestartWhy: '{task} was missed {n} days in a row. By the never-miss-twice rule, just this routine is cut to a 2-minute restart version today.',
       ruleRestartWhyRate: '{task} was filled on only {p}% of the last 7 days. By the never-miss-twice rule, just this routine is cut to a 2-minute restart version today.',
@@ -1717,6 +1727,9 @@ window.HARU_I18N = {
       lifeTarget: 'prévu',
       heroDone: 'Tout est fait ! {min} ajoutées à votre vie',
       heroRemain: 'Encore {n} routines · jusqu’à +{m} min',
+      heroEyebrowSick: 'Santé protégée aujourd’hui',
+      heroSickSub: '🛡️ Défense de récupération · l’espérance de vie reste telle quelle, votre série et vos acquis santé sont protégés',
+      lifeNoteSick: 'Un jour de maladie, protéger les acquis de santé et votre série compte plus que pousser l’espérance de vie.',
       lifeNote: 'Base {base} → maintenant {proj} · {pct} % de la vie prévue',
       streakChip: '🔥 {n} jours d’affilée',
       streakStart: '🌱 Début',
@@ -1735,6 +1748,7 @@ window.HARU_I18N = {
       missionNew: 'Une nouvelle chaque jour',
       missionEvery: 'Une par jour',
       missionReward: '+50 EXP · vie +10 min',
+      missionRewardRest: '🛡️ Mission récupération +{n} EXP · espérance de vie inchangée',
       chChip: '🎲 Rien que pour aujourd’hui',
       challengePlus: '+12 min',
       challengeDayFmt: 'Mission de {w}',
@@ -1797,6 +1811,10 @@ window.HARU_I18N = {
       mhbTipPlay: 'Ouvrir l’appli Malhaeboca (Google Play)',
       formulaTitle: 'Comment l’espérance de vie est estimée',
       fIntro: 'Voici exactement combien de minutes les cases cochées ajoutent. Le poids de chaque routine est un modèle de motivation.',
+      fIntroRest: 'Un jour de maladie, les routines n’ajoutent pas de minutes de vie — elles protègent votre série et vos acquis de santé. Les coches de récupération donnent une petite EXP de récupération.',
+      fRestVal: '🛡️ Récup',
+      fRestExp: 'Récupération +{n} EXP',
+      fTodayRest: '+0 min · 🛡️ Défense récupération',
       fToday: 'Total du jour',
       fTotal: 'Total cumulé',
       fBasis: 'Données',
@@ -1828,6 +1846,7 @@ window.HARU_I18N = {
       rpgCardAria: 'Compagnon chevalier · Niv. {n} {rank} · aujourd’hui +{x} EXP',
       linkWord: 'lien',
       plusMin: '+{n} min',
+      plusRest: '🛡️ Récup',
       weekOf: '{n}/7 j',
       stripHello: '{name}, une chose à la fois aujourd’hui.',
       fSubChallenge: 'Nouveau stimulus · change chaque jour',
@@ -2012,7 +2031,7 @@ window.HARU_I18N = {
       ruleRestartCite: 'Source · James Clear, Atomic Habits (2018) — ne jamais manquer deux fois',
       rulePushCite: 'Source · ACSM Position Stand, Progression Models in Resistance Training (2009) ; Csikszentmihalyi, Flow (1990)',
       ruleStandardCite: 'Source · objectif standard — aucune règle comportementale appliquée aujourd’hui',
-      ruleRecoveryWhy: 'Un jour de maladie, la récupération passe avant la volonté. Transformer les objectifs du jour en repos évite l’épuisement et l’abandon tout-ou-rien, et votre série reste protégée même sans aucune coche.',
+      ruleRecoveryWhy: 'Un jour de maladie, la récupération passe avant la volonté. Transformer les objectifs du jour en repos évite l’épuisement et l’abandon tout-ou-rien, et votre série reste protégée même sans aucune coche. Protéger vos acquis compte plus que d’ajouter des minutes : le gain du jour reste à 0 et les coches de récupération donnent une petite EXP de récupération.',
       ruleTinyWhy: 'Quand l’énergie est basse, réduisez l’habitude sous deux minutes pour qu’elle ne casse pas. Un petit succès entretient l’identité — baissez la difficulté et le comportement suit (B=MAP).',
       ruleRestartWhy: '{task} a été manqué {n} jours de suite. Selon la règle « ne jamais manquer deux fois », seule cette routine passe aujourd’hui en version redémarrage de 2 minutes.',
       ruleRestartWhyRate: '{task} n’a été rempli que {p} % des 7 derniers jours. Selon la règle « ne jamais manquer deux fois », seule cette routine passe aujourd’hui en version redémarrage de 2 minutes.',
@@ -3168,6 +3187,9 @@ window.HARU_I18N = {
   ];
   var MISSION_EXP = 50;   /* 뜻밖의 랜덤 미션 완료 EXP */
   var MISSION_MIN = 10;   /* 뜻밖의 랜덤 미션 완료 기대수명 보너스(분) */
+  /* 아픈 날(회복 모드) — 기대수명 대신 연속 기록 보호와 작은 회복 EXP만 드립니다 */
+  var REST_HABIT_EXP = 10;
+  var REST_MISSION_EXP = 15;
 
   /* ===== 뜻밖의 랜덤 미션: 건강·의욕·활력에 바로 보탬이 되는 1분 미션 26종 ===== */
   var MISSIONS = [
@@ -3801,6 +3823,8 @@ window.HARU_I18N = {
     return n;
   }
   function dayMinutes(key){
+    /* 아픈 날은 기대수명을 늘리지 않습니다 — 오늘의 +분은 0, 회복 방어의 날 */
+    if(isRestDay(key)) return 0;
     var d = state.days[key];
     var t = 0;
     if(d && d.habits){
@@ -3875,11 +3899,12 @@ window.HARU_I18N = {
 
   /* 오늘·과거 기록에서 그대로 계산하므로 체크를 풀면 EXP도 같은 만큼 줄어듭니다 */
   function dayExp(key){
-    var d = state.days[key], t = 0;
+    var d = state.days[key], t = 0, rest = isRestDay(key);
     if(d && d.habits){
-      for(var i = 0; i < HABITS.length; i++) if(d.habits[HABITS[i].id]) t += habitExp(HABITS[i]);
+      /* 아픈 날은 기대수명 대신 작은 회복 EXP만 — 그래도 0은 아니어서 회복 체크가 보람 있습니다 */
+      for(var i = 0; i < HABITS.length; i++) if(d.habits[HABITS[i].id]) t += rest ? REST_HABIT_EXP : habitExp(HABITS[i]);
     }
-    if(d && d.mission && d.mission.done) t += MISSION_EXP;
+    if(d && d.mission && d.mission.done) t += rest ? REST_MISSION_EXP : MISSION_EXP;
     return t;
   }
   function totalExp(){
@@ -4151,7 +4176,7 @@ window.HARU_I18N = {
     $('#cwTag').textContent = ruleName(p);
     $('#cwRule').textContent = (r.no ? T('cwPrinciple', '원칙 {n}', { n:r.no }) + ' · ' : '') + ruleName(p);
     var why = '';
-    if(p === 'recovery') why = T('ruleRecoveryWhy', '몸이 아픈 날은 의지가 아니라 회복이 먼저예요. 오늘의 목표를 쉬기로 바꾸면 번아웃과 몰아서-끊기는 패턴을 막고, 체크가 없어도 연속 기록은 지켜져요.');
+    if(p === 'recovery') why = T('ruleRecoveryWhy', '몸이 아픈 날은 의지가 아니라 회복이 먼저예요. 오늘의 목표를 쉬기로 바꾸면 번아웃과 몰아서-끊기는 패턴을 막고, 체크가 없어도 연속 기록은 지켜져요. 아픈 날엔 기대수명을 억지로 늘리기보다 기존 건강 자산과 연속 기록을 지키는 게 우선이라, 오늘의 +분은 0으로 두고 회복 체크에만 작은 회복 EXP를 드려요.');
     else if(p === 'tiny') why = T('ruleTinyWhy', '에너지가 낮은 날엔 2분 이하로 줄여야 습관이 끊기지 않아요. 작은 성공이 정체성을 지켜 줍니다 — 능력을 낮추면 행동은 일어나요(B=MAP).');
     else if(p === 'restart'){
       if(plan.lags.length === 1){
@@ -4547,6 +4572,7 @@ window.HARU_I18N = {
     var proj = projectedYears();
     var done = dayDone(key);
     var remain = HABITS.length - done;
+    var sickDay = todayCondition() === 'sick';
     var maxMore = 0;
     HABITS.forEach(function(h){ if(!isChecked(key, h.id)) maxMore += h.minutes; });
 
@@ -4563,10 +4589,19 @@ window.HARU_I18N = {
       shown.proj = proj;
     }
 
-    $('#todayDeltaSub').textContent = remain === 0
-      ? T('heroDone', '오늘 루틴 완주! {min}이 그대로 쌓였어요', { min:fmtMinutes(tm) })
-      : (tm >= 60 ? fmtMinutes(tm) + ' · ' : '')
-        + T('heroRemain', '남은 루틴 {n}개 · 최대 +{m}분 더', { n:remain, m:maxMore });
+    var heroEyebrowEl = $('#heroEyebrow');
+    var heroEl = document.querySelector('.hero');
+    if(heroEl) heroEl.classList.toggle('rest', sickDay);
+    if(heroEyebrowEl) heroEyebrowEl.textContent = sickDay
+      ? T('heroEyebrowSick', '오늘 지킨 건강 자산')
+      : T('heroEyebrow', '오늘 더해진 기대수명');
+    /* 아픈 날: 오늘의 +분은 0 — 대신 '회복 방어'를 분명히 보여 줍니다 */
+    $('#todayDeltaSub').textContent = sickDay
+      ? T('heroSickSub', '🛡️ 회복 방어 · 기대수명은 그대로, 연속 기록과 건강 자산을 지켜요')
+      : remain === 0
+        ? T('heroDone', '오늘 루틴 완주! {min}이 그대로 쌓였어요', { min:fmtMinutes(tm) })
+        : (tm >= 60 ? fmtMinutes(tm) + ' · ' : '')
+          + T('heroRemain', '남은 루틴 {n}개 · 최대 +{m}분 더', { n:remain, m:maxMore });
 
     var age = ageYears();
     var pct = Math.max(0, Math.min(100, (age / proj) * 100));
@@ -4575,15 +4610,17 @@ window.HARU_I18N = {
     $('#lifeFill').style.width = pct.toFixed(1) + '%';
     var streakNow = currentStreak();
     var chip = $('#streakChip');
-    var onRest = todayCondition() === 'sick';
+    var onRest = sickDay;
     if(chip){
       chip.classList.toggle('protect', onRest);
       chip.textContent = onRest
         ? (streakNow > 0 ? T('streakRest', '🛡️ 휴식 보호 · {n}일', { n:streakNow }) : T('streakRestZero', '🛡️ 휴식 보호 중'))
         : (streakNow > 0 ? T('streakChip', '🔥 {n}일 연속', { n:streakNow }) : T('streakStart', '🌱 시작'));
     }
-    $('#lifeNote').textContent = T('lifeNote', '기준 {base}세 → 지금 {proj}세 · 예상 수명의 {pct}%',
-      { base:Number(state.settings.baseline).toFixed(1), proj:fmtYears(proj), pct:Math.round(pct) });
+    $('#lifeNote').textContent = sickDay
+      ? T('lifeNoteSick', '아픈 날엔 기대수명을 억지로 늘리기보다 기존 건강 자산과 연속 기록을 지키는 게 우선이에요')
+      : T('lifeNote', '기준 {base}세 → 지금 {proj}세 · 예상 수명의 {pct}%',
+          { base:Number(state.settings.baseline).toFixed(1), proj:fmtYears(proj), pct:Math.round(pct) });
 
     var ratio = done / HABITS.length;
     $('#todayProgress').textContent = done + '/' + HABITS.length;
@@ -4714,7 +4751,11 @@ window.HARU_I18N = {
     $('#msIco').textContent = m.icon;
     $('#msTitle').textContent = m.t;
     $('#msDesc').textContent = m.d;
-    $('#msTip').innerHTML = '<b>' + esc(T('missionReward', '+50 EXP · 기대수명 +10분')) + '</b> · ' + esc(m.tip);
+    $('#msTip').innerHTML = '<b>' + esc(rest
+        ? T('missionRewardRest', '🛡️ 회복 미션 +{n} EXP · 기대수명은 그대로', { n:REST_MISSION_EXP })
+        : T('missionReward', '+50 EXP · 기대수명 +10분')) + '</b> · ' + esc(m.tip);
+    var xpEl = $('.ms-xp', card);
+    if(xpEl) xpEl.textContent = rest ? '+' + REST_MISSION_EXP + ' EXP' : '+50 EXP';
     var btn = $('[data-mission]', card);
     if(btn) btn.setAttribute('aria-pressed', done ? 'true' : 'false');
     $('#msDay').textContent = done ? T('missionDone', '오늘 완료') : T('missionNew', '매일 새로 하나');
@@ -4732,6 +4773,12 @@ window.HARU_I18N = {
       ? '<span class="badge-week">' + esc(T('badgeWeekend', '주말')) + '</span>'
       : '<span class="badge-week" style="color:var(--ink-3);background:var(--card-soft);border-color:var(--line)">'
         + esc(T('badgeWeekendTask', '주말 루틴')) + '</span>';
+  }
+  /* 아픈 날 카드의 보상 칩은 기대수명 +분 대신 회복 표시 */
+  function plusChip(h){
+    return todayCondition() === 'sick'
+      ? T('plusRest', '🛡️ 회복')
+      : T('plusMin', '+{n}분', { n:h.minutes });
   }
   function taskDesc(h){
     var t = h.task;
@@ -4781,7 +4828,7 @@ window.HARU_I18N = {
       + '<span class="ico" aria-hidden="true">' + esc(h.icon) + '</span>'
       + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + habitBadge(h, weekend) + '</span>'
       + '<span class="d">' + esc(desc) + '</span></span>'
-      + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
+      + '<span class="plus">' + esc(plusChip(h)) + '</span>'
       + checkSvg()
       + '</button>'
       + taskLinkHtml(h)
@@ -4811,7 +4858,7 @@ window.HARU_I18N = {
       html += '<button class="habit ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-habit="' + h.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
         + '<span class="ico" aria-hidden="true">' + h.icon + '</span>'
         + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + habitBadge(h, weekend) + '</span><span class="d">' + esc(desc) + '</span></span>'
-        + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
+        + '<span class="plus">' + esc(plusChip(h)) + '</span>'
         + checkSvg()
         + '</button>';
     });
@@ -4825,11 +4872,14 @@ window.HARU_I18N = {
     var card = $('#challengeCard');
     var cd = isChecked(key, 'challenge');
     card.classList.toggle('done', cd);
+    var chPlus = $('.ch-plus', card);
+    if(chPlus) chPlus.textContent = todayCondition() === 'sick' ? T('plusRest', '🛡️ 회복') : T('challengePlus', '+12분');
     var chBtn = $('[data-habit="challenge"]', card);
     if(chBtn) chBtn.setAttribute('aria-pressed', cd ? 'true' : 'false');
     var row = $('#chVideoRow');
     if(row){
-      if(ch.pool != null && ch.pool !== undefined && ytPoolIds('challenge:' + ch.pool).length){
+      /* 아픈 날은 회복 미션 — 도전 영상 링크는 숨깁니다 */
+      if(todayCondition() !== 'sick' && ch.pool != null && ch.pool !== undefined && ytPoolIds('challenge:' + ch.pool).length){
         row.innerHTML = ytRow('challenge:' + ch.pool, T('ytRef', '참고 영상'));
         row.hidden = false;
       }else{
@@ -4857,17 +4907,17 @@ window.HARU_I18N = {
       + '<span class="ico" aria-hidden="true">' + esc(t.icon) + '</span>'
       + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + '</span>'
       + '<span class="d">' + esc(desc) + '</span></span>'
-      + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
+      + '<span class="plus">' + esc(plusChip(h)) + '</span>'
       + checkSvg()
       + '</button>'
-      + '<div class="app-row" role="group" aria-label="' + esc(T('appsAria', '영어 공부 앱 열기')) + '">'
+      + (todayCondition() === 'sick' ? '' : '<div class="app-row" role="group" aria-label="' + esc(T('appsAria', '영어 공부 앱 열기')) + '">'
       + appLink('duo', DUOLINGO_URL, T('duolingo', '듀오링고'), T('duoTip', '듀오링고 열기 (duolingo.com)'))
       /* 말해보카는 한국어로 영어를 배우는 앱이라 한국어 화면에서만 함께 보여 줍니다 */
       + (lang() === 'ko'
         ? appLink('mhb', malhaebocaUrl(), T('malhaeboca', '말해보카'),
             isAndroid() ? T('mhbTipPlay', '말해보카 앱 열기 (Google Play)') : T('mhbTip', '말해보카 공식 홈페이지 열기 (epop.ai)'))
         : '')
-      + '</div>'
+      + '</div>')
       + '</div>';
   }
 
@@ -4890,10 +4940,11 @@ window.HARU_I18N = {
       + '<span class="ico" aria-hidden="true">💪</span>'
       + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + '</span>'
       + '<span class="d">' + esc(desc) + '</span></span>'
-      + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:h.minutes })) + '</span>'
+      + '<span class="plus">' + esc(plusChip(h)) + '</span>'
       + checkSvg()
       + '</button>'
-      + ytRow('strength:' + parseKey(key).getDay(), T('ytStrength', '유튜브로 따라하기'))
+      /* 아픈 날은 '회복 호흡' — 운동 영상 링크는 숨깁니다 */
+      + (todayCondition() === 'sick' ? '' : ytRow('strength:' + parseKey(key).getDay(), T('ytStrength', '유튜브로 따라하기')))
       + '</div>';
   }
 
@@ -4925,11 +4976,12 @@ window.HARU_I18N = {
       + '<span class="ico" aria-hidden="true">🎵</span>'
       + '<span class="txt"><span class="t">' + esc(mTitle) + (ad ? modeBadgeHtml(ad.mode) : '') + badge + '</span>'
       + '<span class="d">' + esc(mDesc) + '</span></span>'
-      + '<span class="plus">' + esc(T('plusMin', '+{n}분', { n:hm.minutes })) + '</span>'
+      + '<span class="plus">' + esc(plusChip(hm)) + '</span>'
       + checkSvg()
       + '</button>'
-      + '<div class="chips" role="group" aria-label="' + esc(T('chipsAria', '오늘 연주한 악기')) + '">' + chips + '</div>'
-      + (ytRows ? '<div class="yt-rows" role="group" aria-label="' + esc(T('instrRowAria', '악기 연습 영상')) + '">' + ytRows + '</div>' : '')
+      + (todayCondition() === 'sick' ? '' : '<div class="chips" role="group" aria-label="' + esc(T('chipsAria', '오늘 연주한 악기')) + '">' + chips + '</div>')
+      /* 아픈 날은 '음악 감상' — 기타·베이스 연습 영상 링크는 숨깁니다 */
+      + (ytRows && todayCondition() !== 'sick' ? '<div class="yt-rows" role="group" aria-label="' + esc(T('instrRowAria', '악기 연습 영상')) + '">' + ytRows + '</div>' : '')
       + '</div>';
   }
 
@@ -5388,7 +5440,10 @@ window.HARU_I18N = {
     var age = ageYears();
     var proj = projectedYears();
     var s = state.settings;
-    var html = '<p class="f-intro">' + esc(T('fIntro', '오늘 체크한 루틴이 몇 분을 더했는지 그대로 보여드려요. 각 루틴의 시간은 이 앱이 정한 동기부여용 가중치예요.')) + '</p>';
+    var rest = isRestDay(key);
+    var html = '<p class="f-intro">' + esc(rest
+      ? T('fIntroRest', '아픈 날의 루틴은 기대수명을 늘리지 않고, 연속 기록과 건강 자산을 지켜요. 회복 체크에는 작은 회복 EXP만 붙어요.')
+      : T('fIntro', '오늘 체크한 루틴이 몇 분을 더했는지 그대로 보여드려요. 각 루틴의 시간은 이 앱이 정한 동기부여용 가중치예요.')) + '</p>';
 
     html += '<div class="f-list">';
     HABITS.forEach(function(h){
@@ -5409,18 +5464,18 @@ window.HARU_I18N = {
       html += '<div class="f-row' + (on ? ' on' : '') + '">'
         + '<span class="f-ico">' + h.icon + '</span>'
         + '<span class="f-name">' + esc(title) + '<small>' + esc(sub) + '</small></span>'
-        + '<span class="f-val">' + (on ? '+' : '') + esc(T('fmtMin', '{n}분', { n:h.minutes })) + '</span>'
+        + '<span class="f-val">' + (rest ? esc(T('fRestVal', '🛡️ 회복')) : (on ? '+' : '') + esc(T('fmtMin', '{n}분', { n:h.minutes }))) + '</span>'
         + '</div>';
     });
     var mFor = missionFor(key), mDone = missionDone(key);
     html += '<div class="f-row' + (mDone ? ' on' : '') + '">'
       + '<span class="f-ico">' + mFor.icon + '</span>'
-      + '<span class="f-name">' + esc(T('fMission', '뜻밖의 랜덤 미션')) + '<small>' + esc(mFor.t) + ' · +' + MISSION_EXP + ' EXP</small></span>'
-      + '<span class="f-val">' + (mDone ? '+' : '') + esc(T('fmtMin', '{n}분', { n:MISSION_MIN })) + '</span>'
+      + '<span class="f-name">' + esc(T('fMission', '뜻밖의 랜덤 미션')) + '<small>' + esc(mFor.t) + ' · +' + (rest ? REST_MISSION_EXP : MISSION_EXP) + ' EXP</small></span>'
+      + '<span class="f-val">' + (rest ? esc(T('fRestExp', '회복 +{n} EXP', { n:REST_MISSION_EXP })) : (mDone ? '+' : '') + esc(T('fmtMin', '{n}분', { n:MISSION_MIN }))) + '</span>'
       + '</div>';
     html += '</div>';
 
-    html += '<div class="f-total"><span>' + esc(T('fToday', '오늘 합계')) + '</span><strong>+' + fmtMinutes(tm) + '</strong></div>';
+    html += '<div class="f-total"><span>' + esc(T('fToday', '오늘 합계')) + '</span><strong>' + (rest ? esc(T('fTodayRest', '+0분 · 🛡️ 회복 방어')) : '+' + fmtMinutes(tm)) + '</strong></div>';
     html += '<div class="f-total" style="background:var(--card-soft);margin-top:8px"><span style="color:var(--ink-2)">' + esc(T('fTotal', '지금까지 누적')) + '</span><strong style="color:var(--ink)">' + fmtTotal(tot) + '</strong></div>';
 
     html += '<div class="f-block"><h3>' + esc(T('fBasis', '계산 기준')) + '</h3>'
