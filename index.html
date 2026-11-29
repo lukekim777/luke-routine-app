@@ -1602,20 +1602,66 @@ window.HARU_I18N = {
                   'A regular bedtime builds tomorrow’s morning.',
                   'Just lying down ten minutes earlier is enough today.'],
           strength: ['Strength done! After 40, muscle leaves a little each year; today’s 25 minutes count.',
-                     'Squats, push-ups, planks — you invested in your body today.',
+                     '{focus} — you invested in your body today.',
                      'Muscle is one of the few things you can still build with age.'],
           english: ['Ten minutes of English laid another path in your brain.',
                     'Duolingo and Malhaeboca: short but daily becomes language.',
                     'Say one phrase out loud today and it sticks twice as well.'],
           music: ['{insts} done! Finger memory fades in days — you filled today well.',
                   'Playing lowers stress and sharpens focus.',
-                  'These 20 minutes change the rhythm of your week.'],
+                  'This practice changes the rhythm of your week.'],
           challenge: ['Challenge complete! A day that tried something new stays with you.',
                       'One small dare keeps a routine from going stale.',
                       'That was today’s mission only. Tomorrow brings another.'],
           _default: ['{task} done! One more slot filled today.',
                      '{task} checked — a small slot that slowly changes a day.',
                      '{name}, you did {task} too. Take the rest slowly.']
+        },
+        checkRest: {
+          wake: ['A resting morning — you are doing fine. Getting up at all is enough today.',
+                 'Your body woke up when it was ready. There is no rush today.'],
+          sleep: ['A resting night — good. Sleep is today’s best recovery.',
+                  'Lying down early is enough today. Sleep well.'],
+          strength: ['Recovery breathing done. You chose breath over a workout today — life expectancy stays put and recovery builds.',
+                     'Warm water and deep breaths: that is how recovery builds today.'],
+          english: ['English takes a short pause. Listening to your body is today’s study.',
+                    'Let your body rest instead of your head. A one-minute audio clip is optional if you like.'],
+          music: ['One song you love, listened to well. Today your ears are the ones learning.',
+                  'Today is for listening instead of playing. Quiet music helps recovery.'],
+          challenge: ['You filled a slot even while recovering. That is plenty for today.',
+                      'The challenge can wait. Today is for taking care of your body.'],
+          _default: ['{task} checked — one step closer to recovery. Life expectancy stays put and your body comes first.']
+        },
+        checkTiny: {
+          wake: ['Sleeping in fifteen minutes more is a fine choice today; wake when your body is ready.',
+                 'Getting to bed fifteen minutes earlier comes first today, and tomorrow’s morning will be lighter.'],
+          sleep: ['Bedtime fifteen minutes earlier — that is today’s goal, and it is enough.',
+                  'Just lying down a little earlier keeps tonight on track.'],
+          strength: ['Two-minute micro strength: five squats and your body is still protected today.',
+                     'Two minutes of neck-and-shoulder stretching is enough strength for today.'],
+          english: ['Micro English: one Duolingo lesson keeps today going.',
+                    'Three words is enough — today’s English stays alive.'],
+          music: ['Three minutes on an instrument is enough for today.',
+                  'Even three minutes of playing keeps the habit alive.'],
+          musicInst: {
+            0: ['{inst} for three minutes — taking it out and strumming a chord is today’s practice.',
+                'Three minutes on {inst} — this short session builds tomorrow’s hands.'],
+            1: ['{inst} for three minutes — one bar rolled over is today’s practice.',
+                'Three minutes on {inst} — one low line is enough.']
+          },
+          challenge: ['A two-minute version of today’s challenge still counts as done.',
+                      'Pick the lightest part of the challenge; that is enough on a tired day.'],
+          _default: ['{task} in its two-minute minimum — that alone kept today going.',
+                     '{task} in two minutes is enough. Small wins keep the flow.']
+        },
+        checkRestart: {
+          wake: ['Restart in two minutes — a glass of water and starting again is today’s morning.'],
+          sleep: ['Restart in two minutes — lie down and put the phone away; that reconnects the habit.'],
+          strength: ['Restart in two minutes — five squats reconnected the thread.'],
+          english: ['Restart in two minutes — three words, and the habit is back.'],
+          music: ['Restart in two minutes — take out the instrument and one chord is today’s playing.'],
+          challenge: ['Restart in two minutes — starting again is the win today.'],
+          _default: ['{task} restart in two minutes — one minute of starting brought the flow back.']
         },
         uncheck: {
           wake: 'Unchecked. Try {wake} again tomorrow.',
@@ -1627,11 +1673,25 @@ window.HARU_I18N = {
           _default: 'Unchecked. You can try again.'
         },
         allDone: {
-          health: 'All {n} done! You wrote today into your body. Tomorrow morning will feel lighter.',
+          health: 'All {total} done! You wrote today into your body. Tomorrow morning will feel lighter.',
           mind: 'You kept every promise to yourself today. That is what self-respect is made of.',
           music: 'A full sweep! Play one bar of something you love and close the day.',
           life: 'Everything checked, {name}. This is how a day turns into a structure.',
           _default: '{name}, all routines done! Days like this build next week.'
+        },
+        allDoneRest: {
+          health: 'Every slot filled with recovery today. Resting well under the blanket is the biggest win.',
+          mind: 'You kept your promise to yourself even on a sick day. Close it by resting well.',
+          music: 'Music can wait today. The songs you listened to are holding tomorrow’s playing.',
+          life: 'Today’s plan was recovery only. Leave the rest to tomorrow’s you.',
+          _default: '{name}, you filled today with recovery. Rest well.'
+        },
+        allDoneTiny: {
+          health: 'You finished today with two-minute versions. That is what keeps a habit alive.',
+          mind: 'You kept every small goal today. Days like this stay with you longer.',
+          music: 'A micro session closed the day. Short, but your hands remember it.',
+          life: 'You filled the whole day with minimum versions. Not overdoing it was the real win.',
+          _default: '{name}, you filled every slot in a small version today. Well done.'
         },
         cheer: {
           health: ['Drink a glass of water and roll your shoulders. That is the start.',
@@ -1663,6 +1723,16 @@ window.HARU_I18N = {
                     'Even while resting, your ears learn music. Just listen quietly to a song you love.'],
             life: ['Put the plan aside for now. Recovery is part of the routine too.',
                    'Today’s list has one thing — rest. Leave the rest to tomorrow.']
+          },
+          tiny: {
+            health: ['Two minutes is enough on a tired day. How about five squats?',
+                     'Warm water and one shoulder roll — that is plenty today.'],
+            mind: ['Not perfect, just one thing today. Start with the lightest slot.',
+                   'Two minutes still keeps the habit alive. Pick one now.'],
+            music: ['Take out the instrument for three minutes. That is today’s playing.',
+                    'Three minutes of a song you love and your ears keep learning.'],
+            life: ['Pick just one thing today, a two-minute one.',
+                   'On tired days, smaller routines last longer.']
           }
         },
         streak: ['{n} days in a row! At this point it is habit, not willpower.',
@@ -1689,14 +1759,16 @@ window.HARU_I18N = {
         mission: ['You took the unexpected mission! A knight who grabs random chances grows strong.',
                   'You found a hidden treasure. Today’s luck is yours.',
                   'Doing the unplanned is real skill. Well done.'],
-        all: ['All {n} routines done! You kept the whole day.',
+        all: ['All {total} routines done! You kept the whole day.',
               'Every routine complete. This knight’s day will be in the kingdom’s records.'],
         perfect: ['Routines and the unexpected mission — a perfect day!',
                   'A radiant day. The crown has never shone like today.'],
         levelup: ['A new title suits you, {rank}!',
                   'One step higher. Guard today in the name of {rank}.'],
         cleared: ['Unexpected mission complete! +50 EXP and 10 minutes of life.',
-                  'Random mission cleared! The knight’s senses are alive.']
+                  'Random mission cleared! The knight’s senses are alive.'],
+        clearedRest: ['Recovery mission complete! +{exp} EXP, and life expectancy stays put while your body is protected.',
+                      'Today’s recovery mission done — the streak is protected too.']
       }
     }
   },
@@ -2172,20 +2244,66 @@ window.HARU_I18N = {
                   'Un coucher régulier construit le lever de demain.',
                   'Se coucher dix minutes plus tôt suffit aujourd’hui.'],
           strength: ['Musculation faite ! Après 40 ans le muscle part un peu chaque année : les 25 minutes d’aujourd’hui comptent.',
-                     'Squats, pompes, gainage — vous avez investi dans votre corps.',
+                     '{focus} — vous avez investi dans votre corps.',
                      'Le muscle est l’une des rares choses qui se construit encore avec l’âge.'],
           english: ['Dix minutes d’anglais ont tracé un chemin de plus dans votre cerveau.',
                     'Duolingo et Malhaeboca : court mais quotidien devient une langue.',
                     'Dites une expression à voix haute et elle reste deux fois mieux.'],
           music: ['{insts} terminé ! La mémoire des doigts s’efface en quelques jours — bien rempli aujourd’hui.',
                   'Jouer baisse le stress et affine la concentration.',
-                  'Ces 20 minutes changent le rythme de votre semaine.'],
+                  'Cette séance change le rythme de votre semaine.'],
           challenge: ['Défi réussi ! Une journée qui essaie du neuf reste en mémoire.',
                       'Un petit défi empêche la routine de s’encrasser.',
                       'C’était la mission du jour. Demain en apporte une autre.'],
-          _default: ['{task} fait ! Une case de plus aujourd’hui.',
+          _default: ['{task} fait ! Une petite case de plus aujourd’hui.',
                      '{task} coché — une petite case qui change une journée.',
                      '{name}, vous avez fait {task}. Le reste, doucement.']
+        },
+        checkRest: {
+          wake: ['Un matin de repos — vous faites bien. Se lever suffit aujourd’hui.',
+                 'Votre corps s’est réveillé quand il était prêt. Rien ne presse aujourd’hui.'],
+          sleep: ['Une nuit de repos — bien. Le sommeil est la meilleure récupération du jour.',
+                  'Se coucher tôt suffit aujourd’hui. Dormez bien.'],
+          strength: ['Respiration récupération faite. Aujourd’hui, vous avez choisi le souffle plutôt que l’effort — l’espérance de vie reste telle quelle et la récupération monte.',
+                     'Un verre d’eau tiède et quelques respirations profondes : la récupération se construit ainsi.'],
+          english: ['L’anglais fait une pause. Écouter son corps, c’est l’étude du jour.',
+                    'Reposez le corps plutôt que la tête. Une minute d’audio si vous voulez, sans obligation.'],
+          music: ['Une chanson aimée, bien écoutée. Aujourd’hui, ce sont vos oreilles qui apprennent.',
+                  'Aujourd’hui, on écoute au lieu de jouer. Une musique calme aide à récupérer.'],
+          challenge: ['Vous avez rempli une case même en récupération. C’est bien assez pour aujourd’hui.',
+                      'Le défi peut attendre. Aujourd’hui, on prend soin de son corps.'],
+          _default: ['{task} coché — un pas de plus vers la récupération. L’espérance de vie reste telle quelle et le corps passe d’abord.']
+        },
+        checkTiny: {
+          wake: ['Dormir quinze minutes de plus est un bon choix aujourd’hui ; réveillez-vous quand le corps est prêt.',
+                 'Se coucher quinze minutes plus tôt d’abord : demain matin sera plus léger.'],
+          sleep: ['Coucher quinze minutes plus tôt — c’est l’objectif du jour, et cela suffit.',
+                  'Se coucher un peu plus tôt suffit pour rester dans le rythme.'],
+          strength: ['Micro musculation de deux minutes : cinq squats et le corps est encore protégé.',
+                     'Deux minutes d’étirements nuque et épaules suffisent comme force aujourd’hui.'],
+          english: ['Micro anglais : une leçon Duolingo et la journée continue.',
+                    'Trois mots suffisent — l’anglais du jour reste vivant.'],
+          music: ['Trois minutes d’instrument suffisent pour aujourd’hui.',
+                  'Même trois minutes de jeu gardent l’habitude vivante.'],
+          musicInst: {
+            0: ['{inst} trois minutes — la sortir et jouer un accord, c’est la pratique du jour.',
+                'Trois minutes sur {inst} — cette courte séance prépare les mains de demain.'],
+            1: ['{inst} trois minutes — une mesure déroulée, c’est la pratique du jour.',
+                'Trois minutes sur {inst} — une seule ligne de grave suffit.']
+          },
+          challenge: ['Deux minutes du défi du jour comptent comme fait.',
+                      'Prenez la partie la plus légère du défi : cela suffit un jour fatigué.'],
+          _default: ['{task} en version minimum de deux minutes — cela a suffi à tenir la journée.',
+                     '{task} en deux minutes suffit. Les petites réussites gardent le fil.']
+        },
+        checkRestart: {
+          wake: ['Redémarrage en deux minutes — un verre d’eau et le matin est relancé.'],
+          sleep: ['Redémarrage en deux minutes — s’allonger et poser le téléphone ; l’habitude est reconnectée.'],
+          strength: ['Redémarrage en deux minutes — cinq squats ont renoué le fil.'],
+          english: ['Redémarrage en deux minutes — trois mots et l’habitude repart.'],
+          music: ['Redémarrage en deux minutes — sortir l’instrument, un accord, c’est le jeu du jour.'],
+          challenge: ['Redémarrage en deux minutes — recommencer est la victoire du jour.'],
+          _default: ['{task} redémarrage en deux minutes — une minute pour commencer a relancé le flux.']
         },
         uncheck: {
           wake: 'Décoché. Essayez {wake} demain.',
@@ -2197,11 +2315,25 @@ window.HARU_I18N = {
           _default: 'Décoché. Vous pouvez réessayer.'
         },
         allDone: {
-          health: 'Les {n} sont faits ! Vous avez écrit cette journée dans votre corps. Demain sera plus léger.',
+          health: 'Les {total} sont faits ! Vous avez écrit cette journée dans votre corps. Demain sera plus léger.',
           mind: 'Vous avez tenu toutes vos promesses aujourd’hui. C’est cela, le respect de soi.',
           music: 'Tour complet ! Jouez une mesure de ce que vous aimez et fermez la journée.',
           life: 'Tout est coché, {name}. C’est ainsi qu’une journée devient une structure.',
           _default: '{name}, toutes les routines sont faites ! Ces journées construisent la semaine prochaine.'
+        },
+        allDoneRest: {
+          health: 'Toutes les cases remplies en récupération. Bien se reposer sous la couverture est la plus grande victoire.',
+          mind: 'Vous avez tenu votre promesse envers vous-même même malade. Terminez en vous reposant bien.',
+          music: 'La musique peut attendre aujourd’hui. Les chansons écoutées préparent le jeu de demain.',
+          life: 'Le programme du jour, c’était la récupération. Le reste attendra demain.',
+          _default: '{name}, vous avez rempli la journée de récupération. Reposez-vous bien.'
+        },
+        allDoneTiny: {
+          health: 'Vous avez terminé la journée en versions de deux minutes. C’est cela qui garde une habitude vivante.',
+          mind: 'Vous avez tenu tous les petits objectifs. Ces journées restent plus longtemps.',
+          music: 'Une micro-séance a fermé la journée. Courte, mais les mains s’en souviennent.',
+          life: 'Vous avez rempli toute la journée en versions minimum. Ne pas en faire trop, c’était la vraie réussite.',
+          _default: '{name}, vous avez rempli chaque case en petite version. Bien joué.'
         },
         cheer: {
           health: ['Buvez un verre d’eau et roulez les épaules. C’est le début.',
@@ -2233,6 +2365,16 @@ window.HARU_I18N = {
                     'Même au repos, l’oreille apprend la musique. Écoutez doucement une chanson aimée.'],
             life: ['Mettez le plan de côté un moment. La guérison fait partie de la routine, elle aussi.',
                    'La liste du jour n’a qu’une chose — se reposer. Le reste attendra demain.']
+          },
+          tiny: {
+            health: ['Deux minutes suffisent un jour fatigué. Cinq squats ?',
+                     'Buvez chaud et roulez les épaules — c’est assez aujourd’hui.'],
+            mind: ['Pas parfait, juste une chose aujourd’hui. Commencez par la case la plus légère.',
+                   'Deux minutes gardent l’habitude vivante. Choisissez-en une maintenant.'],
+            music: ['Sortez l’instrument trois minutes. C’est le jeu du jour.',
+                    'Trois minutes d’une chanson aimée et l’oreille continue d’apprendre.'],
+            life: ['Choisissez une seule chose aujourd’hui, une de deux minutes.',
+                   'Les jours fatigués, les routines plus petites durent plus longtemps.']
           }
         },
         streak: ['{n} jours d’affilée ! À ce stade, c’est l’habitude, pas la volonté.',
@@ -2259,14 +2401,16 @@ window.HARU_I18N = {
         mission: ['Vous avez pris la mission inattendue ! Un chevalier qui saisit le hasard devient fort.',
                   'Vous avez trouvé un trésor caché. La chance du jour est à vous.',
                   'Faire l’imprévu est une vraie compétence. Bien joué.'],
-        all: ['Les {n} routines sont faites ! Vous avez gardé la journée entière.',
+        all: ['Les {total} routines sont faites ! Vous avez gardé la journée entière.',
               'Tout est terminé. Cette journée entrera dans les annales du royaume.'],
         perfect: ['Routines et mission inattendue — une journée parfaite !',
                   'Une journée radieuse. La couronne n’a jamais autant brillé.'],
         levelup: ['Un nouveau titre vous va bien, {rank} !',
                   'Un pas de plus. Gardez aujourd’hui au nom de {rank}.'],
         cleared: ['Mission inattendue réussie ! +50 EXP et 10 minutes de vie.',
-                  'Mission aléatoire validée ! Les sens du chevalier sont vifs.']
+                  'Mission aléatoire validée ! Les sens du chevalier sont vifs.'],
+        clearedRest: ['Mission récupération réussie ! +{exp} EXP, et l’espérance de vie reste telle quelle en protégeant le corps.',
+                      'Mission récupération du jour validée — la série est protégée aussi.']
       }
     }
   }
@@ -3061,7 +3205,7 @@ window.HARU_I18N = {
       ],
       strength:[
         '근력 운동 완료! 40대 이후 근육은 매년 조금씩 줄어서 오늘 25분이 크게 쌓여요.',
-        '스쿼트·푸시업·플랭크, 오늘 몸에 확실히 투자하셨어요.',
+        '{focus}, 오늘 몸에 확실히 투자하셨어요.',
         '근육은 나이가 들어도 늘릴 수 있는 몇 안 되는 것 중 하나예요.'
       ],
       english:[
@@ -3072,7 +3216,7 @@ window.HARU_I18N = {
       music:[
         '{insts} 연습 완료! 손끝의 기억은 며칠 쉬면 흐려져요. 오늘 잘 채우셨어요.',
         '연주는 스트레스를 낮추고 집중력을 높여준다고 해요.',
-        '이 20분이 한 주의 리듬을 바꿔요.'
+        '오늘의 연습이 한 주의 리듬을 바꿔요.'
       ],
       challenge:[
         '오늘의 도전 성공! 새로운 걸 해본 하루는 오래 기억에 남아요.',
@@ -3085,15 +3229,55 @@ window.HARU_I18N = {
         '{name}님, {task}까지 해냈어요. 남은 칸도 천천히 가요.'
       ]
     },
-    /* 아픈 날(회복 모드)의 체크 한마디 — 분·기대수명 대신 회복을 말합니다 */
+    /* 아픈 날(회복 모드)의 체크 한마디 — 카드가 '음악 감상·회복 호흡·영어는 잠깐 쉼'으로 바뀐 만큼
+       분·기대수명·악기·근력 이야기 없이 쉬는 쪽으로만 말합니다 */
     checkRest:{
-      wake:['푹 쉬는 아침, 잘하고 있어요. 오늘은 일어나는 것만으로 충분해요.'],
-      sleep:['푹 쉬는 밤, 좋아요. 잠이 오늘의 가장 좋은 회복이에요.'],
-      strength:['회복 호흡 완료. 오늘은 운동 대신 숨을 골랐어요 — 기대수명은 그대로, 회복이 쌓여요.'],
-      english:['영어는 잠깐 쉬어요. 오늘은 몸의 말을 듣는 게 공부예요.'],
-      music:['좋아하는 곡 한 곡, 잘 들었어요. 오늘은 귀가 배우는 날이에요.'],
-      challenge:['회복 미션 완료. 오늘의 도전은 푹 쉬기였어요.'],
+      wake:['푹 쉬는 아침, 잘하고 있어요. 오늘은 일어나는 것만으로 충분해요.',
+            '몸이 깬 시간이 오늘의 기상이에요. 서두르지 않아도 괜찮아요.'],
+      sleep:['푹 쉬는 밤, 좋아요. 잠이 오늘의 가장 좋은 회복이에요.',
+             '일찍 눕는 것만으로 오늘은 충분해요. 푹 자요.'],
+      strength:['회복 호흡 완료. 오늘은 운동 대신 숨을 골랐어요 — 기대수명은 그대로, 회복이 쌓여요.',
+                '따뜻한 물 한 잔과 깊은 숨, 오늘의 회복은 그렇게 쌓여요.'],
+      english:['영어는 잠깐 쉬어요. 오늘은 몸의 말을 듣는 게 공부예요.',
+               '머리 대신 몸을 쉬게 해요. 원하면 짧은 오디오 1분만 들려도 좋아요.'],
+      music:['좋아하는 곡 한 곡, 잘 들었어요. 오늘은 귀가 배우는 날이에요.',
+             '오늘은 감상이 먼저예요. 조용한 음악이 회복을 도와줘요.'],
+      challenge:['회복 중에도 한 칸을 채웠어요. 오늘은 이 정도면 충분해요.',
+                 '도전은 잠시 미뤄도 괜찮아요. 지금은 몸을 먼저 챙기는 날이에요.'],
       _default:['{task} 체크, 회복에 한 걸음 더 가까워졌어요. 기대수명은 그대로 두고 몸을 지켜요.']
+    },
+    /* 지친 날(2분 축소)의 체크 한마디 — 긴 운동·오래 공부 대신 '2분/3분 해냈다'를 짚어 줍니다 */
+    checkTiny:{
+      wake:['15분 더 누운 것도 오늘의 선택이에요. 몸이 원하는 만큼 깨요.',
+            '오늘은 15분 일찍 자는 쪽이 먼저예요. 아침은 그만큼 가벼워져요.'],
+      sleep:['15분 일찍 눕는 것, 오늘의 취침 목표는 그걸로 충분해요.',
+             '조금 더 일찍 눕는 것만으로 오늘 밤의 리듬은 지켜져요.'],
+      strength:['초미니 2분 근력, 스쿼트 5개면 오늘 몸은 지켜졌어요.',
+                '목·어깨 스트레칭 2분, 이 정도면 오늘 근력은 충분해요.'],
+      english:['초미니 영어, 레슨 하나면 오늘 공부는 이어졌어요.',
+               '단어 3개만 봐도 오늘의 영어는 살아 있어요.'],
+      music:['3분만 잡아도 오늘의 연주는 성공이에요.',
+             '짧은 연주 한 번이 습관을 이어 줍니다.'],
+      musicInst:{
+        0:['{inst} 3분, 코드 몇 번 잡은 것만으로 오늘의 연주는 성공이에요.',
+           '{inst} 꺼내서 3분 — 이 짧은 연주가 내일의 손을 만들어요.'],
+        1:['{inst} 3분, 한 마디만 굴려도 오늘의 연주는 성공이에요.',
+           '{inst} 꺼내서 3분 — 저음 한 줄이면 충분해요.']
+      },
+      challenge:['지친 날의 도전, 2분만 해도 해낸 거예요.',
+                 '오늘은 도전에서 가장 가벼운 부분만 골라도 충분해요.'],
+      _default:['{task} 2분 최소 버전, 그것만으로 오늘은 이어졌어요.',
+                '{task} 2분이면 충분해요. 작은 성공이 흐름을 지켜요.']
+    },
+    /* 두 번 연속 놓친 루틴(재시동 2분)의 체크 한마디 */
+    checkRestart:{
+      wake:['재시동 2분 — 물 한 잔 마시고 다시 시작한 것, 그게 오늘의 기상이에요.'],
+      sleep:['재시동 2분 — 눕고 휴대폰만 내려놨어요. 그걸로 다시 이어졌어요.'],
+      strength:['재시동 2분 — 스쿼트 5개로 끊긴 흐름을 다시 이었어요.'],
+      english:['재시동 2분 — 단어 3개, 다시 붙였어요.'],
+      music:['재시동 2분 — 악기 꺼내 코드 한 번, 그게 오늘의 연주예요.'],
+      challenge:['재시동 2분 — 다시 시작한 것만으로 오늘은 성공이에요.'],
+      _default:['{task} 재시동 2분 — 1분만 시작한 게 흐름을 되살렸어요.']
     },
     uncheck:{
       wake:'체크를 풀었어요. 내일 다시 {wake}에 맞춰봐요.',
@@ -3105,10 +3289,26 @@ window.HARU_I18N = {
       _default:'체크를 풀었어요. 다시 해보면 좋아요.'
     },
     allDone:{
-      health:'여섯 개 전부 완료! 오늘 하루를 몸에 잘 새기셨어요. 내일 아침이 더 가벼울 거예요.',
+      health:'{total}개 전부 완료! 오늘 하루를 몸에 잘 새기셨어요. 내일 아침이 더 가벼울 거예요.',
       mind:'오늘 스스로와 한 약속을 모두 지키셨어요. 이게 자존감의 실체예요.',
       music:'완주! 일렉트릭 기타든 베이스든, 좋아하는 곡 한 소절만 연주하고 하루를 마무리해봐요.',
       _default:'{name}님, 오늘 루틴을 모두 채웠어요! 이 하루가 쌓여 다음 주를 만들어요.'
+    },
+    /* 아픈 날 전부 완료 — 악기·운동을 권하지 않고 회복으로 마무리 */
+    allDoneRest:{
+      health:'오늘은 모든 칸을 회복으로 채웠어요. 이불 속에서 잘 쉬는 게 오늘의 가장 큰 성과예요.',
+      mind:'아픈 날에도 스스로와의 약속을 지켰어요. 이제 푹 쉬는 것으로 마무리해요.',
+      music:'음악은 잠시 쉬어가요. 오늘 들은 곡들이 내일의 연주를 기다리고 있어요.',
+      life:'오늘의 계획은 회복 하나였어요. 나머지는 내일의 나에게 맡겨요.',
+      _default:'{name}님, 오늘은 회복으로 하루를 채웠어요. 잘 쉬었어요.'
+    },
+    /* 지친 날 전부 완료 — 2분 최소 버전으로 끝까지 채운 것을 짚어 줍니다 */
+    allDoneTiny:{
+      health:'2분짜리로도 오늘을 끝까지 채웠어요. 이게 습관을 지키는 힘이에요.',
+      mind:'작은 목표를 모두 지켰어요. 지친 날일수록 이런 하루가 오래 남아요.',
+      music:'초미니 연주로 하루를 마무리했어요. 짧아도 손은 오늘을 기억해요.',
+      life:'2분 최소 버전으로 오늘을 다 채웠어요. 무리하지 않은 게 제일 잘한 일이에요.',
+      _default:'{name}님, 오늘은 작은 버전으로 모두 채웠어요. 잘했어요.'
     },
     inst:{
       0:[
@@ -3172,6 +3372,25 @@ window.HARU_I18N = {
         life:[
           '계획은 잠시 접어두세요. 회복도 루틴의 한 부분이에요.',
           '오늘의 할 일은 하나예요 — 푹 쉬기. 나머지는 내일의 나에게 맡겨요.'
+        ]
+      },
+      /* 지친 날(2분 축소)의 응원 — 긴 운동·오래 공부 대신 작은 시작을 권합니다 */
+      tiny:{
+        health:[
+          '지친 날엔 2분이면 충분해요. 스쿼트 5개 어때요?',
+          '따뜻한 물 한 잔 마시고 어깨 한 번 돌려봐요. 오늘은 그 정도면 돼요.'
+        ],
+        mind:[
+          '오늘은 완벽 말고 하나만 해요. 가장 가벼운 칸부터요.',
+          '2분만 해도 습관은 끊기지 않아요. 지금 하나 골라봐요.'
+        ],
+        music:[
+          '악기 꺼내서 3분만 잡아봐요. 그게 오늘의 연주예요.',
+          '좋아하는 곡 3분만 들어도 귀는 배우고 있어요.'
+        ],
+        life:[
+          '오늘 할 일은 하나만 정해요. 2분짜리로요.',
+          '지친 날의 루틴은 작을수록 오래 가요.'
         ]
       }
     },
@@ -3258,7 +3477,7 @@ window.HARU_I18N = {
       '예상 밖의 일을 해내는 힘이 진짜 실력이에요. 잘했어요.'
     ],
     all:[
-      '여섯 루틴 완주! 오늘 하루를 온전히 지켰어요.',
+      '{total}개 루틴 완주! 오늘 하루를 온전히 지켰어요.',
       '모든 루틴을 마쳤어요. 이 기사의 하루는 왕국의 기록에 남을 거예요.'
     ],
     perfect:[
@@ -3272,6 +3491,11 @@ window.HARU_I18N = {
     cleared:[
       '뜻밖의 미션 완료! +50 EXP와 기대수명 10분을 얻었어요.',
       '무작위 미션 성공! 기사의 감각이 살아 있네요.'
+    ],
+    /* 아픈 날에는 랜덤 미션 대신 회복 미션 — 보상도 회복 EXP뿐입니다 */
+    clearedRest:[
+      '회복 미션 완료! +{exp} EXP, 기대수명은 그대로 두고 몸을 지켰어요.',
+      '오늘의 회복 미션 성공 — 연속 기록도 그대로예요.'
     ]
   };
 
@@ -4652,7 +4876,8 @@ window.HARU_I18N = {
     var i = ((dayNumber(key) + done * 3 + (msn ? 2 : 0)) % arr.length + arr.length) % arr.length;
     var line = arr[i]
       .replace(/\{done\}/g, done)
-      .replace(/\{remain\}/g, Math.max(0, HABITS.length - done));
+      .replace(/\{remain\}/g, Math.max(0, HABITS.length - done))
+      .replace(/\{total\}/g, HABITS.length);
     /* 오늘 컨디션이나 최근 기록이 있으면 기사가 그걸 읽고 말해요 */
     var pl = knightPatternLine(key);
     if(pl) line = pl;
@@ -5216,15 +5441,32 @@ window.HARU_I18N = {
     showToast(coachKey, text);
   }
 
+  /* 오늘 이 루틴 카드가 어떤 버전으로 바뀌었는지 — 체크 팝업도 카드와 같은 모드를 따라갑니다.
+     'ok/great' 카드는 표준 그대로라 빈 값('')을 돌려줍니다. */
+  function checkModeFor(id){
+    if(id === 'challenge') return isRestDay(todayKey()) ? 'recovery' : '';
+    var ad = adaptFor(habitMeta(id));
+    var m = (ad && ad.mode) || '';
+    return (m === 'recovery' || m === 'tiny' || m === 'restart') ? m : '';
+  }
+  function checkBankFor(id, mode){
+    if(mode === 'recovery' && MSG.checkRest) return MSG.checkRest[id] || MSG.checkRest._default;
+    if(mode === 'restart' && MSG.checkRestart) return MSG.checkRestart[id] || MSG.checkRestart._default;
+    if(mode === 'tiny' && MSG.checkTiny) return MSG.checkTiny[id] || MSG.checkTiny._default;
+    return MSG.check[id] || MSG.check._default;
+  }
   function reactCheck(id){
-    /* 아픈 날에는 '오늘 25분이 쌓여요' 같은 분·기대수명 대사 대신 회복 대사 */
-    var rest = isRestDay(todayKey()) && MSG.checkRest;
-    var bank = (rest && (MSG.checkRest[id] || MSG.checkRest._default)) || MSG.check[id] || MSG.check._default;
-    var text = fill(pick(bank, 'check-' + id), { task: habitTitle(id) });
+    /* 카드와 같은 모드의 대사만 고릅니다 — 아픈 날 '음악 감상' 카드에 기타 연습 대사가 새지 않도록 */
+    var mode = checkModeFor(id);
+    var text = fill(pick(checkBankFor(id, mode), 'check-' + id + '-' + (mode || 'standard')),
+      { task:habitTitle(id), focus:strengthFocus(todayKey()).focus });
     var co = coachOfHabit(id);
-    /* 오늘 컨디션·최근 기록이 있으면 코치가 한 마디 더 붙여요 */
-    var extra = patternLineFor(co);
-    if(extra) text = text + ' ' + extra;
+    /* 표준·집중 카드에서만 기록 패턴 한마디를 덧붙입니다.
+       회복·초미니·재시동 대사는 카드에 맞춰 쓴 문장이라 덧붙이면 오히려 어긋납니다. */
+    if(!mode){
+      var extra = patternLineFor(co);
+      if(extra) text = text + ' ' + extra;
+    }
     speak(co, text);
   }
 
@@ -5235,11 +5477,14 @@ window.HARU_I18N = {
 
   function celebrate(){
     var streak = currentStreak();
+    /* 아픈 날은 회복으로, 지친 날은 2분 최소 버전으로 마무리한 것을 짚어 줍니다 */
+    var bank = todayCondition() === 'sick' ? (MSG.allDoneRest || MSG.allDone)
+      : (coachPlan().mode === 'tiny' ? (MSG.allDoneTiny || MSG.allDone) : MSG.allDone);
     burst();
     if(navigator.vibrate){ try{ navigator.vibrate([14, 40, 18]); }catch(e){} }
     activeCoaches().forEach(function(c, i){
       setTimeout(function(){
-        var msg = MSG.allDone[c] || MSG.allDone._default;
+        var msg = bank[c] || bank._default || MSG.allDone._default;
         addFeed(c, fill(msg));
         if(i === 0) showToast(c, fill(msg));
       }, i * 420);
@@ -5272,8 +5517,10 @@ window.HARU_I18N = {
   function cheer(){
     var active = activeCoaches();
     var c = active[Math.floor(Math.random() * active.length)];
-    var restBank = (todayCondition() === 'sick' && MSG.cheer && MSG.cheer.rest && MSG.cheer.rest[c]) ? MSG.cheer.rest[c] : null;
-    var text = fill(pick(restBank || MSG.cheer[c] || MSG.cheer.mind, 'cheer-' + c));
+    var cond = todayCondition();
+    var restBank = (cond === 'sick' && MSG.cheer && MSG.cheer.rest && MSG.cheer.rest[c]) ? MSG.cheer.rest[c] : null;
+    var tinyBank = (cond === 'tired' && MSG.cheer && MSG.cheer.tiny && MSG.cheer.tiny[c]) ? MSG.cheer.tiny[c] : null;
+    var text = fill(pick(restBank || tinyBank || MSG.cheer[c] || MSG.cheer.mind, 'cheer-' + c));
     speak(c, text);
     if(activeView === 'coaches'){
       var feed = $('#feed');
@@ -5338,7 +5585,9 @@ window.HARU_I18N = {
       if(navigator.vibrate){ try{ navigator.vibrate(14); }catch(e){} }
       pulseRpg();
       burst();
-      notice(pick(RPG_LINES.cleared, 'mission-clear'));
+      var restNow = isRestDay(key);
+      notice(fill(pick(restNow && RPG_LINES.clearedRest ? RPG_LINES.clearedRest : RPG_LINES.cleared, 'mission-clear'),
+        { exp: restNow ? REST_MISSION_EXP : MISSION_EXP }));
       maybeLevelUp();
     }else{
       notice(T('missionUndone', '뜻밖의 미션을 풀었어요. 다시 도전할 수 있어요.'));
@@ -5372,11 +5621,28 @@ window.HARU_I18N = {
   function speakInstrument(i){
     var prac = practiceList(todayKey());
     var names = instNames();
-    var text;
+    var mode = checkModeFor('music');
+    /* 아픈 날(감상)·지친 날(초미니)·재시동 카드에서는 그 모드의 대사만 — 악기 연습 대사 금지 */
+    if(mode){
+      var text = '';
+      if(mode === 'recovery'){
+        text = fill(pick(MSG.checkRest.music, 'check-music-recovery'));
+      }else if(mode === 'restart'){
+        text = fill(pick(MSG.checkRestart.music, 'check-music-restart'));
+      }else{
+        var at = (i >= 0 && names[i]) ? i : (prac[0] || 0);
+        var bank = (MSG.checkTiny.musicInst && (MSG.checkTiny.musicInst[at] || MSG.checkTiny.musicInst._default))
+                   || MSG.checkTiny.music || MSG.check.music;
+        text = fill(pick(bank, 'check-music-tiny-' + at), { inst: names[at] || T('instBtn', '악기') });
+      }
+      speak('music', text);
+      return;
+    }
     if(prac.length >= 2){
       text = fill(pick(MSG.both, 'both'));
     }else{
       var bank = MSG.inst[i] || MSG.inst[0] || MSG.check.music;
+      /* 예전처럼 {name} 자리도 함께 치환 */
       text = fill(pick(bank, 'inst-' + i)).replace(/\{name\}/g, names[i] || T('instBtn', '악기'));
     }
     speak('music', text);
