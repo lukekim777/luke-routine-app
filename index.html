@@ -222,6 +222,22 @@ input,select{font:inherit}
 .habit.habit-task{display:block;padding:12px 13px}
 .habit.habit-task .yt-row{margin-left:0;margin-top:10px}
 
+/* ============ 옆으로 밀어 '오늘만 쉼' ============ */
+.swipe-row{position:relative;border-radius:var(--r-md);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.swipe-row>.swipe-reveal{position:absolute;inset:0;z-index:0;display:flex;align-items:center;gap:7px;padding:0 18px;border-radius:var(--r-md);background:linear-gradient(90deg,var(--mint-soft),rgba(52,211,153,.10));color:var(--mint-deep);font-size:12.5px;font-weight:800;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .12s ease}
+.swipe-row.from-right>.swipe-reveal{justify-content:flex-end;background:linear-gradient(270deg,var(--mint-soft),rgba(52,211,153,.10))}
+:root[data-theme="dark"] .swipe-row>.swipe-reveal{background:linear-gradient(90deg,rgba(52,211,153,.24),rgba(52,211,153,.06))}
+:root[data-theme="dark"] .swipe-row.from-right>.swipe-reveal{background:linear-gradient(270deg,rgba(52,211,153,.24),rgba(52,211,153,.06))}
+.swipe-row>.habit{position:relative;z-index:1;will-change:transform}
+.swipe-hint{margin:0 3px 9px;font-size:10.5px;font-weight:650;color:var(--ink-3);line-height:1.45}
+.skip-bar{margin:8px 0 0}
+.skip-bar-btn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:13px;border:1px dashed var(--line-2);background:var(--card-soft);color:var(--ink-2);font-size:11.5px;font-weight:700;text-align:left;line-height:1.35}
+.skip-bar-btn>b{margin-left:auto;flex:0 0 auto;color:var(--mint-deep);font-weight:800}
+.skip-bar-btn:active{transform:scale(.99)}
+.toast .toast-txt{flex:1;min-width:0}
+.toast-undo{margin-left:auto;flex:0 0 auto;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:inherit;font:inherit;font-size:11.5px;font-weight:800;pointer-events:auto}
+.toast-undo:active{transform:scale(.96)}
+
 /* ============ challenge ============ */
 .challenge{
   display:block;width:100%;text-align:left;position:relative;overflow:hidden;
@@ -846,7 +862,9 @@ input,select{font:inherit}
         <span class="head-right"><span class="streak" id="streakChip">🌱 시작</span><span class="pill num" id="todayProgress">–</span></span>
       </div>
       <div class="today-bar"><i id="todayBar"></i></div>
+      <p class="swipe-hint" id="swipeHint"></p>
       <div class="list" id="habits"></div>
+      <div class="skip-bar" id="skipBar" hidden></div>
 
 
       <div class="sec-head">
@@ -1157,6 +1175,17 @@ window.HARU_I18N = {
       lifeTarget: 'expected',
       heroDone: 'All routines done! {min} added to your life',
       heroRemain: '{n} routines left · up to +{m} min more',
+      swipeHint: '👉 Swipe a card sideways to set it aside just for today · no penalty',
+      skipToday: 'Set aside today',
+      skipToast: 'It’s okay — you can set this down for today.',
+      skipToastDone: '{task} — you already did enough today.',
+      skipUndo: 'Undo',
+      skipBarCount: '{n} routine(s) set aside today',
+      skipRestore: 'Show again',
+      skipRestored: '{task} is back on your list.',
+      skipAllRestored: '{n} routine(s) are back on your list.',
+      skipBarAria: 'Show the routines set aside today again',
+      heroAllSkipped: 'Everything is set aside today · that is fine too',
       heroEyebrowSick: 'Health protected today',
       heroSickSub: '🛡️ Recovery defense · life expectancy stays put — your streak and health assets are protected',
       lifeNoteSick: 'On a sick day, protecting the health you already have and your streak matters more than pushing life expectancy up.',
@@ -1465,6 +1494,7 @@ window.HARU_I18N = {
       ruleTinyWhy: 'When energy is low, shrink the habit below two minutes so it never breaks. A small success keeps the identity alive — lower the ability and the behaviour happens (B=MAP).',
       ruleRestartWhy: '{task} was missed {n} days in a row. By the never-miss-twice rule, just this routine is cut to a 2-minute restart version today.',
       ruleRestartWhyRate: '{task} was filled on only {p}% of the last 7 days. By the never-miss-twice rule, just this routine is cut to a 2-minute restart version today.',
+      ruleRestartWhySkip: '{task} was set aside or missed {n} days in a row. That reads as “this felt heavy lately”, so today it comes back as a light 2-minute restart version.',
       ruleRestartWhyMany: '{n} routines have been slipping lately. By the never-miss-twice rule, only the weak ones are cut to a 2-minute restart version today.',
       ruleTinyAlso: 'The other routines stay on the 2-minute version.',
       rulePushWhy: 'You are on a {n}-day streak. At this rhythm one small extra on top of the standard target is a healthy stretch — never a requirement.',
@@ -1472,6 +1502,7 @@ window.HARU_I18N = {
       ruleStandardWhy: 'Your condition is okay, so today keeps the standard targets. Nothing has slipped much over the last 7 days.',
       ruleNoCondWhy: 'Pick today’s condition and the rule adjusts itself. For now the standard targets stay.',
       lagRun: '{n} days missed in a row',
+      lagSkip: '{n} days set aside or missed in a row',
       lagRate: '{p}% in the last 7 days',
       sickWakeTitle: 'A morning to rest',
       sickSleepTitle: 'A night to rest',
@@ -1799,6 +1830,17 @@ window.HARU_I18N = {
       lifeTarget: 'prévu',
       heroDone: 'Tout est fait ! {min} ajoutées à votre vie',
       heroRemain: 'Encore {n} routines · jusqu’à +{m} min',
+      swipeHint: '👉 Glissez une carte sur le côté pour la mettre de côté pour aujourd’hui · sans pénalité',
+      skipToday: 'Passer aujourd’hui',
+      skipToast: 'C’est bon — vous pouvez poser ça pour aujourd’hui.',
+      skipToastDone: '{task} — aujourd’hui, vous en avez déjà assez fait.',
+      skipUndo: 'Annuler',
+      skipBarCount: '{n} routine(s) mise(s) de côté aujourd’hui',
+      skipRestore: 'Réafficher',
+      skipRestored: '{task} revient dans votre liste.',
+      skipAllRestored: '{n} routine(s) reviennent dans votre liste.',
+      skipBarAria: 'Réafficher les routines mises de côté aujourd’hui',
+      heroAllSkipped: 'Tout est mis de côté aujourd’hui · c’est très bien aussi',
       heroEyebrowSick: 'Santé protégée aujourd’hui',
       heroSickSub: '🛡️ Défense de récupération · l’espérance de vie reste telle quelle, votre série et vos acquis santé sont protégés',
       lifeNoteSick: 'Un jour de maladie, protéger les acquis de santé et votre série compte plus que pousser l’espérance de vie.',
@@ -2107,6 +2149,7 @@ window.HARU_I18N = {
       ruleTinyWhy: 'Quand l’énergie est basse, réduisez l’habitude sous deux minutes pour qu’elle ne casse pas. Un petit succès entretient l’identité — baissez la difficulté et le comportement suit (B=MAP).',
       ruleRestartWhy: '{task} a été manqué {n} jours de suite. Selon la règle « ne jamais manquer deux fois », seule cette routine passe aujourd’hui en version redémarrage de 2 minutes.',
       ruleRestartWhyRate: '{task} n’a été rempli que {p} % des 7 derniers jours. Selon la règle « ne jamais manquer deux fois », seule cette routine passe aujourd’hui en version redémarrage de 2 minutes.',
+      ruleRestartWhySkip: '{task} a été mis de côté ou manqué {n} jours de suite. C’est le signe que cela pesait ces temps-ci : aujourd’hui, elle revient en version redémarrage de 2 minutes, plus légère.',
       ruleRestartWhyMany: '{n} routines décrochent ces temps-ci. Selon la règle « ne jamais manquer deux fois », seules les plus faibles passent aujourd’hui en version redémarrage de 2 minutes.',
       ruleTinyAlso: 'Les autres routines restent en version 2 minutes.',
       rulePushWhy: 'Vous tenez une série de {n} jours. À ce rythme, un petit supplément au-dessus de l’objectif standard est un étirement sain — jamais une obligation.',
@@ -2114,6 +2157,7 @@ window.HARU_I18N = {
       ruleStandardWhy: 'Votre forme est moyenne : les objectifs standard restent. Rien ne décroche vraiment sur les 7 derniers jours.',
       ruleNoCondWhy: 'Choisissez la forme du jour et la règle s’ajuste toute seule. Pour l’instant, les objectifs standard restent.',
       lagRun: '{n} jours manqués de suite',
+      lagSkip: '{n} jours mis de côté ou manqués de suite',
       lagRate: '{p} % sur les 7 derniers jours',
       sickWakeTitle: 'Un matin de repos',
       sickSleepTitle: 'Une nuit de repos',
@@ -4049,6 +4093,18 @@ window.HARU_I18N = {
     var d = state.days[key];
     return !!(d && d.habits && d.habits[id]);
   }
+  /* 오늘만 쉼 — 하루 기록(days[key].skipped)에만 담기므로 날짜가 바뀌면 새로 시작합니다 */
+  function skippedList(key){
+    var d = state.days[key];
+    if(!d || !Array.isArray(d.skipped)) return [];
+    return d.skipped.filter(function(id){ return !!habitMeta(id) && id !== 'challenge'; });
+  }
+  function isSkipped(key, id){ return skippedList(key).indexOf(id) !== -1; }
+  /* 숨긴 루틴은 오늘 목표 개수에서도 빠집니다 — 벌점 없이 ‘남은 일’만 줄어들게 */
+  function activeCount(key){
+    var n = HABITS.length - skippedList(key || todayKey()).length;
+    return n > 0 ? n : 0;
+  }
   function dayDone(key){
     var d = state.days[key];
     if(!d || !d.habits) return 0;
@@ -4064,6 +4120,10 @@ window.HARU_I18N = {
     if(d && d.habits){
       for(var i = 0; i < HABITS.length; i++) if(d.habits[HABITS[i].id]) t += HABITS[i].minutes;
     }
+    /* 숨긴 루틴이라도 이미 쌓은 분은 벌점 없이 그대로 남겨 둡니다 */
+    if(d && d.kept){
+      for(var kid in d.kept) if(Object.prototype.hasOwnProperty.call(d.kept, kid)) t += (Number(d.kept[kid].min) || 0);
+    }
     if(d && d.mission && d.mission.done) t += MISSION_MIN;
     return t;
   }
@@ -4073,7 +4133,7 @@ window.HARU_I18N = {
     return t;
   }
   function isSuccess(key){ return dayDone(key) >= successNeed(); }
-  function successNeed(){ return Math.max(1, Math.round(HABITS.length * 2 / 3)); }
+  function successNeed(key){ return Math.max(1, Math.round(activeCount(key || todayKey()) * 2 / 3)); }
   function currentStreak(){
     var n = 0, d = new Date();
     if(!isSuccess(keyOf(d))) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
@@ -4139,6 +4199,10 @@ window.HARU_I18N = {
       for(var i = 0; i < HABITS.length; i++) if(d.habits[HABITS[i].id]) t += rest ? REST_HABIT_EXP : habitExp(HABITS[i]);
     }
     if(d && d.mission && d.mission.done) t += rest ? REST_MISSION_EXP : MISSION_EXP;
+    /* 숨김 처리된 루틴의 EXP도 이미 번 만큼은 그대로 */
+    if(d && d.kept){
+      for(var kid in d.kept) if(Object.prototype.hasOwnProperty.call(d.kept, kid)) t += (Number(d.kept[kid].exp) || 0);
+    }
     return t;
   }
   function totalExp(){
@@ -4248,6 +4312,26 @@ window.HARU_I18N = {
     $('#restBarSub').textContent = T('restBarSub', '쉬는 것도 루틴입니다 · 연속 기록은 보호돼요');
   }
 
+  /* 오늘 숨긴 루틴 수 + 한 번에 다시 보기 — 숨긴 게 없으면 조용히 사라집니다 */
+  function renderSkipBar(){
+    var hint = $('#swipeHint');
+    if(hint){
+      hint.textContent = T('swipeHint', '👉 카드를 옆으로 밀면 오늘만 쉼 · 벌점 없이 내려놓을 수 있어요');
+      var listEl = $('#habits');
+      hint.hidden = !listEl || !listEl.children.length;
+    }
+    var host = $('#skipBar');
+    if(!host) return;
+    var list = skippedList(todayKey());
+    host.hidden = !list.length;
+    if(!list.length){ host.innerHTML = ''; return; }
+    host.innerHTML = '<button type="button" class="skip-bar-btn" id="skipRestoreAll" aria-label="'
+      + esc(T('skipBarAria', '오늘 숨긴 루틴을 다시 보기')) + '">'
+      + '<span aria-hidden="true">🌿</span>'
+      + '<span>' + esc(T('skipBarCount', '오늘 숨긴 루틴 {n}개', { n:list.length })) + '</span>'
+      + '<b>' + esc(T('skipRestore', '다시 보기')) + '</b></button>';
+  }
+
   /* =================행동과학 코칭 룰북================= */
   /* 근거 있는 네 원칙으로 '오늘의 루틴 목표 자체'를 바꿉니다.
      ① 회복 우선 자동조절 ② BJ Fogg 초소형 습관 ③ 두 번 연속 놓치지 않기 ④ 점진적 도전 */
@@ -4291,18 +4375,23 @@ window.HARU_I18N = {
     return seen ? { seen:seen, done:done, rate:done / seen } : null;
   }
   /* 어제부터 거꾸로, 이 루틴을 놓친 날이 며칠 연속인지 (주말 전용·휴식일은 건너뜀) */
-  function habitMissRun(id){
-    var h = habitMeta(id), n = 0, now = new Date();
-    for(var i = 1; i <= 14; i++){
+  /* 어제부터 거꾸로, 놓침과 '오늘만 쉼'을 함께 세는 연속 — 2일 이상이면 재시동 신호 */
+  function habitSlipRun(id){
+    var h = habitMeta(id), n = 0, skips = 0, now = new Date(), today = keyOf(now);
+    if(isChecked(today, id)) return { run:0, skips:0 };
+    for(var i = isSkipped(today, id) ? 0 : 1; i <= 15; i++){
       var day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
       var k = keyOf(day), rec = state.days[k];
-      if(!rec || !rec.habits) break;
       if(h && h.weekend && !isWeekendKey(k)) continue;
       if(isRestDay(k)) continue;
-      if(rec.habits[id]) break;
+      if(i > 0){
+        if(!rec || !rec.habits) break;
+        if(rec.habits[id]) break;
+      }
+      if(isSkipped(k, id)) skips++;
       n++;
     }
-    return n;
+    return { run:n, skips:skips };
   }
 
   var CP = null;
@@ -4316,17 +4405,20 @@ window.HARU_I18N = {
     else if(cond === 'tired') mode = 'tiny';
     else if(cond === 'great' && streak >= 3) mode = 'push';
     var lags = [], lagged = {};
-    /* 2일 연속 빠짐 또는 7일 완수율 35% 미만 — 기분이 보통·지침일 때만, 그 루틴만 */
-    if(cond === 'ok' || cond === 'tired'){
-      patternHabits().forEach(function(h){
-        if(isChecked(todayKey(), h.id)) return;
-        var r = habitRate(h.id, 7), run = habitMissRun(h.id);
-        if(run >= 2 || (r && r.seen >= 3 && r.rate < 0.35)){
-          lags.push({ id:h.id, run:run, rate:r });
-          lagged[h.id] = 1;
-        }
-      });
-    }
+    /* 2일 연속 빠짐·오늘만 쉼 또는 7일 완수율 35% 미만 — 그 루틴만 2분 재시동.
+       '오늘만 쉼'은 요즘 무거웠다는 신호라서, 컨디션을 고르지 않은 날에도 읽습니다. */
+    patternHabits().forEach(function(h){
+      if(isChecked(todayKey(), h.id)) return;
+      var r = habitRate(h.id, 7), slip = habitSlipRun(h.id), run = slip.run;
+      var gated = (cond === 'ok' || cond === 'tired');
+      var byRun = run >= 2;
+      var byRate = !!(r && r.seen >= 3 && r.rate < 0.35);
+      if(!gated && !(slip.skips > 0 && byRun)) return;
+      if(byRun || (gated && byRate)){
+        lags.push({ id:h.id, run:run, skips:slip.skips, rate:r });
+        lagged[h.id] = 1;
+      }
+    });
     var primary = mode;
     if((mode === 'tiny' || mode === 'standard') && lags.length) primary = 'restart';
     CP = { cond:cond, mode:mode, primary:primary, streak:streak, lags:lags, lagged:lagged };
@@ -4416,8 +4508,11 @@ window.HARU_I18N = {
       if(plan.lags.length === 1){
         var l = plan.lags[0];
         if(l.run >= 2){
-          why = T('ruleRestartWhy', '{task} — {n}일 연속 놓쳤어요. 두 번 연속은 끊지 않는다는 원칙으로, 오늘만 이 루틴을 2분 재시동 버전으로 줄였어요.',
-            { task:habitTitle(l.id), n:l.run });
+          why = (l.skips > 0)
+            ? T('ruleRestartWhySkip', '{task} — 최근 이 루틴이 무겁게 느껴졌던 것 같아요(놓침·오늘만 쉼 {n}일 연속). 두 번 연속은 끊지 않는다는 원칙으로, 오늘만 2분 재시동 버전으로 가볍게 다시 시작해요.',
+                { task:habitTitle(l.id), n:l.run })
+            : T('ruleRestartWhy', '{task} — {n}일 연속 놓쳤어요. 두 번 연속은 끊지 않는다는 원칙으로, 오늘만 이 루틴을 2분 재시동 버전으로 줄였어요.',
+                { task:habitTitle(l.id), n:l.run });
         }else{
           why = T('ruleRestartWhyRate', '{task} — 최근 7일 중 채운 날이 {p}%뿐이에요. 두 번 연속은 끊지 않는다는 원칙으로, 오늘만 2분 재시동 버전으로 줄였어요.',
             { task:habitTitle(l.id), p:pct(l.rate && l.rate.rate) });
@@ -4436,7 +4531,9 @@ window.HARU_I18N = {
     var list = $('#cwList'), html = '';
     if(p === 'restart'){
       plan.lags.forEach(function(l){
-        var reason = l.run >= 2 ? T('lagRun', '{n}일 연속 놓침', { n:l.run })
+        var reason = l.run >= 2 ? ((l.skips > 0)
+                                  ? T('lagSkip', '{n}일 연속 놓침·쉼', { n:l.run })
+                                  : T('lagRun', '{n}일 연속 놓침', { n:l.run }))
                                 : T('lagRate', '최근 7일 {p}%', { p:pct(l.rate && l.rate.rate) });
         html += '<span>' + esc('🔁 ' + habitTitle(l.id) + ' · ' + reason) + '</span>';
       });
@@ -4805,10 +4902,11 @@ window.HARU_I18N = {
     var tot = totalMinutes();
     var proj = projectedYears();
     var done = dayDone(key);
-    var remain = HABITS.length - done;
+    var active = activeCount(key);
+    var remain = Math.max(0, active - done);
     var sickDay = todayCondition() === 'sick';
     var maxMore = 0;
-    HABITS.forEach(function(h){ if(!isChecked(key, h.id)) maxMore += h.minutes; });
+    HABITS.forEach(function(h){ if(!isChecked(key, h.id) && !isSkipped(key, h.id)) maxMore += h.minutes; });
 
     if(shown.today !== tm){
       tween($('#todayDelta'), shown.today, tm, function(v){ return '+' + Math.round(v); });
@@ -4832,10 +4930,12 @@ window.HARU_I18N = {
     /* 아픈 날: 오늘의 +분은 0 — 대신 '회복 방어'를 분명히 보여 줍니다 */
     $('#todayDeltaSub').textContent = sickDay
       ? T('heroSickSub', '🛡️ 회복 방어 · 기대수명은 그대로, 연속 기록과 건강 자산을 지켜요')
-      : remain === 0
+      : remain === 0 && done > 0
         ? T('heroDone', '오늘 루틴 완주! {min}이 그대로 쌓였어요', { min:fmtMinutes(tm) })
-        : (tm >= 60 ? fmtMinutes(tm) + ' · ' : '')
-          + T('heroRemain', '남은 루틴 {n}개 · 최대 +{m}분 더', { n:remain, m:maxMore });
+        : remain === 0
+          ? T('heroAllSkipped', '오늘은 루틴을 내려놓았어요 · 그래도 괜찮아요')
+          : (tm >= 60 ? fmtMinutes(tm) + ' · ' : '')
+            + T('heroRemain', '남은 루틴 {n}개 · 최대 +{m}분 더', { n:remain, m:maxMore });
 
     var age = ageYears();
     var pct = Math.max(0, Math.min(100, (age / proj) * 100));
@@ -4856,8 +4956,8 @@ window.HARU_I18N = {
       : T('lifeNote', '기준 {base}세 → 지금 {proj}세 · 예상 수명의 {pct}%',
           { base:Number(state.settings.baseline).toFixed(1), proj:fmtYears(proj), pct:Math.round(pct) });
 
-    var ratio = done / HABITS.length;
-    $('#todayProgress').textContent = done + '/' + HABITS.length;
+    var ratio = active ? done / active : 0;
+    $('#todayProgress').textContent = done + '/' + active;
     $('#todayBar').style.width = (ratio * 100).toFixed(1) + '%';
   }
 
@@ -4866,18 +4966,19 @@ window.HARU_I18N = {
 
   function rpgLine(key){
     var done = dayDone(key);
+    var total = activeCount(key);
     var msn = missionDone(key);
     var arr;
-    if(done >= HABITS.length && msn) arr = RPG_LINES.perfect;
-    else if(done >= HABITS.length) arr = RPG_LINES.all;
+    if(total > 0 && done >= total && msn) arr = RPG_LINES.perfect;
+    else if(total > 0 && done >= total) arr = RPG_LINES.all;
     else if(msn) arr = RPG_LINES.mission;
     else if(done === 0) arr = RPG_LINES.start;
     else arr = RPG_LINES.progress;
     var i = ((dayNumber(key) + done * 3 + (msn ? 2 : 0)) % arr.length + arr.length) % arr.length;
     var line = arr[i]
       .replace(/\{done\}/g, done)
-      .replace(/\{remain\}/g, Math.max(0, HABITS.length - done))
-      .replace(/\{total\}/g, HABITS.length);
+      .replace(/\{remain\}/g, Math.max(0, total - done))
+      .replace(/\{total\}/g, total);
     /* 오늘 컨디션이나 최근 기록이 있으면 기사가 그걸 읽고 말해요 */
     var pl = knightPatternLine(key);
     if(pl) line = pl;
@@ -5070,6 +5171,12 @@ window.HARU_I18N = {
       + '</div>';
   }
 
+  /* 카드를 감싸는 한 줄 — 뒤에 '오늘만 쉼' 안내판을 깔아 두고 카드만 옆으로 밀어냅니다 */
+  function swipeRowHtml(id, inner){
+    return '<div class="swipe-row" data-swipe="' + esc(id) + '">' + inner
+      + '<span class="swipe-reveal" aria-hidden="true">🌿 ' + esc(T('skipToday', '오늘만 쉼')) + '</span></div>';
+  }
+
   function renderHabits(){
     resetCoachPlan();
     var key = todayKey();
@@ -5077,11 +5184,13 @@ window.HARU_I18N = {
     var html = '';
     HABITS.forEach(function(h){
       if(h.id === 'challenge') return;
+      /* 오늘 숨긴 루틴은 목록에서 조용히 빠집니다 (아래 '다시 보기'로 언제든 복구) */
+      if(isSkipped(key, h.id)) return;
       if(h.task){
-        if(h.task.link.type === 'strength' && h.id === 'strength'){ html += strengthCardHtml(); return; }
-        if(h.task.link.type === 'music' && h.id === 'music'){ html += musicCardHtml(); return; }
-        if(h.task.link.type === 'apps' && h.id === 'english'){ html += englishCardHtml(); return; }
-        html += taskCardHtml(h);
+        if(h.task.link.type === 'strength' && h.id === 'strength'){ html += swipeRowHtml(h.id, strengthCardHtml()); return; }
+        if(h.task.link.type === 'music' && h.id === 'music'){ html += swipeRowHtml(h.id, musicCardHtml()); return; }
+        if(h.task.link.type === 'apps' && h.id === 'english'){ html += swipeRowHtml(h.id, englishCardHtml()); return; }
+        html += swipeRowHtml(h.id, taskCardHtml(h));
         return;
       }
       var done = isChecked(key, h.id);
@@ -5090,14 +5199,17 @@ window.HARU_I18N = {
       var title = ad && ad.title ? ad.title : habitTitle(h.id);
       var desc = ad && ad.desc ? ad.desc : habitDesc(h.id);
       if(ad && ad.bonus) desc += ' · ' + ad.bonus;
-      html += '<button class="habit ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-habit="' + h.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
+      html += swipeRowHtml(h.id, '<button class="habit ' + h.tone + (done ? ' done' : '') + (weekend ? ' weekend' : '') + '" data-habit="' + h.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">'
         + '<span class="ico" aria-hidden="true">' + h.icon + '</span>'
         + '<span class="txt"><span class="t">' + esc(title) + (ad ? modeBadgeHtml(ad.mode) : '') + habitBadge(h, weekend) + '</span><span class="d">' + esc(desc) + '</span></span>'
         + '<span class="plus">' + esc(plusChip(h)) + '</span>'
         + checkSvg()
-        + '</button>';
+        + '</button>');
     });
     host.innerHTML = html;
+    /* 카드 안의 링크를 마우스로 끌면 브라우저가 링크 끌기를 시작해 스와이프가 중간에 끊깁니다 */
+    $$('a[href]', host).forEach(function(a){ a.setAttribute('draggable', 'false'); });
+    renderSkipBar();
 
     var ch = challengeFor(key);
     $('#chTitle').textContent = ch.title;
@@ -5251,7 +5363,7 @@ window.HARU_I18N = {
     var days = lastNDays(7), today = todayKey();
     var html = '';
     days.forEach(function(k){
-      var rate = dayDone(k) / HABITS.length;
+      var rate = dayDone(k) / (activeCount(k) || 1);
       var d = parseKey(k);
       html += '<div class="mw' + (k === today ? ' today' : '') + '">'
         + '<div class="bar"><i style="height:' + Math.round(rate * 100) + '%"></i></div>'
@@ -5282,7 +5394,7 @@ window.HARU_I18N = {
 
     var html = '';
     days.forEach(function(k){
-      var done = dayDone(k), rate = Math.round(done / HABITS.length * 100), d = parseKey(k);
+      var done = dayDone(k), act = activeCount(k) || 1, rate = Math.round(done / act * 100), d = parseKey(k);
       html += '<div class="col' + (k === today ? ' today' : '') + (done === 0 ? ' zero' : '') + '">'
         + '<span class="v">' + (done ? rate + '%' : '–') + '</span>'
         + '<span class="track"><i class="fill" style="height:' + Math.max(rate, 2) + '%"></i></span>'
@@ -5306,20 +5418,20 @@ window.HARU_I18N = {
     });
     $('#weekHabits').innerHTML = wh;
 
-    var cells = '', heatDays = lastNDays(28), hTotal = HABITS.length || 1;
+    var cells = '', heatDays = lastNDays(28);
     heatDays.forEach(function(k){
-      var done = dayDone(k), rate = done / hTotal, lvl = 0;
+      var done = dayDone(k), hTotal = activeCount(k) || 1, rate = done / hTotal, lvl = 0;
       if(rate >= 0.99) lvl = 4; else if(rate >= 0.8) lvl = 3; else if(rate >= 0.6) lvl = 2; else if(done >= 1) lvl = 1;
       var d = parseKey(k);
       cells += '<div class="cell' + (lvl ? ' l' + lvl : '') + (k === today ? ' today' : '') + '" title="'
-        + (d.getMonth()+1) + '/' + d.getDate() + ' · ' + done + '/' + HABITS.length + '"></div>';
+        + (d.getMonth()+1) + '/' + d.getDate() + ' · ' + done + '/' + hTotal + '"></div>';
     });
     $('#heatmap').innerHTML = cells;
     var note = $('#noteCard');
     if(note){
       note.textContent = T('noteCard',
         '하루 {n}개 중 {k}개 이상 채우면 ‘달성’으로 기록돼요. 모든 기록은 이 기기(브라우저)에만 저장되고 서버로 보내지 않아요.',
-        { n:HABITS.length, k:successNeed() });
+        { n:activeCount(today), k:successNeed(today) });
     }
   }
 
@@ -5329,6 +5441,7 @@ window.HARU_I18N = {
     active.forEach(function(c){ tally[c] = { done:0, total:0 }; });
     function own(c){ return tally[c] ? c : active[0]; }
     HABITS.forEach(function(h){
+      if(h.id !== 'challenge' && isSkipped(key, h.id)) return;
       var c = own(h.id === 'challenge' ? challengeFor(key).coach : h.coach);
       tally[c].total++;
       if(isChecked(key, h.id)) tally[c].done++;
@@ -5528,6 +5641,206 @@ window.HARU_I18N = {
     }
   }
 
+  /* =================오늘만 쉼 (벌점 없는 숨김)·되돌리기================= */
+  function showSkipToast(id, wasDone){
+    var host = $('#toastHost');
+    if(!host) return;
+    var co = COACHES[coachOfHabit(id)] || COACHES.mind;
+    var text = wasDone
+      ? T('skipToastDone', '{task} — 오늘은 여기까지 해도 충분해요. 내려놓아요.', { task:habitTitle(id) })
+      : T('skipToast', '괜찮아요, 오늘은 내려놓아도 돼요');
+    var el = document.createElement('div');
+    el.className = 'toast toast-skip';
+    el.innerHTML = (co ? '<span class="avatar sm ' + co.tone + '">' + co.emoji + '</span>' : '<span class="avatar sm">🌿</span>')
+      + '<span class="toast-txt">' + esc(text) + '</span>'
+      + '<button type="button" class="toast-undo" data-undo-skip="' + esc(id) + '">' + esc(T('skipUndo', '되돌리기')) + '</button>';
+    host.innerHTML = '';
+    host.appendChild(el);
+    var timer = setTimeout(dismiss, 6000);
+    function dismiss(){
+      clearTimeout(timer);
+      el.classList.add('out');
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 300);
+    }
+    el.__dismiss = dismiss;
+  }
+
+  /* 숨김: 오늘 기록에만 남고, 이미 체크해 둔 분·EXP는 벌점 없이 그대로 둡니다 */
+  function skipHabit(id){
+    if(!id || id === 'challenge') return;
+    var key = todayKey(), day = getDay(key, true);
+    if(!Array.isArray(day.skipped)) day.skipped = [];
+    if(day.skipped.indexOf(id) !== -1){ renderHabits(); return; }
+    var wasDone = !!day.habits[id];
+    if(wasDone){
+      var h = habitMeta(id), rest = isRestDay(key);
+      if(!day.kept || typeof day.kept !== 'object') day.kept = {};
+      day.kept[id] = { exp: rest ? REST_HABIT_EXP : habitExp(h), min: rest ? 0 : (h ? h.minutes : 0) };
+      delete day.habits[id];
+      if(id === 'music') day.practice = [];
+    }
+    day.skipped.push(id);
+    save();
+    renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
+    renderHabits();
+    if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(e){} }
+    showSkipToast(id, wasDone);
+  }
+
+  function restoreHabit(id){
+    var key = todayKey(), day = getDay(key, true);
+    if(Array.isArray(day.skipped)) day.skipped = day.skipped.filter(function(x){ return x !== id; });
+    if(!day.skipped || !day.skipped.length) delete day.skipped;
+    if(day.kept && day.kept[id]){
+      day.habits[id] = true;
+      if(id === 'music' && (!Array.isArray(day.practice) || !day.practice.length)) day.practice = [0];
+      delete day.kept[id];
+      if(!Object.keys(day.kept).length) delete day.kept;
+    }
+    save();
+    renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
+    renderHabits();
+    notice(T('skipRestored', '{task}을 다시 보여 드려요', { task:habitTitle(id) }));
+  }
+
+  function restoreAllSkipped(){
+    var key = todayKey(), day = getDay(key, true), list = skippedList(key);
+    if(!list.length) return;
+    list.forEach(function(id){
+      if(day.kept && day.kept[id]){
+        day.habits[id] = true;
+        if(id === 'music' && (!Array.isArray(day.practice) || !day.practice.length)) day.practice = [0];
+        delete day.kept[id];
+      }
+    });
+    if(day.kept && !Object.keys(day.kept).length) delete day.kept;
+    delete day.skipped;
+    save();
+    renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
+    renderHabits();
+    notice(T('skipAllRestored', '숨긴 루틴 {n}개를 다시 보여 드려요', { n:list.length }));
+  }
+
+  /* 스와이프 제스처 — 터치·포인터 모두, 세로 스크롤과 헷갈리면 시작하지 않습니다 */
+  var swipeBlockUntil = 0;
+  function bindSwipeSkip(){
+    var host = $('#habits');
+    if(!host) return;
+    var g = null;
+
+    function cardOf(el){ return (el && el.closest) ? el.closest('.habit') : null; }
+    function revealOf(row){ return row ? row.querySelector('.swipe-reveal') : null; }
+    function springBack(gg){
+      if(!gg || !gg.row) return;
+      gg.card.style.transition = 'transform .3s cubic-bezier(.2,.9,.3,1.1), opacity .3s ease';
+      gg.card.style.transform = 'translateX(0px)';
+      gg.card.style.opacity = '1';
+      var rv = revealOf(gg.row);
+      if(rv) rv.style.opacity = '0';
+      gg.row.classList.remove('armed');
+      setTimeout(function(){
+        if(!gg.row || !gg.row.isConnected) return;
+        gg.row.classList.remove('from-left', 'from-right', 'swiping');
+        gg.card.style.transition = ''; gg.card.style.transform = ''; gg.card.style.opacity = '';
+      }, 340);
+    }
+    function begin(x, y, target, src){
+      if(g || Date.now() < swipeBlockUntil) return;
+      var card = cardOf(target), row = card ? (card.closest ? card.closest('.swipe-row') : null) : null;
+      if(!card || !row) return;
+      var id = row.getAttribute('data-swipe');
+      if(!id || isSkipped(todayKey(), id)) return;
+      var box = card.getBoundingClientRect();
+      if(box.width && (x < box.left - 12 || x > box.right + 12)) return;
+      g = { x0:x, y0:y, dx:0, row:row, card:card, id:id, src:src, engaged:false,
+            w: box.width || 320, thr: Math.min(90, Math.max(48, (box.width || 320) * 0.28)) };
+    }
+    function move(x, y, ev, src, touch){
+      if(!g || g.src !== src) return;
+      var dx = x - g.x0, dy = y - g.y0;
+      if(!g.engaged){
+        /* 세로 스크롤이 확실하면 포기 */
+        if(Math.abs(dy) > 16 && Math.abs(dy) >= Math.abs(dx)){ g = null; return; }
+        if(Math.abs(dx) <= 14 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+        g.engaged = true;
+        g.row.classList.add('swiping');
+      }
+      if(touch && ev && ev.cancelable){ try{ ev.preventDefault(); }catch(e){} }
+      var max = g.w * 0.9;
+      dx = Math.max(-max, Math.min(max, dx));
+      g.dx = dx;
+      g.row.classList.toggle('from-left', dx > 0);
+      g.row.classList.toggle('from-right', dx < 0);
+      var p = Math.min(1, Math.abs(dx) / g.thr);
+      var rv = revealOf(g.row);
+      g.card.style.transition = 'none';
+      g.card.style.transform = 'translateX(' + dx.toFixed(1) + 'px)';
+      g.card.style.opacity = (1 - 0.22 * p).toFixed(3);
+      if(rv) rv.style.opacity = (0.18 + 0.82 * p).toFixed(3);
+      g.row.classList.toggle('armed', Math.abs(dx) >= g.thr);
+    }
+    function end(src){
+      if(!g || g.src !== src) return;
+      var gg = g; g = null;
+      if(!gg.engaged) return;
+      swipeBlockUntil = Date.now() + 600;
+      if(Math.abs(gg.dx) < gg.thr){ springBack(gg); return; }
+      var dir = gg.dx > 0 ? 1 : -1;
+      gg.card.style.transition = 'transform .22s ease-in, opacity .22s ease-in';
+      gg.card.style.transform = 'translateX(' + (dir * (gg.w + 48)) + 'px)';
+      gg.card.style.opacity = '0';
+      var row = gg.row, id = gg.id;
+      setTimeout(function(){
+        if(!row.isConnected) return;
+        row.style.height = row.offsetHeight + 'px';
+        row.style.overflow = 'hidden';
+        row.style.transition = 'height .2s ease, opacity .2s ease, margin .2s ease';
+        requestAnimationFrame(function(){
+          row.style.height = '0px';
+          row.style.opacity = '0';
+          row.style.marginTop = '-9px';
+        });
+        setTimeout(function(){ skipHabit(id); }, 220);
+      }, 180);
+    }
+    function cancel(){ if(g){ var gg = g; g = null; if(gg.engaged) springBack(gg); } }
+
+    host.addEventListener('pointerdown', function(e){
+      if(e.pointerType === 'mouse' && e.button !== 0) return;
+      begin(e.clientX, e.clientY, e.target, 'pointer');
+    });
+    document.addEventListener('pointermove', function(e){
+      if(!g || g.src !== 'pointer') return;
+      move(e.clientX, e.clientY, e, 'pointer', false);
+    }, { passive:true });
+    document.addEventListener('pointerup', function(){ end('pointer'); });
+    document.addEventListener('pointercancel', cancel);
+
+    host.addEventListener('touchstart', function(e){
+      if(g) return;
+      var t0 = e.touches && e.touches[0];
+      if(!t0) return;
+      begin(t0.clientX, t0.clientY, e.target, 'touch');
+    }, { passive:true });
+    host.addEventListener('touchmove', function(e){
+      if(!g || g.src !== 'touch') return;
+      var t0 = e.touches && e.touches[0];
+      if(!t0) return;
+      move(t0.clientX, t0.clientY, e, 'touch', true);
+    }, { passive:false });
+    host.addEventListener('touchend', function(){ end('touch'); });
+    host.addEventListener('touchcancel', cancel);
+
+    /* 스와이프로 끝난 제스처는 체크·링크 이동으로 이어지지 않게 막습니다 */
+    host.addEventListener('click', function(e){
+      if(Date.now() < swipeBlockUntil){
+        swipeBlockUntil = 0;
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
+  }
+
   /* =================toggle================= */
   function toggleHabit(id){
     var key = todayKey();
@@ -5552,7 +5865,7 @@ window.HARU_I18N = {
     if(now){
       if(navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} }
       pulseRpg();
-      if(dayDone(key) === HABITS.length){
+      if(dayDone(key) === activeCount(key) && activeCount(key) > 0){
         celebrate();
       }else if(id === 'music'){
         setTimeout(function(){ speakInstrument(day.practice[0] || 0); }, 360);
@@ -5670,7 +5983,7 @@ window.HARU_I18N = {
     if(added){
       if(navigator.vibrate){ try{ navigator.vibrate(10); }catch(e){} }
       pulseRpg();
-      if(!wasDone && dayDone(key) === HABITS.length) setTimeout(celebrate, 320);
+      if(!wasDone && dayDone(key) === activeCount(key) && activeCount(key) > 0) setTimeout(celebrate, 320);
       else setTimeout(function(){ speakInstrument(i); }, 300);
       maybeLevelUp();
     }else if(day.practice.length === 0){
@@ -6520,6 +6833,16 @@ window.HARU_I18N = {
 
     if(t.closest('#obClose')){ obClose(); return; }
 
+    /* ---- 오늘만 쉼: 토스트 되돌리기 / 숨긴 루틴 다시 보기 ---- */
+    var undoEl = t.closest('[data-undo-skip]');
+    if(undoEl){
+      restoreHabit(undoEl.getAttribute('data-undo-skip'));
+      var tw = undoEl.closest('.toast');
+      if(tw && tw.__dismiss) tw.__dismiss();
+      return;
+    }
+    if(t.closest('#skipRestoreAll')){ restoreAllSkipped(); return; }
+
     var habitEl = t.closest('[data-habit]');
     if(habitEl && !t.closest('[data-close]')){
       toggleHabit(habitEl.getAttribute('data-habit'));
@@ -6615,6 +6938,7 @@ window.HARU_I18N = {
   /* =================boot================= */
   if(state.onboarded) seed();
   applyTheme();
+  bindSwipeSkip();
   maybeMissedDayNote();
   spawnMotes();
   bindRpgImage();
