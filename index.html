@@ -1272,6 +1272,17 @@ window.HARU_I18N = {
       greetMorning: 'Good morning',
       greetAfternoon: 'Good afternoon',
       greetEvening: 'Good evening',
+      greetSickMorning: 'How are you feeling this morning',
+      greetSickDay: 'Take it easy today',
+      greetSickNight: 'Rest well tonight',
+      greetTired: 'It’s okay to go slowly',
+      greetTiredNight: 'You did plenty today',
+      greetGreat: 'You seem full of energy',
+      greetGreatNight: 'Good energy all day',
+      greetGreatDone: 'You did it perfectly',
+      greetAllDone: 'You got every routine today',
+      greetRestart: 'Let’s start again lightly today',
+      greetPartial: 'You’re moving along nicely',
       fmtMin: '{n} min',
       fmtHour: '{h} h',
       fmtHourMin: '{h} h {m} min',
@@ -1988,6 +1999,17 @@ window.HARU_I18N = {
       greetMorning: 'Bonjour',
       greetAfternoon: 'Bon après-midi',
       greetEvening: 'Bonsoir',
+      greetSickMorning: 'Comment vous sentez-vous ce matin',
+      greetSickDay: 'Ne forcez pas aujourd’hui',
+      greetSickNight: 'Reposez-vous bien ce soir',
+      greetTired: 'C’est bon d’aller doucement',
+      greetTiredNight: 'Vous en avez bien assez fait aujourd’hui',
+      greetGreat: 'Vous semblez plein d’énergie',
+      greetGreatNight: 'Belle énergie toute la journée',
+      greetGreatDone: 'C’est parfaitement réussi',
+      greetAllDone: 'Toutes les routines sont faites aujourd’hui',
+      greetRestart: 'On reprend doucement aujourd’hui',
+      greetPartial: 'Vous avancez bien, pas à pas',
       fmtMin: '{n} min',
       fmtHour: '{h} h',
       fmtHourMin: '{h} h {m} min',
@@ -4584,7 +4606,7 @@ window.HARU_I18N = {
     condOpen = false;
     save();
     renderCondition(); renderMission(); renderRpg(); renderCoachCards(); renderStrip();
-    renderHero(); renderHistory(); renderHabits();
+    renderHeader(); renderHero(); renderHistory(); renderHabits();
   }
   /* 아픈 날(회복 모드) — 기록을 끊지 않고 미션·코치 대사가 쉬는 쪽으로 바뀝니다 */
   function isRestDay(key){
@@ -5312,20 +5334,88 @@ window.HARU_I18N = {
   }
 
   /* =================render: header================= */
-  function greeting(){
+  /* 인사말의 시간대 결 — 새벽(0–5) · 아침(5–11) · 낮(11–17) · 저녁(17–22) · 밤(22–24) */
+  function dayPart(){
     var h = new Date().getHours();
-    if(h < 5) return T('greetDawn', '늦은 밤이에요');
-    if(h < 11) return T('greetMorning', '좋은 아침이에요');
-    if(h < 17) return T('greetAfternoon', '좋은 오후예요');
-    if(h < 22) return T('greetEvening', '좋은 저녁이에요');
-    return T('greetDawn', '늦은 밤이에요');
+    if(h < 5) return 'night';
+    if(h < 11) return 'morning';
+    if(h < 17) return 'day';
+    if(h < 22) return 'evening';
+    return 'night';
+  }
+  /* 시간대만 반영한 기본 인사 (오늘 상태에 걸리는 말이 없을 때) */
+  function greeting(){
+    var p = dayPart();
+    if(p === 'night') return T('greetDawn', '늦은 밤이에요');
+    if(p === 'morning') return T('greetMorning', '좋은 아침이에요');
+    if(p === 'day') return T('greetAfternoon', '좋은 오후예요');
+    return T('greetEvening', '좋은 저녁이에요');
+  }
+  /* 오늘 앞으로 며칠을 비웠는지 — 어제부터 거꾸로 세고, 루틴을 한 날·아픈 날·기록이 시작되기 전에서 멈춥니다 */
+  function missedDaysBefore(){
+    var keys = Object.keys(state.days || {});
+    var n = 0, d = new Date();
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+    for(var i = 0; i < 90; i++){
+      var k = keyOf(d);
+      if(isRestDay(k)) break;                 /* 아픈 날은 휴식 보호 — 끊긴 날로 세지 않음 */
+      if(state.days[k] && dayDone(k) > 0) break;
+      if(!state.days[k]){
+        var earlier = keys.some(function(x){ return x < k; });
+        if(!earlier) break;                   /* 그 앞에도 기록이 없으면 앱을 쓰기 전으로 봅니다 */
+      }
+      n++;
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+    }
+    return n;
+  }
+  /* 2일 이상 비운 뒤 돌아온 날 — 오늘은 아직 아무것도 안 했고, 앞선 기록이 있을 때만 */
+  function isRestartDay(){
+    var key = todayKey();
+    if(todayCondition() === 'sick') return false;
+    if(dayDone(key) > 0) return false;
+    var prior = Object.keys(state.days || {}).some(function(k){ return k < key; });
+    return prior && missedDaysBefore() >= 2;
+  }
+  /* 오늘 상태(컨디션·진행도·재시작)에 맞춘 한 줄 — 걸리는 것이 없으면 시간대 인사 */
+  function greetingLine(){
+    var key = todayKey();
+    var cond = todayCondition();
+    var done = dayDone(key), total = activeCount(key);
+    var p = dayPart(), night = (p === 'evening' || p === 'night');
+    if(cond === 'sick'){
+      if(p === 'morning') return T('greetSickMorning', '몸은 좀 어떠세요');
+      if(p === 'day') return T('greetSickDay', '무리하지 마세요');
+      return T('greetSickNight', '오늘 푹 쉬세요');
+    }
+    if(cond === 'tired') return night
+      ? T('greetTiredNight', '오늘 고생 많으셨어요')
+      : T('greetTired', '천천히 가도 괜찮아요');
+    if(cond === 'great') return (total > 0 && done === total)
+      ? T('greetGreatDone', '완벽하게 해냈어요')
+      : (night ? T('greetGreatNight', '기운 좋은 하루였네요') : T('greetGreat', '컨디션 좋은 날이네요'));
+    if(total > 0 && done === total) return T('greetAllDone', '오늘 루틴 다 챙겼어요');
+    if(isRestartDay()) return T('greetRestart', '오늘 가볍게 다시 시작해요');
+    if(done > 0) return T('greetPartial', '차근차근 잘 가고 있어요');
+    return greeting();
+  }
+  function greetFull(){
+    var nm = userName();
+    return greetingLine() + (nm ? ', ' + nm + T('nameSuffix', '님') : '');
+  }
+  /* 상태가 바뀔 때마다(체크·숨김·되돌리기·컨디션) 새로고침 없이 인사만 조용히 다시 맞춥니다 */
+  function syncGreeting(){
+    var el = $('#greet');
+    if(!el) return;
+    var line = greetFull();
+    if(el.textContent !== line) el.textContent = line;
   }
   function renderHeader(){
     var d = new Date();
     $('#todayDate').textContent = T('dateFmt', '{m}월 {d}일 {w}요일',
         { m:d.getMonth() + 1, d:d.getDate(), w:WEEKDAYS[d.getDay()] });
+    syncGreeting();
     var nm = userName();
-    $('#greet').textContent = greeting() + (nm ? ', ' + nm + T('nameSuffix', '님') : '');
     document.title = nm ? T('docTitle', "{name}님의 하루+ · 루틴과 기대수명", { name:nm })
       : T('docTitlePlain', '하루+ · 루틴과 기대수명');
   }
@@ -6495,7 +6585,7 @@ window.HARU_I18N = {
     }
     day.skipped.push(id);
     save();
-    renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
+    renderHeader(); renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
     renderHabits();
     if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(e){} }
     showSkipToast(id, wasDone);
@@ -6512,7 +6602,7 @@ window.HARU_I18N = {
       if(!Object.keys(day.kept).length) delete day.kept;
     }
     save();
-    renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
+    renderHeader(); renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
     renderHabits();
     notice(T('skipRestored', '{task}을 다시 보여 드려요', { task:habitTitle(id) }));
   }
@@ -6530,7 +6620,7 @@ window.HARU_I18N = {
     if(day.kept && !Object.keys(day.kept).length) delete day.kept;
     delete day.skipped;
     save();
-    renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
+    renderHeader(); renderHero(); renderMiniWeek(); renderHistory(); renderCoachCards(); renderRpg();
     renderHabits();
     notice(T('skipAllRestored', '숨긴 루틴 {n}개를 다시 보여 드려요', { n:list.length }));
   }
@@ -6674,6 +6764,7 @@ window.HARU_I18N = {
     }
     save();
     setHabitVisual(id, now);
+    renderHeader();
     renderHero();
     renderMiniWeek();
     renderHistory();
@@ -7817,12 +7908,15 @@ window.HARU_I18N = {
   var bootDay = todayKey();
   document.addEventListener('visibilitychange', function(){
     if(document.hidden) return;
+    syncGreeting();
     if(todayKey() !== bootDay){
       bootDay = todayKey();
       shown = { today:-1, total:-1, proj:-1 };
       renderAll();
     }
   });
+  /* 앱을 켜 둔 채 시간대가 넘어가도 인사가 따라가게 1분마다 조용히 한 번 */
+  setInterval(function(){ if(!document.hidden) syncGreeting(); }, 60000);
 
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   if(mq){
