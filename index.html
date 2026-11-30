@@ -843,6 +843,8 @@ input,select{font:inherit}
 /* ===== 회복 모드 ===== */
 .rest-bar{display:flex;align-items:center;gap:9px;margin:0 0 11px;padding:9px 12px;border-radius:var(--r-sm);background:var(--rose-soft);border:1px solid rgba(201,75,75,.16)}
 .rest-bar[hidden]{display:none}
+/* 아픈 날에는 랜덤 미션·오늘의 도전을 제목까지 통째로 숨깁니다 (display:flex 규칙을 이깁니다) */
+.sick-hide[hidden]{display:none}
 .rest-bar .rb-ico{font-size:16px;line-height:1;flex:0 0 auto}
 .rest-bar .rb-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
 .rest-bar .rb-txt b{font-size:12px;font-weight:800;color:var(--rose);letter-spacing:-.01em;line-height:1.3}
@@ -942,6 +944,7 @@ input,select{font:inherit}
       <div class="skip-bar" id="skipBar" hidden></div>
 
 
+      <div class="sick-hide" id="missionSec">
       <div class="sec-head">
         <h2><span class="dot" style="background:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)"></span>뜻밖의 랜덤 미션</h2>
         <span class="muted" id="msDay">매일 하나</span>
@@ -961,7 +964,9 @@ input,select{font:inherit}
         <span class="ms-why" id="msWhy" hidden></span>
         <div id="msMemo"></div>
       </div>
+      </div>
 
+      <div class="sick-hide" id="challengeSec">
       <div class="sec-head">
         <h2><span class="dot" style="background:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)"></span>오늘의 도전</h2>
         <span class="muted" id="challengeDay">매일 바뀌어요</span>
@@ -982,6 +987,7 @@ input,select{font:inherit}
         </button>
         <div id="chVideoRow" hidden></div>
         <div id="chMemo"></div>
+      </div>
       </div>
 
       <div class="sec-head">
@@ -5936,7 +5942,16 @@ window.HARU_I18N = {
   }
 
   /* =================render: random mission================= */
+  /* 아픈 날(회복 모드)에는 뜻밖의 미션·오늘의 도전 영역을 제목까지 통째로 숨깁니다.
+     저장된 메모·지난 기록은 건드리지 않고, 다른 컨디션으로 돌아오면 새로고침 없이 바로 다시 보입니다. */
+  function renderSickHide(){
+    var sick = todayCondition() === 'sick';
+    var ms = $('#missionSec'), ch = $('#challengeSec');
+    if(ms) ms.hidden = sick;
+    if(ch) ch.hidden = sick;
+  }
   function renderMission(){
+    renderSickHide();
     var key = todayKey();
     var card = $('#missionCard');
     if(!card) return;
@@ -6055,6 +6070,7 @@ window.HARU_I18N = {
   }
 
   function renderHabits(){
+    renderSickHide();
     resetCoachPlan();
     var key = todayKey();
     var host = $('#habits');
