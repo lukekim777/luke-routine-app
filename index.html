@@ -6369,6 +6369,8 @@ window.HARU_I18N = {
     function own(c){ return tally[c] ? c : active[0]; }
     HABITS.forEach(function(h){
       if(h.id !== 'challenge' && isSkipped(key, h.id)) return;
+      /* 아픈 날 숨긴 도전은 코치별 목표에서도 빠집니다 — 화면에 없는 칸을 목표로 세지 않게 */
+      if(isCondHidden(key, h.id)) return;
       var c = own(h.id === 'challenge' ? challengeFor(key).coach : h.coach);
       tally[c].total++;
       if(isChecked(key, h.id)) tally[c].done++;
