@@ -4143,7 +4143,7 @@ window.HARU_I18N = {
       .replace(/\{instrument\}/g, names.join(' · '))
       .replace(/\{name\}/g, userName() || '회원')
       .replace(/\{done\}/g, String(dayDone(todayKey())))
-      .replace(/\{total\}/g, String(HABITS.length));
+      .replace(/\{total\}/g, String(activeCount(todayKey())));
     if(extra){
       Object.keys(extra).forEach(function(k){
         out = out.split('{' + k + '}').join(String(extra[k]));
@@ -4408,16 +4408,26 @@ window.HARU_I18N = {
     return d.skipped.filter(function(id){ return !!habitMeta(id) && id !== 'challenge'; });
   }
   function isSkipped(key, id){ return skippedList(key).indexOf(id) !== -1; }
+  /* 아픈 날(회복 모드)에는 오늘의 도전 카드가 화면에서 통째로 숨으므로 목표 개수에서도 함께 빠집니다.
+     보이는 칸 = 목표 칸 — 다른 컨디션으로 돌아오면 곧바로 다시 들어옵니다. */
+  function condHiddenList(key){
+    return isRestDay(key || todayKey()) ? ['challenge'] : [];
+  }
+  function isCondHidden(key, id){ return condHiddenList(key).indexOf(id) !== -1; }
   /* 숨긴 루틴은 오늘 목표 개수에서도 빠집니다 — 벌점 없이 ‘남은 일’만 줄어들게 */
   function activeCount(key){
-    var n = HABITS.length - skippedList(key || todayKey()).length;
+    var k = key || todayKey();
+    var n = HABITS.length - skippedList(k).length - condHiddenList(k).length;
     return n > 0 ? n : 0;
   }
   function dayDone(key){
     var d = state.days[key];
     if(!d || !d.habits) return 0;
     var n = 0;
-    for(var i = 0; i < HABITS.length; i++) if(d.habits[HABITS[i].id]) n++;
+    for(var i = 0; i < HABITS.length; i++){
+      if(isCondHidden(key, HABITS[i].id)) continue;
+      if(d.habits[HABITS[i].id]) n++;
+    }
     return n;
   }
   function dayMinutes(key){
@@ -5456,7 +5466,7 @@ window.HARU_I18N = {
     var remain = Math.max(0, active - done);
     var sickDay = todayCondition() === 'sick';
     var maxMore = 0;
-    HABITS.forEach(function(h){ if(!isChecked(key, h.id) && !isSkipped(key, h.id)) maxMore += h.minutes; });
+    HABITS.forEach(function(h){ if(!isChecked(key, h.id) && !isSkipped(key, h.id) && !isCondHidden(key, h.id)) maxMore += h.minutes; });
 
     if(shown.today !== tm){
       tween($('#todayDelta'), shown.today, tm, function(v){ return '+' + Math.round(v); });
